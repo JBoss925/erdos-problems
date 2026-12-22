@@ -22,13 +22,13 @@ erdos-problems/
 │   ├── data/              # Raw computational witness certificates
 │   ├── scripts/           # Frontier search scripts & independent verifier
 │   └── README.md          # Complete Problem #558 theorem catalog
-└── 273/                   # Erdős Problem #273 — Shifted-prime covering systems (System O solved in Lean 4)
-    ├── Erdos273/          # 3 Lean 4 + Mathlib v4.35.0 modules (0 sorry, 0 warnings)
+└── 273/                   # Erdős Problem #273 — BBMST world record (p_max > 947), obstructions & 252-cong System O
+    ├── Erdos273/          # 7 Lean 4 + Mathlib v4.35.0 modules (16,632 LOC, 362 pub / 477 total theorems)
     ├── Erdos273.lean      # Root library barrel
-    ├── docs/              # BBMST distortion, P^+(q) partition & conservation analysis
-    ├── data/              # Verified 432-congruence System O certificate (Pratt + CoverTree)
-    ├── scripts/           # C/Python BLS/funnel solvers, theory scripts & independent verifiers
-    └── README.md          # Complete Problem #273 theorem & diagnostic summary
+    ├── docs/              # BBMST distortion, parity conservation & 5-lens Wild Algebra synthesis
+    ├── data/              # Verified 252-cong & 432-cong System O certificates + Wild Lab benchmarks
+    ├── scripts/           # C/Python BLS/Lagrangian/BDD/copy-kill solvers, BBMST certifiers & verifier
+    └── README.md          # Complete Problem #273 theorem catalog & Wild Math Lab summary
 ```
 
 ---
@@ -49,17 +49,19 @@ erdos-problems/
 
 > See [`558/README.md`](558/README.md) for the full theorem catalog, module breakdown, and literature notes.
 
-### [Problem #273](273/README.md) — Shifted-Prime Covering Systems ($p - 1$, $p \ge 5$) *(Verified Partial Breakthrough)*
+### [Problem #273](273/README.md) — Shifted-Prime Covering Systems ($p - 1$, $p \ge 5$) *(World-Record Obstructions & Compact System O Breakthrough)*
 
-- **Target:** [`FormalConjectures/ErdosProblems/273.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean) · **Toolchain:** Lean 4 / Mathlib `v4.35.0`
-- **Status:** **Verified Partial Breakthrough** — Complete harder half (**System O**) solved & machine-verified in Lean 4; full joint `(System O, System E)` Erdős #273 remains open.
-- **Summary of Lean-Verified Results ([`273/Erdos273/SystemO.lean`](273/Erdos273/SystemO.lean), [`273/Erdos273/Basic.lean`](273/Erdos273/Basic.lean)):**
-  - **Complete System O (`exists_system_O_covering_432`):** Explicit **432-congruence**, **17-smooth** `StrictCoveringSystem ℤ` with distinct moduli $q = (p - 1)/2 \ge 3$ ($p = 2q + 1 \ge 7$ prime, $\operatorname{lcm}(q) = 15{,}437{,}822{,}400$, $\max p = 121{,}080{,}961$), verified inside Lean's kernel via a 1,880-node adaptive `CoverTree` and 6 base + 432 Lucas/Pratt primality certificates.
-  - **No-$p=5$ Covering Theorem (`exists_erdos273_avoiding_five_433`):** Combining System O on odd integers with $0 \pmod 2$ ($p = 3$) on even integers yields an explicit **433-congruence** `StrictCoveringSystem ℤ` with distinct moduli $p - 1$, $p \ge 3$ prime, and **$p \neq 5$**.
-  - **Reusable Kernel Certificate Infrastructure (`Basic.lean`):** Even/Odd Split Theorem (`exists_erdos273_of_even_odd_split`), $O(\text{tree size} \cdot \log N)$ `lcm`-independent `CoverTree`, `CongMap`, structurally recursive GMP `powMod`, recursive `PrattCert`, and DAG `PrimeBST`/`PrattStep`.
-  - **Exact Feasibility & Conservation Analysis (`273/docs/analysis.md`):** BBMST distortion confirms zero sieve obstruction for full #273 ($\eta_O = 1.1175, \eta_E = 1.2168$ via $P^+(q)$ zero-cross-term split), while the parity conservation law $S_O + \frac{1}{2} S_E \le S_{\mathrm{all}}(P)$ places the joint closure threshold around $P \ge 53\text{–}101+$.
+- **Target:** [`FormalConjectures/ErdosProblems/273.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean) · **Toolchain:** Lean 4 / Mathlib `v4.35.0` (**8 modules, 16,632 LOC, 362 public / 477 total theorems**)
+- **Status:** **Verified Partial Breakthrough & World-Record Obstructions** — First Lean 4 formalization of BBMST (2022) proving a new largest-prime world record **$p_{\max} > 947$** plus infinite 7-smooth impossibility and $\omega(\operatorname{lcm}) \ge 5$, alongside a **252-congruence Compact System O** world record ($\max p = 604{,}801$); full joint `(System O, System E)` Erdős #273 remains open.
+- **Summary of Lean-Verified Results ([`273/Erdos273/`](273/Erdos273/)):**
+  - **First Lean 4 Formalization of BBMST (2022, *Invent. Math.*) + Infinite-Tail Union Bound ([`BBMST.lean`](273/Erdos273/BBMST.lean), [`BBMSTData.lean`](273/Erdos273/BBMSTData.lean)):**
+    - **NEW WORLD RECORD `erdos273_max_prime_gt_947` / `erdos273_max_prime_ge_953`:** Every Erdős #273 solution contains a prime **$p > 947$ ($p \ge 953$)** (92-leaf exact-rational Parity-Conserved BBMST certificate, smashing `idealombrer`'s Jul 2026 record $p > 877$).
+    - **`no_erdos273_seven_smooth` & `omega_lcm_ge_five`:** No solution can be 7-smooth (53-leaf certificate + infinite tail), and every solution satisfies **$\omega(\operatorname{lcm}_i(p_i - 1)) \ge 5$**.
+  - **8 Structural & Obstruction Families ([`Obstructions.lean`](273/Erdos273/Obstructions.lean)):** Profinite Affine Automorphism Rigidity & Geometric Reflection Impossibility (`no_reflection_symmetry`), Exact Parity Conservation (`2 * S_O + S_E_eff ≤ 2 * S_all`, $\sum_{p \ge 7} \frac{1}{p-1} \ge \frac{3}{4}$), Dirichlet $\chi_3$ 3-free obstruction (`three_free_omega_ge_eleven`), 5-smooth impossibility, $\omega(\operatorname{lcm}) \ge 4$, Mod-$r$ Forbidden Residue Law, and Generalized Composite Leaf-Killing.
+  - **Compact System O World Record ([`SystemOCompact.lean`](273/Erdos273/SystemOCompact.lean), [`SystemO.lean`](273/Erdos273/SystemO.lean)):** Explicit **252-congruence**, **17-smooth** `StrictCoveringSystem ℤ` with distinct $q \ge 3$ and **$2q + 1 \le 604{,}801$** prime (200.2× smaller largest prime than our 432-congruence `SystemO.lean` witness, 1,013-node adaptive `CoverTree`), yielding a **253-congruence** covering system with distinct $p - 1$ moduli avoiding $p = 5$ (`exists_erdos273_avoiding_five_253`).
+  - **Wild Math Lab Synthesis ([`273/docs/wild_algebra.md`](273/docs/wild_algebra.md), [`273/docs/analysis.md`](273/docs/analysis.md)):** Cunningham Doubling-Chain Mirror Coupling (100% conservation efficiency), Coupled Dynamic Lagrangian Primal-Dual C engine ($-20.5\%$ vs static), Mod-3 Chebotarev Complementarity, Symbolic Box-Tree BDDs to $\operatorname{lcm} = 10^{45.67}$, Max-Flow 250/250 box closure, 621 $p \equiv 1 \pmod 4$ covering $2\mathbb{Z}$, and Low-Density Copy-Killing Scaling Law.
 
-> See [`273/README.md`](273/README.md) for the full theorem catalog, certificate metrics, and build instructions.
+> See [`273/README.md`](273/README.md) for the full theorem catalog, module table, and verification commands.
 
 ---
 
@@ -69,7 +71,7 @@ After auditing 150+ candidate open problems against live 2025–2026 arXiv prepr
 
 | Rank | Problem | Area | Primary Attack Strategy |
 | ---: | :--- | :--- | :--- |
-| **1** | **[#273](273/README.md)** *(Partial Breakthrough)* | Number Theory (Covering Systems) | **System O solved & verified in Lean 4** (432 congs, 17-smooth, + 433-cong no-$p=5$ theorem); full joint `(O, E)` open ($P \ge 53\text{–}101+$ threshold) |
+| **1** | **[#273](273/README.md)** *(World-Record Obstructions & Compact System O)* | Number Theory (Covering Systems) | **BBMST in Lean 4:** $p_{\max} > 947$, 7-smooth impossible, $\omega(\operatorname{lcm}) \ge 5$, $\chi_3$ 3-free $\omega \ge 11$, No Reflection Symmetry, + **252-cong System O** ($\max p = 604{,}801$); full joint `(O, E)` open ($P \ge 53\text{–}101+$) |
 | **2** | **[#195](RANKED_PROBLEMS.md#2--erdős-problem-195)** | Permutations of $\mathbb{Z}$ / 4-APs | Settle $k \in \{3, 4\}$ via asymmetric block transducer or forced-crossing rank amplification |
 | **3** | **[#654](RANKED_PROBLEMS.md#3--erdős-problem-654-part-2--general-position)** *(Part 2 / Gen. Pos.)* | Discrete Geometry (Distances) | Elementary bisector-incidence rigidity beating $1/3$ under no-4-concyclic |
 | **4** | **[#719](RANKED_PROBLEMS.md#4--erdős-problem-719)** | Hypergraph Decomposition | Exploit strict $K_{r+2}^r$ simplex slack ($\tau \le r\nu$) across $3 \le r \le 16{,}382$ |
@@ -94,7 +96,7 @@ python scripts/verify_all_data.py # Independently verifies all raw witness certi
 ### Problem #273
 ```bash
 cd 273
-lake exe cache get                                             # Download prebuilt Mathlib v4.35.0 oleans (first time only)
-lake build                                                     # Builds all 4 modules with 0 errors and 0 warnings
-python scripts/search/verify_273.py data/system_O_verified.json # Pure-Python zero-trust verifier for the 432-cong System O certificate
+lake exe cache get                                                                 # Download prebuilt Mathlib v4.35.0 oleans (first time only)
+lake build                                                                         # Builds all 8 modules (1,641 jobs) with 0 errors and 0 warnings
+python scripts/search/verify_273.py data/wild_copy_kill/system_O_compact_verified.json # Pure-Python zero-trust verifier for the 252-cong System O world record
 ```
