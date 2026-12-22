@@ -1,0 +1,18 @@
+# Lean / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.log
+
+# Python / native scratch artifacts
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.o
+*.obj
+
+# Knowledge Graph local index & lock
+kg/.kg_index.sqlite*
+kg/.kg.lock

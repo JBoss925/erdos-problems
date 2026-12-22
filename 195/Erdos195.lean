@@ -1,0 +1,76 @@
+module
+
+public import Erdos195.Statement
+public import Erdos195.Basic
+public import Erdos195.UpperBound
+public import Erdos195.TwoRay
+public import Erdos195.ForcedDigraph
+public import Erdos195.LanglandsBridges
+public import Erdos195.Obstructions
+public import Erdos195.Phase2Discoveries
+public import Erdos195.BoundedRatioAndBase3
+public import Erdos195.Joint23AndSharpRatio
+public import Erdos195.FlagBarriersAndTwinNoGo
+public import Erdos195.Continuous
+public import Erdos195.MixedRadix
+public import Erdos195.WaveTheorems
+
+/-!
+# Erdős Problem #195
+
+Root library module for the Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of
+Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permutations
+`f : ℕ ≃ ℤ`):
+
+- `Erdos195.Statement`: Verbatim DeepMind `FormalConjectures/ErdosProblems/195.lean` and
+  `FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean` definitions (`List.IsAPOfLengthWith`,
+  `List.IsAPOfLength`, `HasMonotoneAP`, `Erdos195Set`, `Erdos195Answer`).
+- `Erdos195.Basic`: Index/difference/rank equivalences, monotonicity in `k`, affine & scaling
+  symmetries, `Nat.nth` injective ranking compression, coset-restriction invariance, elementary
+  lower bound `k ≥ 3` (`unavoidable_three`), Márquez two-ray `Clean`/`Ahead`/`NoCross`
+  definitions and necessity theorem, and Martini's rank-growth function `rankGrowth`.
+- `Erdos195.UpperBound`: Full formalization of Adenwalla's (2022) Theorem 1 (`k ≤ 4`), matching
+  DeepMind's `erdos_195.variants.leq_4_bound` and `leq_5_bound`, bracketing Erdős Problem #195
+  to `Erdos195Answer 3 ∨ Erdos195Answer 4` with exact equivalences `erdos195Answer_three_iff`
+  and `erdos195Answer_four_iff`.
+- `Erdos195.TwoRay`: Sufficiency & full equivalence of Márquez's `three_iff_no_cross`
+  (`erdos195Answer_three_iff_noCross`), Twin-Ray sufficiency (`twinRay_sufficiency`), and
+  Inverse-Coordinate Gap-Collapse (`gap_collapse_rankGrowth`, `rankGrowth_le_iff_exists_injective_rank`).
+- `Erdos195.ForcedDigraph`: Closed-3-AP Prefix Law, Forced-Precedence Digraph `D(P_n)`, strict
+  acyclicity (`forced_digraph_acyclic`), 6-term Pincer 2-Cycle obstruction
+  (`pincer_two_cycle_obstruction`), Source-Peeling Law, and Ancestor-Cone rank bound
+  (`ancestor_cone_rank_bound`).
+- `Erdos195.LanglandsBridges`: Coset-Bias Contraction Lemma & Linear-Rank Equidistribution vs.
+  Superlinear Blow-Up Dichotomy, Mirsky-Layer 4-AP-Freeness & 2D poset embedding injectivity,
+  2-adic Valuation Zig-Zag Dichotomy & 3-adic Ball-Convexity Selective Kill, and Scale-Invariant
+  `3x ≺ 2x` Rigidity Theorem.
+- `Erdos195.Obstructions`: Sikora Stone-space translation-invariant probability measure no-go,
+  Rosales Theorems 1 & 3 (Extremum Trap & Parity-Block Reflection), global/ray 3-AP-free parity
+  separation, self-contained Van der Waerden's theorem + finite monotone-cover obstruction, and
+  Automatic Pumping Bound (`SyncDFA2`).
+- `Erdos195.Phase2Discoveries`: Edge-witness bijection, Convex-Hull Cycle Localization & filled-
+  interval acyclicity, Level-2/3 inductive closure `ForcedClosure` (`D^(∞)`), global non-`ω`
+  2-adic Twin-Ray witnesses (`lt2Dual`/`lt2Colex`), 6-element Ho 4-stream deadlock, 4-line
+  purely balanced `(2+2)` twin Ho deadlock, sign-parity odd-`d` elimination, zero-overhang
+  coset-averaged `limsup` reduction, and zero-`q`-loss Fourier–Coset Contraction.
+- `Erdos195.BoundedRatioAndBase3`: Rational `K`-elimination, 6-element zero-SAT refutations for
+  `C < 5/3` and `C < 2`, non-automaticity of 2-scale-invariant 4-AP-free `ω`-orders, Base-3
+  Safe-Completion Cantor Trap (`lt3Perm`), and Universal Base-3 Coset-Barrier No-Go Theorem.
+- `Erdos195.Joint23AndSharpRatio`: Zero-branching 7-line refutation of `BoundedRatio f C K` for
+  ALL `C < 15/7` and arbitrary `K : ℝ` on `ℤ`, Joint `(2,3)`-scale rigidity (`x ≺ -4x`),
+  `2/3`-contraction & universal power-of-2 dominance, and 2-scale polynomial halo-reach bound.
+- `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
+  `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary
+  Szemerédi Atom-Annihilation Lemma (`±m * t`), and zero-SAT 5-line 3-Band Twin-Ray Obstruction.
+- `Erdos195.Continuous`: Continuous Erdős #195 — alternating-bit-flip involution `h(x) = x ⊕ 1/3`
+  (functional equations, involution, Lebesgue measure preservation, ZERO monotone 5-APs), Sharp
+  Half-Length Wall, symmetric `R = 4` polarity shells (`k_cont^{a.e.} ≤ 5`) and staggered
+  `(R, s) = (4, 2)` polarity shells (`k_cont^{a.e.} ≤ 4`, exact continuous Adenwalla counterpart).
+- `Erdos195.MixedRadix`: Universal Mixed-Radix Digit-Permutation 4-AP Theorem — every mixed-radix
+  digit map on `[0, 1)` has a positive-measure family of monotone 4-APs, so
+  `k_cont^{mixed-radix}([0, 1)) = 4` exactly.
+- `Erdos195.WaveTheorems`: Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy,
+  2-Adic Reverse-Monotonicity, unified Horn closure `ForcedInf`, Sharp Aspect-Ratio `ρ* = 2`
+  Continuous 3-AP Theorem, negative-base scale-invariant rigidity, piecewise-continuous permuton
+  bound, and Connected-Torus 2-Slice Crossover Obstruction.
+-/

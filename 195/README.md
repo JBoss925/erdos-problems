@@ -1,0 +1,96 @@
+# Erdős Problem #195 — Living Knowledge Graph, 6-Corridor Langlands Campaign & Lean 4 Formalization
+
+> **Problem Statement ([erdosproblems.com/195](https://www.erdosproblems.com/195)):** What is the largest integer $k$ such that **every** bijection $f : \mathbb{N} \simeq \mathbb{Z}$ (equivalently, every listing of $\mathbb{Z}$ in order type $\omega$) contains a **monotone $k$-term arithmetic progression**?
+>
+> **Status:** Open — formally bracketed to **$k \in \{3, 4\}$** (and rigorously proven in `Erdos195/UpperBound.lean` matching DeepMind's `FormalConjectures/ErdosProblems/195.lean` `rfl`-identically).
+
+This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
+1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
+2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
+3. A **14-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **14,309 LOC**, **416 theorems/lemmas** — 351 public, 65 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+---
+
+## 1. Living Knowledge Graph (`195/kg/`)
+
+The Knowledge Graph connects primary 1975–2026 literature, cross-domain Langlands bridges, computational experiments, obstructions, and Lean 4 modules across **all 12 mathematical domains** with **0 schema errors, 0 dangling edges, 0 orphans, and 0 zero-edge structural holes**.
+
+| Metric | Value |
+|---|---|
+| Total Nodes | **102** (`additive-combinatorics`: 20, `computation`: 13, `dynamics`: 13, `lean`: 11, `spectral-fourier`: 10, `order-theory`: 7, `p-adic`: 7, `automata-logic`: 6, `game-theory`: 5, `probability`: 5, `geometry`: 4, `topology`: 1) |
+| Total Edges | **491** (491 resolved, 0 dangling; 377 cross-domain = **76.78%**) |
+| Node Types | `experiment` (26), `bridge` (23), `theorem` (16), `lean-module` (11), `hypothesis` (8), `obstruction` (6), `concept` (4), `paper` (4), `construction` (3), `problem` (1) |
+| Key Maps | [`kg/MOC.md`](kg/MOC.md) (auto-generated Obsidian Map of Content), [`kg/LANGLANDS_MAP.md`](kg/LANGLANDS_MAP.md) (cross-domain strategic synthesis), [`kg/SCHEMA.md`](kg/SCHEMA.md) |
+
+### Quick CLI Commands (Zero External Python Dependencies)
+
+```powershell
+# Rebuild SQLite FTS5 index, graph.json, and MOC.md
+python 195/kg/kg.py index
+
+# Strict schema + dangling-link + orphan validation
+python 195/kg/kg.py validate --strict
+
+# Summary stats, cross-domain bridges/structural holes, and research gaps
+python 195/kg/kg.py stats
+python 195/kg/kg.py bridges
+python 195/kg/kg.py gaps
+
+# Ranked FTS5 search, node inspection, neighborhood BFS, and shortest paths
+python 195/kg/kg.py query "monotone 4-AP" --limit 10
+python 195/kg/kg.py show erdos-195-problem
+python 195/kg/kg.py neighbors erdos-195-problem --depth 2
+python 195/kg/kg.py path padic-valuation-triangle-4ap lean-195-continuous
+
+# Run the KG engine unit test suite (10/10 tests)
+python 195/kg/tests/test_kg.py
+```
+
+Open `195/kg/` directly in **Obsidian** to explore the pre-configured 13-color force-directed knowledge graph (`.obsidian/app.json`, `.obsidian/graph.json`).
+
+---
+
+## 2. The 6-Corridor Langlands Research Campaign (`195/lab/`)
+
+Six parallel experimental & theoretical tracks attacked Erdős #195 from complementary mathematical worlds, cross-pollinating through the Living Knowledge Graph:
+
+| Corridor | Lab Folder | Core Breakthroughs & Verified Results |
+|---|---|---|
+| **I. Forced-Precedence Digraph $D^{(\infty)}$ & Percolation** | `lab/digraph_percol/` | Edge-witness bijection; Convex-Hull Cycle Localization; 2-Adic Reverse-Monotonicity; exact percolation threshold $n_{\mathrm{crit}}(R) = 2\sqrt{3}\sqrt{R}$ verified to 1%; strict 3-level hierarchy $D^{(1)} \subsetneq D^{(2)} \subsetneq D^{(\infty)}$; Ambient-Halo Delocalization; sound CEGAR (`Ghost-Halo SAT + D^(∞)`) infinite-halo engine. |
+| **II. $p$-adic Ultrametrics, Scale-Invariance & Bounded-Ratio** | `lab/padic_automata/` | Automatic Pumping Bound; **branch-free 7-line proof** of bounded-ratio impossibility for all $C < 15/7$ on $\mathbb{Z}$ (plus 6-element $C < 2$ on $\mathbb{N}$, new record $\lambda = 3$ on $\mathbb{N}$ at $N^* = 165$, quadratic law $N^*(C) \approx 10(C-1)^2$ on $\mathbb{Z}$); non-automaticity of $2$-scale-invariant $\omega$-orders; Joint $(2,3)$-scale rigidity ($x \prec -4x$, $2/3$-contraction, $3$-divisible extinction through $M = 55$); $57\times$ 4-AP drop via asynchronous Higman–Thompson $V_3$. |
+| **III. Higher-Order Fourier, Gowers $U^3$, Solitons & Torus Thresholds** | `lab/fourier_coset/` | Zero-loss Fourier–Coset Contraction ($q\mu_{\min} \le 1 - |\hat{\alpha}(a/q)|$); Gabor sideband-to-local-coset lifting; Domain-Wall Collision Dichotomy (`W=1` vs `W>=2`) & antiferromagnetic parity domain-wall solitons (`0.487×` random); spontaneous mod-3 condensation vs. Base-3 Cantor Trap & Universal Coset-Barrier No-Go; Connected-Torus 2-Slice Crossover Obstruction; universal proofs of $M_{\mathrm{line}} = 29$, $m_0^{\mathrm{single}}(\mathbb{T}) = 5$, $k_0^{(3),\mathrm{single}}([0,1)) = 5$, and sharp aspect ratio $\rho^* = 2$. |
+| **IV. Twin Rays, 4-Stream Ho & Multi-Scale $\Pi^0_1$ SAT/DRAT** | `lab/sat_tworay/` | Inverse-coordinate $\Pi^0_1$ multi-scale cut SAT shattering $T_f(r) \le cr$ on finite windows through $c = 4.25$ (DRAT certificates committed through $c = 3.75$; $c = 4.00, 4.25$ solver-verified UNSAT; Ghost-Halo-3x $R^*(4.25) = 32$) and $1.5\,r\log_2(r+2)$ ($R^* = 24$); coset-averaged minimax `RC2` MaxSAT certifying unconditional $\limsup T_f(r)/r \ge 2.96552$; 6-element deadlock refuting 4-stream Ho interleaving (`25/25` mirror offsets); Twin-Ray extinction through $c = 3.50$ ($T_{\mathbb{Z}} \le 7r$) & zero-SAT 8-element 3-band Twin-Ray No-Go. |
+| **V. Affine-Ordered Prefix Flag Algebras & Exact Rational LP/SDP** | `lab/flag_sdp/` | 4-line **Single-Cut 2-Adic Escape Barrier** (exact ceiling `2.0` for single-cut prefix flag algebras); Szemerédi Atom-Annihilation Theorem; zero-float **exact rational ($\mathbb{Q}$) 40-row dual certificate** proving $\limsup T_f(r)/r \ge 3.4708$ via Outward Sign-Pincer 6-APs & Union-Tail Fork-3; coupled multi-template SDP diagnosis (`+0.0432` lift, commuting $(2,3)$-tree diamond, $v_2(z) \bmod 3$ escape). |
+| **VI. Continuous Erdős #195, Doubly-Infinite $\omega^* + \omega$ & 2D Shear** | `lab/geom_order/` | **Exact Continuous Erdős #195 Adenwalla Counterpart:** $h(x) = x \oplus \frac{1}{3}$ (base-4 `(1,0,3,2)`) + Staggered Polarity Shells $(R=4, s=2)$ completely refute $k_{\mathrm{cont}} = \infty$ and prove **$3 \le k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** ($k_{\mathrm{cont}}^{\mathrm{everywhere}} \le 14$); **Universal Mixed-Radix & Tree Automorphism Theorem** establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$**; lifting Roma-Shem $\lambda = 2$ impossibility to doubly-infinite $\omega^* + \omega$ ($N_{\mathrm{crit}} = 51$, `6,905` DRAT lines); 4-line purely balanced `(2+2)` twin Ho deadlock. |
+
+---
+
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 14 Modules)
+
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,874 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+
+| Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
+|---|---:|---:|---|
+| `Erdos195/Statement.lean` | 113 | 2 | Verbatim DeepMind `List.IsAPOfLengthWith`, `List.IsAPOfLength`, `HasMonotoneAP`, `Erdos195Set`, `Erdos195Answer` (`rfl` match) |
+| `Erdos195/Basic.lean` | 701 | 29 | Index/rank equivalences, symmetries, `Nat.nth` compression, coset invariance, elementary $k \ge 3$ (`unavoidable_three`), Márquez `Clean`/`Ahead`/`NoCross` necessity, Martini `rankGrowth` |
+| `Erdos195/UpperBound.lean` | 1,107 | 49 | Full Adenwalla (2022) 5-AP-free bijection of $\mathbb{Z}$ (`erdos_195_leq_4_bound`, `leq_5_bound`), exact bracket `erdos_195_three_or_four` ($k \in \{3, 4\}$) |
+| `Erdos195/TwoRay.lean` | 551 | 25 | Full iff Márquez equivalence `erdos195Answer_three_iff_noCross`, `twinRay_sufficiency`, Inverse-Coordinate Gap-Collapse (`gap_collapse_rankGrowth`) |
+| `Erdos195/ForcedDigraph.lean` | 254 | 16 | Closed-3-AP prefix/backward laws, `forced_digraph_acyclic`, `source_peeling_law`, 6-term Pincer 2-Cycle obstruction, finite `ancestorCone` rank bound |
+| `Erdos195/LanglandsBridges.lean` | 1,044 | 37 | Coset-Bias Contraction & 3-way equidistribution/blowup dichotomy, Mirsky 2D poset 4-AP-free layers, 2-adic zig-zag & 3-adic selective kill, scale-invariant $3x \prec 2x$ rigidity |
+| `Erdos195/Obstructions.lean` | 1,341 | 24 | Sikora Stone-space translation-invariant measure no-go, Rosales Thms 1 & 3, 3-AP-free parity separation, self-contained Van der Waerden + finite monotone-cover obstruction, Automatic Pumping Bound |
+| `Erdos195/Phase2Discoveries.lean` | 877 | 17 | Edge-witness bijection, Convex-Hull Cycle Localization, inductive `ForcedClosure` ($D^{(\infty)}$), non-$\omega$ 2-adic Twin Rays, 4-stream & balanced `(2+2)` Ho deadlocks, coset-averaged $\limsup$, Zero-Loss Fourier–Coset Contraction |
+| `Erdos195/BoundedRatioAndBase3.lean` | 444 | 8 | Rational $K$-elimination, 6-element zero-SAT proofs for $C < 5/3$ ($\mathbb{Z}$) & $C < 2$ ($\mathbb{N}$), 2-scale non-automaticity, Base-3 Cantor Trap, Universal Base-3 Coset-Barrier No-Go |
+| `Erdos195/Joint23AndSharpRatio.lean` | 244 | 6 | Branch-free 7-line refutation of `BoundedRatio f C K` for ALL $C < 15/7$ on $\mathbb{Z}$, Joint $(2,3)$-scale rigidity ($x \prec -4x$), $2/3$-contraction & halo reach |
+| `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
+| `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
+| `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
+| `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
+| `Erdos195.lean` | 76 | 0 | Root umbrella module re-exporting all 14 verified submodules |
+| **Total** | **14,309** | **416** | **351 public / 65 private; zero `sorry`, zero warnings, strictly standard axioms** |
+
+### Building & Verifying Locally
+
+```powershell
+cd 195
+lake build
+```

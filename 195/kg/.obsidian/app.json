@@ -1,0 +1,21 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "nodes",
+  "attachmentFolderPath": "assets",
+  "livePreview": true,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "showFrontmatter": true,
+  "propertiesInDocument": "visible",
+  "foldHeading": true,
+  "foldIndent": true,
+  "defaultViewMode": "preview",
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    ".kg_index.sqlite",
+    "__pycache__/",
+    "tests/"
+  ]
+}

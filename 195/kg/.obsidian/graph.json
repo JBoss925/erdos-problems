@@ -1,0 +1,114 @@
+{
+  "collapse-filter": false,
+  "search": "-path:tests -path:README -path:SCHEMA",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "[type:problem]",
+      "color": {
+        "a": 1,
+        "rgb": 15158332
+      }
+    },
+    {
+      "query": "[type:theorem]",
+      "color": {
+        "a": 1,
+        "rgb": 3066993
+      }
+    },
+    {
+      "query": "[type:lemma]",
+      "color": {
+        "a": 1,
+        "rgb": 1752220
+      }
+    },
+    {
+      "query": "[type:conjecture]",
+      "color": {
+        "a": 1,
+        "rgb": 15844367
+      }
+    },
+    {
+      "query": "[type:construction]",
+      "color": {
+        "a": 1,
+        "rgb": 3447003
+      }
+    },
+    {
+      "query": "[type:obstruction]",
+      "color": {
+        "a": 1,
+        "rgb": 14431557
+      }
+    },
+    {
+      "query": "[type:paper]",
+      "color": {
+        "a": 1,
+        "rgb": 9807270
+      }
+    },
+    {
+      "query": "[type:concept]",
+      "color": {
+        "a": 1,
+        "rgb": 5763719
+      }
+    },
+    {
+      "query": "[type:bridge]",
+      "color": {
+        "a": 1,
+        "rgb": 10181046
+      }
+    },
+    {
+      "query": "[type:experiment]",
+      "color": {
+        "a": 1,
+        "rgb": 15105570
+      }
+    },
+    {
+      "query": "[type:hypothesis]",
+      "color": {
+        "a": 1,
+        "rgb": 15277667
+      }
+    },
+    {
+      "query": "[type:dead-end]",
+      "color": {
+        "a": 1,
+        "rgb": 7829367
+      }
+    },
+    {
+      "query": "[type:lean-module]",
+      "color": {
+        "a": 1,
+        "rgb": 10038562
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": -0.5,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 1.0,
+  "collapse-forces": false,
+  "centerStrength": 0.45,
+  "repelStrength": 11.5,
+  "linkStrength": 0.9,
+  "linkDistance": 220,
+  "scale": 1.0,
+  "close": false
+}

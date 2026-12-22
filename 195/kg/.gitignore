@@ -1,0 +1,17 @@
+# SQLite FTS5 / graph index (rebuilt via `python 195/kg/kg.py index`)
+.kg_index.sqlite
+.kg_index.sqlite-journal
+.kg_index.sqlite-wal
+.kg_index.sqlite-shm
+
+# Cross-process advisory lock file
+.kg.lock
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Obsidian local workspace state (keep app.json & graph.json tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
