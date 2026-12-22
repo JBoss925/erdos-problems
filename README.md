@@ -94,7 +94,7 @@ python scripts/verify_all_data.py # Independently verifies all raw witness certi
 ### Problem #273
 ```bash
 cd 273
-lake exe cache get                              # Download prebuilt Mathlib v4.35.0 oleans (first time only)
-lake build                                      # Builds all 4 modules with 0 errors and 0 warnings
-python scripts/search/export_verify_system_O.py # Independently verifies the 432-cong System O certificate
+lake exe cache get                                             # Download prebuilt Mathlib v4.35.0 oleans (first time only)
+lake build                                                     # Builds all 4 modules with 0 errors and 0 warnings
+python scripts/search/verify_273.py data/system_O_verified.json # Pure-Python zero-trust verifier for the 432-cong System O certificate
 ```

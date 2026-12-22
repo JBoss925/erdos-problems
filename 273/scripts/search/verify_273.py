@@ -219,6 +219,41 @@ def verify_solution_json(path: str, stress_count: int = 500_000):
         certified.add(p)
     print(f"[OK] Verified {len(data['base_primes'])} base_primes Pratt certificates.")
 
+    if "even_congs" not in data:
+        # System O standalone certificate (distinct q >= 3, p = 2q + 1 >= 7 prime)
+        odd_set = set()
+        prev_q = 2
+        for entry in data["odd_congs"]:
+            q, r = entry["q"], entry["r"]
+            assert q > prev_q, f"odd_congs not strictly increasing (and >= 3) at q={q} <= {prev_q}"
+            prev_q = q
+            assert q >= 3 and 0 <= r < q
+            p = 2 * q + 1
+            verify_pratt_step(p, entry["a"], entry["factors"], certified)
+            odd_set.add((q, r))
+        print(f"[OK] Verified {len(odd_set)} System O congruences (strictly distinct q >= 3, all p = 2q + 1 >= 7 prime).")
+
+        on, ol = verify_tree(data["odd_tree"], odd_set)
+        print(f"[OK] Verified odd_tree ({on:,} nodes, {ol:,} leaves) covers 100% of Z!")
+
+        # Empirical stress test on System O directly AND the 433-cong no-p=5 system {(2,0)} U {(2q, 2r+1)}
+        sys_o = sorted(odd_set)
+        no_five = [(2, 0)] + [(2 * q, 2 * r + 1) for q, r in sys_o]
+        for x in range(-50000, 50000):
+            if not any((x - r) % q == 0 for q, r in sys_o):
+                raise AssertionError(f"SYSTEM O UNCOVERED INTEGER x={x}!!")
+            if not any((x - a) % m == 0 for m, a in no_five):
+                raise AssertionError(f"NO-P=5 UNCOVERED INTEGER x={x}!!")
+        rng = random.Random(273)
+        for _ in range(stress_count):
+            x = rng.randint(-10**30, 10**30)
+            if not any((x - r) % q == 0 for q, r in sys_o):
+                raise AssertionError(f"SYSTEM O UNCOVERED RANDOM INTEGER x={x}!!")
+            if not any((x - a) % m == 0 for m, a in no_five):
+                raise AssertionError(f"NO-P=5 UNCOVERED RANDOM INTEGER x={x}!!")
+        print(f"[OK] Stress-tested 100,000 consecutive + {stress_count:,} random huge integers on System O ({len(sys_o)} congs) & no-p=5 ({len(no_five)} congs): 100% COVERED!")
+        return
+
     all_m = set()
     even_set = set()
     prev_q = 1
@@ -269,6 +304,6 @@ def verify_solution_json(path: str, stress_count: int = 500_000):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python verify_273.py <solution_273.json>")
+        print("Usage: python verify_273.py <system_O_verified.json | solution_273.json>")
         sys.exit(1)
     verify_solution_json(sys.argv[1])

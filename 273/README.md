@@ -64,11 +64,12 @@ lake exe cache get   # Download prebuilt Mathlib v4.35.0 oleans (first time only
 lake build           # Builds all 4 modules (1,626 jobs) with 0 errors and 0 warnings
 ```
 
-### Independently verify the raw computational certificates
+### Independently verify the raw computational certificates (pure Python stdlib)
 ```bash
+cd 273
 # Re-verify System O (Pratt certificates + CoverTree + 600k integer stress tests)
-python 273/scripts/search/export_verify_system_O.py
+python scripts/search/verify_273.py data/system_O_verified.json
 
-# Zero-trust verifier for any full joint (System E, System O) certificate JSON
-python 273/scripts/search/verify_273.py <solution_273.json>
+# Also supports any full joint (System E, System O) certificate JSON:
+python scripts/search/verify_273.py <solution_273.json>
 ```
