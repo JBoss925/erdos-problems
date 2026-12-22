@@ -1,0 +1,30 @@
+# Lean / Lake build artifacts
+.lake/
+/lake-packages/
+*.olean
+*.ilean
+*.trace
+*.log
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled native binaries & build artifacts
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.exe
+*.exp
+*.lib
+*.pdb
+*.a
+*.out
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
