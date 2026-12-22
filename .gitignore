@@ -1,6 +1,8 @@
 # Lean / Lake build artifacts
 .lake/
+**/.lake/
 /lake-packages/
+**/lake-packages/
 *.olean
 *.ilean
 *.trace
