@@ -14,6 +14,7 @@ public import Erdos195.TailRecord
 public import Erdos195.RecordReduction
 public import Erdos195.RecordObstruction
 public import Erdos195.Record380
+public import Erdos195.IntervalObstruction
 public import Erdos195.FlagBarriersAndTwinNoGo
 public import Erdos195.Continuous
 public import Erdos195.MixedRadix
