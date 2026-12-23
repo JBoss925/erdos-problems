@@ -17,6 +17,11 @@ The Python replay in lab/padic_automata checks the split list separately.
 -/
 
 namespace Erdos195
+/-- Only finitely many comparisons are needed by the record certificate. -/
+def WindowRatio65 (f : ℕ ≃ ℤ) (C : ℝ) : Prop :=
+  ∀ a b : ℤ, |a| ≤ 390 ∧ |b| ≤ 390 →
+    C * |(a : ℝ)| < |(b : ℝ)| → f.symm a < f.symm b
+
 namespace Record65
 
 private theorem middle {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
@@ -30,10 +35,11 @@ private theorem middle {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   · subst c d
     exact ((fourFree_symm_iff f).mpr hno a b hab h hcd).elim
 
-private theorem radial {f : ℕ ≃ ℤ} {C : ℝ} (hbr : BoundedRatio f C 0)
-    (hC : C < 389 / 97) (a b : ℤ) (h : 389 * |a| ≤ 97 * |b|) (hb : b ≠ 0) :
+private theorem radial {f : ℕ ≃ ℤ} {C : ℝ} (hbr : WindowRatio65 f C)
+    (hC : C < 389 / 97) (a b : ℤ) (h : 389 * |a| ≤ 97 * |b|) (hb : b ≠ 0)
+    (hw : |a| ≤ 390 ∧ |b| ≤ 390 := by decide) :
     f.symm a < f.symm b := by
-  apply hbr
+  apply hbr a b hw
   have he : (389 : ℝ) * |(a : ℝ)| ≤ 97 * |(b : ℝ)| := by exact_mod_cast h
   by_cases ha : a = 0
   · simp [ha, hb]
@@ -1015,7 +1021,7 @@ private theorem finish1 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h24_32.le) h32_24
 
 private theorem split1 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm 41 := by
   apply flip (by decide)
   intro h41_65
@@ -1658,7 +1664,7 @@ private theorem split1 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h37_33 h29_33 h33_23 h26_35 h51_24 h127_84 h32_24 h152_102 h102_70 h48_35 h11_23
 
 private theorem split2 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm 28 := by
   apply flip (by decide)
   intro h28_65
@@ -2562,7 +2568,7 @@ private theorem finish3 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm107_m20.le) hm20_m107
 
 private theorem split3 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm 27 := by
   apply flip (by decide)
   intro h27_65
@@ -2991,7 +2997,7 @@ private theorem split3 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h65_107 hm28_m128 hm3_m21 hm11_m60 h6_m27 hm21_m93 h0_m20 hm20_m107 h27_71
 
 private theorem finish4 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (h29_62 : f.symm (29) < f.symm (62))
     (h16_65 : f.symm 16 < f.symm 65)
     (h42_29 : f.symm 42 < f.symm 29)
@@ -3539,7 +3545,7 @@ private theorem finish4 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm101_m62.le) hm62_m101
 
 private theorem split4 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm 29 := by
   apply flip (by decide)
   intro h29_62
@@ -3889,7 +3895,7 @@ private theorem split4 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm32_m163 hm17_m90 hm23_m93 h62_344 hm13_106 h6_56 h62_265 h21_143 h73_387
 
 private theorem split5 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 60 < f.symm 28 := by
   apply flip (by decide)
   intro h28_60
@@ -4254,7 +4260,7 @@ private theorem split5 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm234_m86.le) hm86_m234
 
 private theorem split6 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 61 < f.symm 29 := by
   apply flip (by decide)
   intro h29_61
@@ -4798,7 +4804,7 @@ private theorem split6 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm98_m60.le) hm60_m98
 
 private theorem split7 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 59 < f.symm 27 := by
   apply flip (by decide)
   intro h27_59
@@ -5163,7 +5169,7 @@ private theorem split7 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm364_m89.le) hm89_m364
 
 private theorem split8 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-21) < f.symm 80 := by
   apply flip (by decide)
   intro h80_m21
@@ -5336,7 +5342,7 @@ private theorem split8 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h85_137.le) h137_85
 
 private theorem split9 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-73) := by
   apply flip (by decide)
   intro hm73_65
@@ -5738,7 +5744,7 @@ private theorem split9 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm102_m25.le) hm25_m102
 
 private theorem split10 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-81) := by
   apply flip (by decide)
   intro hm81_65
@@ -6068,7 +6074,7 @@ private theorem split10 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm26_m76.le) hm76_m26
 
 private theorem split11 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-67) := by
   apply flip (by decide)
   intro hm67_65
@@ -6518,7 +6524,7 @@ private theorem split11 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h25_13.le) h13_25
 
 private theorem split12 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-84) := by
   apply flip (by decide)
   intro hm84_65
@@ -7532,7 +7538,7 @@ private theorem finish13 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h42_26.le) h26_42
 
 private theorem split13 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-21) < f.symm 82 := by
   apply flip (by decide)
   intro h82_m21
@@ -7967,7 +7973,7 @@ private theorem split13 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm31_m21 hm124_m86 hm56_m26 hm227_m81 hm56_82 h82_220
 
 private theorem split14 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-32) < f.symm 82 := by
   apply flip (by decide)
   intro h82_m32
@@ -8447,7 +8453,7 @@ private theorem split14 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h106_26.le) h26_106
 
 private theorem split15 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-71) := by
   apply flip (by decide)
   intro hm71_65
@@ -8895,7 +8901,7 @@ private theorem split15 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h103_25.le) h25_103
 
 private theorem split16 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-31) < f.symm 80 := by
   apply flip (by decide)
   intro h80_m31
@@ -9452,7 +9458,7 @@ private theorem split16 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm169_m64.le) hm64_m169
 
 private theorem split17 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-29) < f.symm 95 := by
   apply flip (by decide)
   intro h95_m29
@@ -9603,7 +9609,7 @@ private theorem split17 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm31_m15.le) hm15_m31
 
 private theorem split18 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-29) < f.symm 93 := by
   apply flip (by decide)
   intro h93_m29
@@ -10872,7 +10878,7 @@ private theorem finish19 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h60_48.le) h48_60
 
 private theorem split19 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-43) < f.symm 93 := by
   apply flip (by decide)
   intro h93_m43
@@ -11620,7 +11626,7 @@ private theorem split19 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h60_41 h93_42 hm21_42 h93_52 h93_34 h22_10 h22_80 h93_48 h93_50 h80_31
 
 private theorem finish20 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h93_m44 : f.symm (93) < f.symm (-44))
     (hm44_134 : f.symm (-44) < f.symm 134)
@@ -12138,7 +12144,7 @@ private theorem finish20 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h36_38.le) h38_36
 
 private theorem split20 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-44) < f.symm 93 := by
   apply flip (by decide)
   intro h93_m44
@@ -12487,7 +12493,7 @@ private theorem split20 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h52_127 hm14_m81 hm62_m319 hm44_m210 h8_m101 h20_m95 hm81_m325 hm31_m133 hm6_m31 hm2_13 h13_28
 
 private theorem split21 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-35) < f.symm 89 := by
   apply flip (by decide)
   intro h89_m35
@@ -12806,7 +12812,7 @@ private theorem split21 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm48_m82.le) hm82_m48
 
 private theorem finish22 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h93_m45 : f.symm (93) < f.symm (-45))
     (hm45_191 : f.symm (-45) < f.symm 191)
@@ -13313,7 +13319,7 @@ private theorem finish22 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h26_38.le) h38_26
 
 private theorem split22 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-45) < f.symm 93 := by
   apply flip (by decide)
   intro h93_m45
@@ -13657,7 +13663,7 @@ private theorem split22 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h65_108 hm13_m64 h6_m29 hm21_m99 hm6_m35 h12_35 hm1_11 h11_28 hm45_136 h7_50 hm5_23
 
 private theorem split23 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-33) < f.symm 95 := by
   apply flip (by decide)
   intro h95_m33
@@ -14891,7 +14897,7 @@ private theorem finish24 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h37_34.le) h34_37
 
 private theorem split24 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-45) < f.symm 95 := by
   apply flip (by decide)
   intro h95_m45
@@ -15619,7 +15625,7 @@ private theorem split24 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h95_46 h70_237 h95_54 h23_11 h23_m29 hm29_m13 hm29_m81
 
 private theorem split25 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-19) < f.symm 71 := by
   apply flip (by decide)
   intro h71_m19
@@ -16132,7 +16138,7 @@ private theorem split25 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h41_59.le) h59_41
 
 private theorem finish26 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h95_m51 : f.symm (95) < f.symm (-51))
     (hm51_144 : f.symm (-51) < f.symm 144)
@@ -16702,7 +16708,7 @@ private theorem finish26 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h63_26.le) h26_63
 
 private theorem split26 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-51) < f.symm 95 := by
   apply flip (by decide)
   intro h95_m51
@@ -17845,7 +17851,7 @@ private theorem finish27 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h64_26.le) h26_64
 
 private theorem split27 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-66) < f.symm 95 := by
   apply flip (by decide)
   intro h95_m66
@@ -18335,7 +18341,7 @@ private theorem split27 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h285_175 h285_113 h71_29 hm19_28 hm45_71
 
 private theorem split28 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 14 < f.symm 26 := by
   apply flip (by decide)
   intro h26_14
@@ -19164,7 +19170,7 @@ private theorem split28 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h98_240.le) h240_98
 
 private theorem split29 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-7) < f.symm 25 := by
   apply flip (by decide)
   intro h25_m7
@@ -19428,7 +19434,7 @@ private theorem split29 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm28_m7.le) hm7_m28
 
 private theorem split30 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-15) < f.symm 25 := by
   apply flip (by decide)
   intro h25_m15
@@ -19833,7 +19839,7 @@ private theorem split30 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm37_m9.le) hm9_m37
 
 private theorem split31 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 16 < f.symm 7 := by
   apply flip (by decide)
   intro h7_16
@@ -20101,7 +20107,7 @@ private theorem split31 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm65_m37.le) hm37_m65
 
 private theorem split32 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-32) < f.symm 87 := by
   apply flip (by decide)
   intro h87_m32
@@ -20434,7 +20440,7 @@ private theorem split32 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm39_m111.le) hm111_m39
 
 private theorem split33 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-32) < f.symm 85 := by
   apply flip (by decide)
   intro h85_m32
@@ -20865,7 +20871,7 @@ private theorem split33 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm42_m111.le) hm111_m42
 
 private theorem split34 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 16 < f.symm (-16) := by
   apply flip (by decide)
   intro hm16_16
@@ -21383,7 +21389,7 @@ private theorem split34 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h149_95.le) h95_149
 
 private theorem split35 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-23) < f.symm 65 := by
   apply flip (by decide)
   intro h65_m23
@@ -21627,7 +21633,7 @@ private theorem split35 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm199_m25.le) hm25_m199
 
 private theorem split36 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-24) < f.symm 65 := by
   apply flip (by decide)
   intro h65_m24
@@ -21920,7 +21926,7 @@ private theorem split36 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h34_m23.le) hm23_34
 
 private theorem finish37 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (hm47_65 : f.symm (-47) < f.symm (65))
     (h65_83 : f.symm 65 < f.symm 83)
     (h65_80 : f.symm 65 < f.symm 80)
@@ -22698,7 +22704,7 @@ private theorem finish37 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h58_47.le) h47_58
 
 private theorem split37 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-47) := by
   apply flip (by decide)
   intro hm47_65
@@ -23209,7 +23215,7 @@ private theorem split37 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h201_131 hm2_9 h9_27 h9_51 h41_119 h40_111 hm1_12 h12_25
 
 private theorem split38 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-66) := by
   apply flip (by decide)
   intro hm66_65
@@ -23338,7 +23344,7 @@ private theorem split38 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h35_23.le) h23_35
 
 private theorem split39 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm 37 := by
   apply flip (by decide)
   intro h37_62
@@ -23710,7 +23716,7 @@ private theorem split39 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h35_26.le) h26_35
 
 private theorem finish40 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (h24_62 : f.symm (24) < f.symm (62))
     (h62_37 : f.symm 62 < f.symm 37)
     (hm2_11 : f.symm (-2) < f.symm 11)
@@ -24634,7 +24640,7 @@ private theorem finish40 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h38_36.le) h36_38
 
 private theorem split40 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm 24 := by
   apply flip (by decide)
   intro h24_62
@@ -25250,7 +25256,7 @@ private theorem split40 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h12_50 hm70_m212 hm22_m117 h25_114 hm9_32 h36_140 hm1_10 h10_30 h37_125 h10_25 h53_276 h52_178
 
 private theorem split41 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-62) := by
   apply flip (by decide)
   intro hm62_65
@@ -25578,7 +25584,7 @@ private theorem split41 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm139_m85.le) hm85_m139
 
 private theorem split42 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 65 < f.symm (-65) := by
   apply flip (by decide)
   intro hm65_65
@@ -25729,7 +25735,7 @@ private theorem split42 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm110_m44.le) hm44_m110
 
 private theorem finish43 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h23_62 : f.symm (23) < f.symm (62))
     (h62_101 : f.symm 62 < f.symm 101)
@@ -26691,7 +26697,7 @@ private theorem finish43 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h63_50.le) h50_63
 
 private theorem split43 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm 23 := by
   apply flip (by decide)
   intro h23_62
@@ -27355,7 +27361,7 @@ private theorem split43 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h35_m103 h25_m110 h5_m31 hm41_m166 hm10_m41 h0_m5 h1_9 h9_26 hm1_8 h8_24 h4_17 h49_166
 
 private theorem split44 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-25) < f.symm 62 := by
   apply flip (by decide)
   intro h62_m25
@@ -27466,7 +27472,7 @@ private theorem split44 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm19_m38.le) hm38_m19
 
 private theorem finish45 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (hm45_62 : f.symm (-45) < f.symm (62))
     (h62_m137 : f.symm 62 < f.symm (-137))
@@ -28289,7 +28295,7 @@ private theorem finish45 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h25_35.le) h35_25
 
 private theorem split45 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm (-45) := by
   apply flip (by decide)
   intro hm45_62
@@ -28873,7 +28879,7 @@ private theorem split45 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h143_373 hm4_m45 hm32_m133
 
 private theorem split46 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-48) < f.symm 115 := by
   apply flip (by decide)
   intro h115_m48
@@ -28922,7 +28928,7 @@ private theorem split46 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h271_90.le) h90_271
 
 private theorem split47 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-71) < f.symm 115 := by
   apply flip (by decide)
   intro h115_m71
@@ -28996,7 +29002,7 @@ private theorem split47 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm264_m56.le) hm56_m264
 
 private theorem split48 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-72) < f.symm 115 := by
   apply flip (by decide)
   intro h115_m72
@@ -29073,7 +29079,7 @@ private theorem split48 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h298_180.le) h180_298
 
 private theorem split49 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-73) < f.symm 115 := by
   apply flip (by decide)
   intro h115_m73
@@ -29243,7 +29249,7 @@ private theorem split49 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm51_71.le) h71_m51
 
 private theorem finish50 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h115_m109 : f.symm (115) < f.symm (-109))
     (hm71_115 : f.symm (-71) < f.symm 115)
@@ -29848,7 +29854,7 @@ private theorem finish50 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm109_m68.le) hm68_m109
 
 private theorem split50 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-109) < f.symm 115 := by
   apply flip (by decide)
   intro h115_m109
@@ -30242,7 +30248,7 @@ private theorem split50 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm43_m220 h16_m65 hm92_m373 h16_m38 h1_m12 hm19_m94
 
 private theorem split51 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-29) < f.symm 69 := by
   apply flip (by decide)
   intro h69_m29
@@ -30601,7 +30607,7 @@ private theorem split51 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm71_m12.le) hm12_m71
 
 private theorem split52 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 60 < f.symm 33 := by
   apply flip (by decide)
   intro h33_60
@@ -30742,7 +30748,7 @@ private theorem split52 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h25_40.le) h40_25
 
 private theorem finish53 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h77_60 : f.symm (77) < f.symm (60))
     (h65_25 : f.symm 65 < f.symm 25)
@@ -31218,7 +31224,7 @@ private theorem finish53 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h49_76.le) h76_49
 
 private theorem split53 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 60 < f.symm 77 := by
   apply flip (by decide)
   intro h77_60
@@ -31576,7 +31582,7 @@ private theorem split53 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h0_8 h16_24
 
 private theorem finish54 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h34_53 : f.symm (34) < f.symm (53))
     (h15_34 : f.symm 15 < f.symm 34)
@@ -32140,7 +32146,7 @@ private theorem finish54 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h103_76.le) h76_103
 
 private theorem split54 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 53 < f.symm 34 := by
   apply flip (by decide)
   intro h34_53
@@ -32556,7 +32562,7 @@ private theorem split54 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h24_98 h2_34 h37_135 h17_76 hm13_m126 hm23_m81 h9_m36 hm328_m197 hm81_m197
 
 private theorem split55 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-29) < f.symm 70 := by
   apply flip (by decide)
   intro h70_m29
@@ -32858,7 +32864,7 @@ private theorem split55 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm115_m71.le) hm71_m115
 
 private theorem finish56 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h22_53 : f.symm (22) < f.symm (53))
     (h53_34 : f.symm 53 < f.symm 34)
@@ -33538,7 +33544,7 @@ private theorem finish56 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h23_36.le) h36_23
 
 private theorem split56 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 53 < f.symm 22 := by
   apply flip (by decide)
   intro h22_53
@@ -34043,7 +34049,7 @@ private theorem split56 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm5_7 h10_40
 
 private theorem finish57 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h21_53 : f.symm (21) < f.symm (53))
     (h53_34 : f.symm 53 < f.symm 34)
@@ -34554,7 +34560,7 @@ private theorem finish57 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h37_55.le) h55_37
 
 private theorem split57 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 53 < f.symm 21 := by
   apply flip (by decide)
   intro h21_53
@@ -34937,7 +34943,7 @@ private theorem split57 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h65_78 h0_13 h13_61 hm9_38 h2_14 h14_26
 
 private theorem finish58 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (hm41_53 : f.symm (-41) < f.symm (53))
     (h53_34 : f.symm 53 < f.symm 34)
@@ -35453,7 +35459,7 @@ private theorem finish58 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h22_31.le) h31_22
 
 private theorem split58 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 53 < f.symm (-41) := by
   apply flip (by decide)
   intro hm41_53
@@ -35848,7 +35854,7 @@ private theorem split58 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm55_m222 hm28_m125 h51_33 h163_111 h171_111 hm15_27 hm3_7 h7_43 h136_95 h32_95 h1_15 h65_29
 
 private theorem finish59 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h78_61 : f.symm (78) < f.symm (61))
     (h19_78 : f.symm 19 < f.symm 78)
@@ -36279,7 +36285,7 @@ private theorem finish59 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h56_59.le) h59_56
 
 private theorem split59 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 61 < f.symm 78 := by
   apply flip (by decide)
   intro h78_61
@@ -36618,7 +36624,7 @@ private theorem split59 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h46_146 h146_100
 
 private theorem split60 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 47 < f.symm 78 := by
   apply flip (by decide)
   intro h78_47
@@ -36944,7 +36950,7 @@ private theorem split60 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h48_51.le) h51_48
 
 private theorem finish61 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h79_62 : f.symm (79) < f.symm (62))
     (h17_79 : f.symm 17 < f.symm 79)
@@ -37327,7 +37333,7 @@ private theorem finish61 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h41_39.le) h39_41
 
 private theorem split61 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 62 < f.symm 79 := by
   apply flip (by decide)
   intro h79_62
@@ -37654,7 +37660,7 @@ private theorem split61 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h0_7 h14_34 h15_8
 
 private theorem split62 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 47 < f.symm 79 := by
   apply flip (by decide)
   intro h79_47
@@ -38277,7 +38283,7 @@ private theorem split62 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h21_32.le) h32_21
 
 private theorem finish63 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h30_52 : f.symm (30) < f.symm (52))
     (h8_30 : f.symm 8 < f.symm 30)
@@ -38732,7 +38738,7 @@ private theorem finish63 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h97_27.le) h27_97
 
 private theorem split63 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 52 < f.symm 30 := by
   apply flip (by decide)
   intro h30_52
@@ -39115,7 +39121,7 @@ private theorem split63 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h57_241 h219_142 h241_94 h60_28 h190_78 hm27_53
 
 private theorem finish64 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h80_52 : f.symm (80) < f.symm (52))
     (h18_80 : f.symm 18 < f.symm 80)
@@ -39580,7 +39586,7 @@ private theorem finish64 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h36_54.le) h54_36
 
 private theorem split64 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 52 < f.symm 80 := by
   apply flip (by decide)
   intro h80_52
@@ -39961,7 +39967,7 @@ private theorem split64 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h78_313 hm27_m107 h7_57 h57_241 h219_142 h16_m25 h62_190 h190_318
 
 private theorem finish65 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h80_48 : f.symm (80) < f.symm (48))
     (h17_80 : f.symm 17 < f.symm 80)
@@ -40472,7 +40478,7 @@ private theorem finish65 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h44_49.le) h49_44
 
 private theorem split65 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 48 < f.symm 80 := by
   apply flip (by decide)
   intro h80_48
@@ -40895,7 +40901,7 @@ private theorem split65 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm13_53 hm69_m41 hm111_m41 hm5_18 h65_25 h10_25 h48_116 h8_44 h48_188 hm28_m15 hm15_80
 
 private theorem split66 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 48 < f.symm 81 := by
   apply flip (by decide)
   intro h81_48
@@ -41383,7 +41389,7 @@ private theorem split66 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm133_m233.le) hm233_m133
 
 private theorem split67 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 49 < f.symm 83 := by
   apply flip (by decide)
   intro h83_49
@@ -41762,7 +41768,7 @@ private theorem split67 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge hm30_m80.le) hm80_m30
 
 private theorem split68 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-17) < f.symm 49 := by
   apply flip (by decide)
   intro h49_m17
@@ -42100,7 +42106,7 @@ private theorem split68 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h6_9.le) h9_6
 
 private theorem split69 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-16) < f.symm 49 := by
   apply flip (by decide)
   intro h49_m16
@@ -42447,7 +42453,7 @@ private theorem split69 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h6_9.le) h9_6
 
 private theorem split70 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-17) < f.symm 47 := by
   apply flip (by decide)
   intro h47_m17
@@ -42978,7 +42984,7 @@ private theorem split70 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h73_45.le) h45_73
 
 private theorem finish71 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h97_111 : f.symm (97) < f.symm (111))
     (h15_65 : f.symm 15 < f.symm 65)
@@ -43868,7 +43874,7 @@ private theorem finish71 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h171_185.le) h185_171
 
 private theorem split71 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 111 < f.symm 97 := by
   apply flip (by decide)
   intro h97_111
@@ -44607,7 +44613,7 @@ private theorem split71 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm12_40 h40_150 hm24_34
 
 private theorem finish72 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h101_113 : f.symm (101) < f.symm (113))
     (hm24_65 : f.symm (-24) < f.symm 65)
@@ -45345,7 +45351,7 @@ private theorem finish72 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h79_109.le) h109_79
 
 private theorem split72 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 113 < f.symm 101 := by
   apply flip (by decide)
   intro h101_113
@@ -45956,7 +45962,7 @@ private theorem split72 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h131_83 h197_131 hm45_109 h22_91 h129_91 h222_131 h136_93 h211_136 hm17_49 h32_165 h165_115
 
 private theorem finish73 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h77_113 : f.symm (77) < f.symm (113))
     (h5_41 : f.symm 5 < f.symm 41)
@@ -46616,7 +46622,7 @@ private theorem finish73 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h153_147.le) h147_153
 
 private theorem split73 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 113 < f.symm 77 := by
   apply flip (by decide)
   intro h77_113
@@ -47149,7 +47155,7 @@ private theorem split73 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h7_59 hm28_57 h57_m111 hm28_m111 h9_m51 hm111_m69 hm69_m41 hm111_m41
 
 private theorem finish74 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h106_114 : f.symm (106) < f.symm (114))
     (h16_7 : f.symm 16 < f.symm 7)
@@ -47807,7 +47813,7 @@ private theorem finish74 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h127_201.le) h201_127
 
 private theorem split74 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 114 < f.symm 106 := by
   apply flip (by decide)
   intro h106_114
@@ -48358,7 +48364,7 @@ private theorem split74 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h51_33 h166_113 h62_129 h78_315 h196_82 h123_82 h205_135 h46_30 h188_117 h15_49 h49_83
 
 private theorem finish75 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h91_116 : f.symm (91) < f.symm (116))
     (hm109_115 : f.symm (-109) < f.symm 115)
@@ -48998,7 +49004,7 @@ private theorem finish75 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h115_124.le) h124_115
 
 private theorem split75 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 116 < f.symm 91 := by
   apply flip (by decide)
   intro h91_116
@@ -49540,7 +49546,7 @@ private theorem split75 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm15_35
 
 private theorem finish76 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h116_66 : f.symm (116) < f.symm (66))
     (h14_65 : f.symm 14 < f.symm 65)
@@ -50026,7 +50032,7 @@ private theorem finish76 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h103_106.le) h106_103
 
 private theorem split76 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 66 < f.symm 116 := by
   apply flip (by decide)
   intro h116_66
@@ -50441,7 +50447,7 @@ private theorem split76 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h62_m65 hm105_m65 hm63_116 h195_130 hm26_m109
 
 private theorem finish77 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h122_114 : f.symm (122) < f.symm (114))
     (h114_106 : f.symm 114 < f.symm 106)
@@ -51074,7 +51080,7 @@ private theorem finish77 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h71_172.le) h172_71
 
 private theorem split77 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 114 < f.symm 122 := by
   apply flip (by decide)
   intro h122_114
@@ -51602,7 +51608,7 @@ private theorem split77 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h234_110 h7_46 h46_31 h110_78 h234_144 h52_34 h159_98 h144_98
 
 private theorem finish78 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h42_m12 : f.symm (42) < f.symm (-12))
     (hm8_42 : f.symm (-8) < f.symm 42)
@@ -52190,7 +52196,7 @@ private theorem finish78 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h25_34.le) h34_25
 
 private theorem split78 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm (-12) < f.symm 42 := by
   apply flip (by decide)
   intro h42_m12
@@ -52640,7 +52646,7 @@ private theorem split78 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     hm45_m191
 
 private theorem finish79 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h96_111 : f.symm (96) < f.symm (111))
     (h15_65 : f.symm 15 < f.symm 65)
@@ -53069,7 +53075,7 @@ private theorem finish79 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h141_217.le) h217_141
 
 private theorem split79 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 111 < f.symm 96 := by
   apply flip (by decide)
   intro h96_111
@@ -53424,7 +53430,7 @@ private theorem split79 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h111_78 h213_139 h53_21 h31_21 h139_85 h131_85 h40_197 h197_131
 
 private theorem finish80 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h94_111 : f.symm (94) < f.symm (111))
     (h16_65 : f.symm 16 < f.symm 65)
@@ -53913,7 +53919,7 @@ private theorem finish80 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h83_120.le) h120_83
 
 private theorem split80 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 111 < f.symm 94 := by
   apply flip (by decide)
   intro h94_111
@@ -54324,7 +54330,7 @@ private theorem split80 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h143_94 h111_79 hm19_m100 h53_21 h14_7 h189_127 h34_127 h127_90 hm100_m297 h65_33 h51_33 h33_23
 
 private theorem finish81 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h92_111 : f.symm (92) < f.symm (111))
     (h15_65 : f.symm 15 < f.symm 65)
@@ -54923,7 +54929,7 @@ private theorem finish81 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h99_120.le) h120_99
 
 private theorem split81 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 111 < f.symm 92 := by
   apply flip (by decide)
   intro h92_111
@@ -55422,7 +55428,7 @@ private theorem split81 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h53_21 h32_21 hm101_m62 hm99_m62
 
 private theorem finish82 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h83_111 : f.symm (83) < f.symm (111))
     (hm13_65 : f.symm (-13) < f.symm 65)
@@ -55978,7 +55984,7 @@ private theorem finish82 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h303_259.le) h259_303
 
 private theorem split82 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : f.symm 111 < f.symm 83 := by
   apply flip (by decide)
   intro h83_111
@@ -56440,7 +56446,7 @@ private theorem split82 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     h31_21 h21_86 h223_144 hm111_m69 hm69_m41 h13_48
 
 private theorem finish83 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y)
     (h13_65 : f.symm 13 < f.symm 65)
     (h65_27 : f.symm 65 < f.symm 27)
@@ -57407,8 +57413,8 @@ private theorem finish83 {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   exact (not_lt_of_ge h144_134.le) h134_144
 
 
-private theorem contradiction {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hC : C < 389 / 97) (hbr : BoundedRatio f C 0)
+theorem contradiction {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {C : ℝ} (hC : C < 389 / 97) (hbr : WindowRatio65 f C)
     (rec : ∀ y : ℤ, 65 < y → f.symm 65 < f.symm y) : False := by
   have hm26_m109 : f.symm (-26) < f.symm (-109) := radial hbr hC (-26) (-109) (by decide) (by decide)
   have hm109_115 : f.symm (-109) < f.symm 115 := split50 hno hC hbr rec
@@ -58243,6 +58249,6 @@ theorem boundedRatio_lt_389_div_97_with_slack {f : ℕ ≃ ℤ} (hno : ¬ HasMon
   obtain ⟨D, hD, hlt⟩ := exists_between (max_lt hC (by norm_num : (0 : ℝ) < 389 / 97))
   obtain ⟨g, hg, hratio, hrec⟩ :=
     record_reduction hno hweak hD (le_max_right _ _) 65 (by decide)
-  exact Record65.contradiction hg hlt hratio hrec
+  exact Record65.contradiction hg hlt (fun a b _ h => hratio a b (by simpa using h)) hrec
 
 end Erdos195
