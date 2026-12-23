@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **14-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **14,309 LOC**, **416 theorems/lemmas** — 351 public, 65 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **15-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **14,394 LOC**, **418 theorems/lemmas** — 353 public, 65 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 14 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 15 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,874 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,875 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -81,12 +81,32 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,874 jobs`, *
 | `Erdos195/Phase2Discoveries.lean` | 877 | 17 | Edge-witness bijection, Convex-Hull Cycle Localization, inductive `ForcedClosure` ($D^{(\infty)}$), non-$\omega$ 2-adic Twin Rays, 4-stream & balanced `(2+2)` Ho deadlocks, coset-averaged $\limsup$, Zero-Loss Fourier–Coset Contraction |
 | `Erdos195/BoundedRatioAndBase3.lean` | 444 | 8 | Rational $K$-elimination, 6-element zero-SAT proofs for $C < 5/3$ ($\mathbb{Z}$) & $C < 2$ ($\mathbb{N}$), 2-scale non-automaticity, Base-3 Cantor Trap, Universal Base-3 Coset-Barrier No-Go |
 | `Erdos195/Joint23AndSharpRatio.lean` | 244 | 6 | Branch-free 7-line refutation of `BoundedRatio f C K` for ALL $C < 15/7$ on $\mathbb{Z}$, Joint $(2,3)$-scale rigidity ($x \prec -4x$), $2/3$-contraction & halo reach |
+| [`Erdos195/TailRecord.lean`](Erdos195/TailRecord.lean) | 83 | 2 | Tail inversions and exclusion of $C<1+\sqrt{2}$ with arbitrary additive slack |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 76 | 0 | Root umbrella module re-exporting all 14 verified submodules |
-| **Total** | **14,309** | **416** | **351 public / 65 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 78 | 0 | Root umbrella module re-exporting all 15 verified submodules |
+| **Total** | **14,394** | **418** | **353 public / 65 private; zero `sorry`, zero warnings, strictly standard axioms** |
+
+### A stronger bounded-ratio obstruction
+
+[`boundedRatio_lt_silverRatio_with_slack`](Erdos195/TailRecord.lean) improves the
+[earlier finite witness](kg/nodes/lean/lean-195-joint23-sharp-ratio.md) from $15/7$
+to $1+\sqrt{2}$. If a listing avoids monotone 4-APs, then for every real
+$C<1+\sqrt{2}$ and every real $K$ there are integers $u,v$ with
+$|v|>C|u|+K$ for which $v$ appears before $u$ (take nonnegative $C,K$ by increasing them if needed).
+
+Let $x$ be the first listed integer in $[N,\infty)$, set $r=\sqrt{2}-1$,
+and take $b=\lfloor rx\rfloor$. Since $2x-b>x$, it appears later than $x$.
+Thus $2b-x,b,x$ cannot appear in that order. But as $N$ grows, the two
+successive magnitude ratios $b/(x-2b)$ and $x/b$ both tend to $1/r$,
+since $1-2r=r^2$. Both denominators grow without bound, so a bounded-ratio
+rule with any smaller constant eventually forces both comparisons despite $K$.
+
+The endpoint and larger constants remain outside this proof. The finite
+SAT experiments in Corridor II concern specific constants and windows.
+This argument does not settle whether an unrestricted avoiding listing exists.
 
 ### Building & Verifying Locally
 
