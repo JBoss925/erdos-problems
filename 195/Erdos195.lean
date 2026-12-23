@@ -13,6 +13,7 @@ public import Erdos195.Joint23AndSharpRatio
 public import Erdos195.TailRecord
 public import Erdos195.RecordReduction
 public import Erdos195.RecordObstruction
+public import Erdos195.Record380
 public import Erdos195.FlagBarriersAndTwinNoGo
 public import Erdos195.Continuous
 public import Erdos195.MixedRadix
@@ -63,6 +64,9 @@ Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permu
   ALL `C < 15/7` and arbitrary `K : ℝ` on `ℤ`, Joint `(2,3)`-scale rigidity (`x ≺ -4x`),
   `2/3`-contraction & universal power-of-2 dominance, and 2-scale polynomial halo-reach bound.
 - `Erdos195.TailRecord`: Tail inversions exclude all bounded ratios below 1 + √2.
+- `Erdos195.RecordReduction`: Normalize a positive tail record on an affine coset.
+- `Erdos195.RecordObstruction`: The 215-comparison certificate at 150 excludes C < 17/5.
+- `Erdos195.Record380`: The 1,727-comparison certificate excludes C < 71/20 with slack.
 - `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
   `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary
   Szemerédi Atom-Annihilation Lemma (`±m * t`), and zero-SAT 5-line 3-Band Twin-Ray Obstruction.
