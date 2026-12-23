@@ -12,7 +12,7 @@ namespace Erdos195
 
 /-- If the center is not a record, a failed record comparison is itself
 a useful inversion. Only indices up to 390 occur in the certificate. -/
-private theorem grid_alternative {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+theorem grid_alternative {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {q : ℤ} (hq : q ≠ 0) (r x : ℤ) (i : ℕ) (hi : 0 < x/65-i-1) :
     let p := fun z : ℤ => f.symm (q*z+r)
     ∃ a b : ℤ, |a| ≤ 390 ∧ |b| ≤ 390 ∧
