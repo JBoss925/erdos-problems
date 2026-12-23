@@ -12,6 +12,7 @@ public import Erdos195.BoundedRatioAndBase3
 public import Erdos195.Joint23AndSharpRatio
 public import Erdos195.TailRecord
 public import Erdos195.RecordReduction
+public import Erdos195.RecordObstruction
 public import Erdos195.FlagBarriersAndTwinNoGo
 public import Erdos195.Continuous
 public import Erdos195.MixedRadix
