@@ -29,16 +29,21 @@ private theorem grid_gap {a b t u M : ℤ} (hab : 4*|a| < |b|)
   · have h := mul_le_mul_of_nonneg_left (show 4*|a|+1 ≤ |b| by omega) ht0.le
     linarith
 
-/-- Arbitrarily late in every residue class there is a length-k arithmetic
+/-- The step bound is independent of the prefix and the additive gap.
+Arbitrarily late in every residue class there is a length-k arithmetic
 progression of ordered pairs (u,v) with v listed before u and |v| > 4|u| + K.
 The vector step is nonzero. A single coordinate may be constant. -/
-theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    (q r : ℤ) (hq : 0 < q) (N : ℕ) (K : ℤ) (k : ℕ) (hk : 1 ≤ k) :
-    ∃ u v du dv : ℤ, du ≠ dv ∧ q ∣ du ∧ q ∣ dv ∧ q ∣ u-r ∧ q ∣ v-r ∧
+theorem bounded_step_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    (q r : ℤ) (hq : 0 < q) (k : ℕ) (hk : 1 ≤ k) :
+    ∃ B : ℤ, 0 ≤ B ∧ ∀ (N : ℕ) (K : ℤ),
+    ∃ u v du dv : ℤ, du ≠ dv ∧ |du| ≤ B ∧ |dv| ≤ B ∧ q ∣ du ∧ q ∣ dv ∧ q ∣ u-r ∧ q ∣ v-r ∧
       ∀ j : ℕ, j < k →
         let a := u + j*du
         let b := v + j*dv
         N < f.symm b ∧ f.symm b < f.symm a ∧ 4*|a|+K < |b| := by
+  obtain ⟨W,hW⟩ := repeated_grid_inversions k hk
+  refine ⟨q*((W : ℤ)*455), by positivity, ?_⟩
+  intro N K
   let R := (Finset.range (N+1)).sup (fun i => (f i).natAbs)
   let M := (R : ℤ) + |K|
   have hM : 0 ≤ M := by unfold M; have := abs_nonneg K; omega
@@ -53,7 +58,6 @@ theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     have := abs_nonneg K
     omega
   obtain ⟨g,hg,iso⟩ := exists_equiv_avoiding_of_coset (by decide : 2 ≤ 4) hno hq.ne' r
-  obtain ⟨W,hW⟩ := repeated_grid_inversions k hk
   -- Offsets grow by 65 at every step. Start far enough from the origin
   -- to clear the prefix, then choose the record much larger than all offsets.
   let L := M + |r| + 1
@@ -74,7 +78,7 @@ theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     have h₅ : r ≤ q*|r| := by nlinarith [le_abs_self r, abs_nonneg r]
     refine ⟨by have := abs_nonneg r; omega, by have := neg_le_abs r; omega, ?_⟩
     linarith
-  obtain ⟨a,b,_,_,gap,s,d,hd,hs,run⟩ :=
+  obtain ⟨a,b,ha,hb,gap,s,d,hd,hs,run⟩ :=
     hW hg x (by omega) hr m (fun i hi => (bounds i hi).1)
   let start (z : ℤ) := q*(m s*z+(x-65*m s))+r
   let step (z : ℤ) := q*((d : ℤ)*(65-z))
@@ -91,7 +95,14 @@ theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     rw [e] at gap
     have := abs_nonneg b
     omega
-  refine ⟨start a,start b,step a,step b,hne,dvd_mul_right _ _,dvd_mul_right _ _,
+  have bound (z : ℤ) (hz : |z| ≤ 390) : |step z| ≤ q*((W : ℤ)*455) := by
+    have hdW : (d : ℤ) ≤ W := by exact_mod_cast (show d ≤ W by nlinarith)
+    unfold step
+    rw [abs_mul, abs_mul, abs_of_pos hq, abs_of_pos (show (0 : ℤ) < d by omega)]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul hdW
+      (show |65-z| ≤ 455 by have := abs_le.mp hz; apply abs_le.mpr; omega)
+      (abs_nonneg _) (by positivity)) hq.le
+  refine ⟨start a,start b,step a,step b,hne,bound a ha,bound b hb,dvd_mul_right _ _,dvd_mul_right _ _,
     by unfold start; rw [add_sub_cancel_right]; exact dvd_mul_right _ _,
     by unfold start; rw [add_sub_cancel_right]; exact dvd_mul_right _ _,?_⟩
   intro j hj
@@ -105,5 +116,19 @@ theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   rw [rearrange,rearrange] at big
   have hK : K ≤ M := by unfold M; have := le_abs_self K; omega
   refine ⟨late _ ?_, (iso _ _).mp (run j hj), ?_⟩ <;> omega
+
+/-- Arbitrarily late in every residue class there is a length-k arithmetic
+progression of ordered pairs (u,v) with v listed before u and |v| > 4|u| + K.
+The vector step is nonzero. A single coordinate may be constant. -/
+theorem coset_inversion_runs {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    (q r : ℤ) (hq : 0 < q) (N : ℕ) (K : ℤ) (k : ℕ) (hk : 1 ≤ k) :
+    ∃ u v du dv : ℤ, du ≠ dv ∧ q ∣ du ∧ q ∣ dv ∧ q ∣ u-r ∧ q ∣ v-r ∧
+      ∀ j : ℕ, j < k →
+        let a := u + j*du
+        let b := v + j*dv
+        N < f.symm b ∧ f.symm b < f.symm a ∧ 4*|a|+K < |b| := by
+  obtain ⟨_,_,runs⟩ := bounded_step_runs hno q r hq k hk
+  obtain ⟨u,v,du,dv,ne,_,_,h⟩ := runs N K
+  exact ⟨u,v,du,dv,ne,h⟩
 
 end Erdos195
