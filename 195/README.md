@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **26-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,371 LOC**, **614 theorems/lemmas** — 373 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **30-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,830 LOC**, **624 theorems/lemmas** — 383 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 26 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 30 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,886 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,890 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -91,14 +91,58 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,886 jobs`, *
 | [`IntervalObstruction.lean`](Erdos195/IntervalObstruction.lean) | 85 | 2 | Analytic obstruction for $C<(3+\sqrt{17})/2$ |
 | [`PositiveRay.lean`](Erdos195/PositiveRay.lean) | 158 | 3 | Positive inputs alone suffice for $C<3$ |
 | [`Record60.lean`](Erdos195/Record60.lean) | 20,677 | 43 | 28 case splits exclude $C<4$ |
-| [`Record65.lean`](Erdos195/Record65.lean) | 58,248 | 125 | 82 case splits exclude $C<389/97$ |
+| [`Record65.lean`](Erdos195/Record65.lean) | 58,254 | 125 | 82 case splits exclude $C<389/97$ |
+| [`RecordWindows.lean`](Erdos195/RecordWindows.lean) | 117 | 4 | Half-scale gaps at a common record cut on either ray |
+| [`RecordGrids.lean`](Erdos195/RecordGrids.lean) | 72 | 2 | Repeated inversion patterns on affine grids through a record |
+| [`CosetRuns.lean`](Erdos195/CosetRuns.lean) | 109 | 2 | Arbitrarily long progressions of inversion pairs in every residue class |
+| [`CommonCut.lean`](Erdos195/CommonCut.lean) | 148 | 2 | Two progressions separated by one cut at every sufficiently large scale |
 | [`CosetInversions.lean`](Erdos195/CosetInversions.lean) | 57 | 1 | Arbitrarily late inversions in every residue class |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 94 | 0 | Root umbrella module re-exporting all 26 verified submodules |
-| **Total** | **96,371** | **614** | **373 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 101 | 0 | Root umbrella module re-exporting all 30 verified submodules |
+| **Total** | **96,830** | **624** | **383 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
+
+### What unrestricted avoidance would force
+
+These three results assume only that the listing avoids monotone 4-APs.
+They impose different kinds of simultaneous constraints.
+
+* **One cut across all small moduli.** Fix a width $R$ and a prefix length $N$.
+  On either ray choose a sufficiently distant record $x$, meaning that it
+  precedes all points farther out on that ray. At its rank, beyond $N$,
+  every $b$ with $|2b-x|\le R$ is still missing. This includes representatives
+  of every residue modulo every $1\le m\le R$. The small anchors $2b-x$
+  appear before both $b$ and $x$. Placing $b$ before $x$ would complete
+  the forbidden progression ending at $2x-b$.
+  See [`simultaneous_record_cut`](Erdos195/RecordWindows.lean).
+* **Large inversions in arithmetic progression.** In any fixed residue class,
+  after any prefix, for every integer $K$ and length $k\ge1$, there are
+  $k$ pairs $(u+j\Delta u,v+j\Delta v)$ with $\Delta u\ne\Delta v$.
+  In every pair the second entry appears first and its magnitude exceeds
+  four times the first magnitude plus $K$. One coordinate may be constant.
+  [The finite record proof](Erdos195/Record65.lean) uses comparisons only in
+  $[-390,390]$. Put a positive record at grid coordinate 65 and vary the
+  grid step. Each grid must violate a radial comparison. Coloring the steps
+  by a violating pair of coordinates lets van der Waerden's theorem select a
+  progression of steps with the same witness. [`coset_inversion_runs`](Erdos195/CosetRuns.lean)
+  controls translation and the original ranks.
+* **One cut between two whole progressions.** Write $p(z)=f^{-1}(qz+r)$
+  with $q\ne0$. For each $k\ge2$ a width $W(k)$ works for all listings and
+  cosets. At every sufficiently large $t$, one late cut separates two
+  $k$-term progressions. Either a run near $2t$ precedes one near $t$, or
+  a run near $3t$ precedes one near $2t$, in coset coordinates. The offsets
+  have magnitude at most $2W$. The proof chooses the first rank completing
+  a run near $2t$, then colors the window near $t$ according to that cut.
+  For a point $b$ already seen before the pivot $c$, the anchor $2b-c$
+  forces $2c-b$ to precede $c$.
+  See [`common_cut_bands`](Erdos195/CommonCut.lean).
+
+The first result does not put the record in every residue class. The second
+allows different cuts for different pairs. The third allows different cuts
+for different classes and gives a smaller magnitude gap. Whether all these
+constraints can coexist in an avoiding listing remains open.
 
 ### A stronger bounded-ratio obstruction
 
