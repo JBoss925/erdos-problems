@@ -17,6 +17,7 @@ public import Erdos195.Record380
 public import Erdos195.Record60
 public import Erdos195.Record65
 public import Erdos195.RecordWindows
+public import Erdos195.RecordGrids
 public import Erdos195.CosetInversions
 public import Erdos195.IntervalObstruction
 public import Erdos195.PositiveRay
