@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **18-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **16,952 LOC**, **433 theorems/lemmas** — 359 public, 74 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **25-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,312 LOC**, **613 theorems/lemmas** — 372 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 18 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 25 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,878 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,885 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -85,38 +85,67 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,878 jobs`, *
 | [`RecordReduction.lean`](Erdos195/RecordReduction.lean) | 70 | 1 | Prescribe a positive tail record while eliminating slack |
 | [`RecordObstruction.lean`](Erdos195/RecordObstruction.lean) | 268 | 4 | 215 comparisons at record 150 exclude $C<17/5$ |
 | [`Record380.lean`](Erdos195/Record380.lean) | 2,214 | 10 | 1,727 comparisons at record 380 exclude $C<71/20$ |
+| [`ScaleOverlap.lean`](Erdos195/ScaleOverlap.lean) | 44 | 1 | Ratios of powers in an open interval |
+| [`ScaleTransfer.lean`](Erdos195/ScaleTransfer.lean) | 53 | 3 | Propagation through rounded dilations |
+| [`IntervalPropagation.lean`](Erdos195/IntervalPropagation.lean) | 87 | 3 | Transfer an interval of rank comparisons to smaller scales |
+| [`IntervalObstruction.lean`](Erdos195/IntervalObstruction.lean) | 85 | 2 | Analytic obstruction for $C<(3+\sqrt{17})/2$ |
+| [`PositiveRay.lean`](Erdos195/PositiveRay.lean) | 158 | 3 | Positive inputs alone suffice for $C<3$ |
+| [`Record60.lean`](Erdos195/Record60.lean) | 20,677 | 43 | 28 case splits exclude $C<4$ |
+| [`Record65.lean`](Erdos195/Record65.lean) | 58,248 | 125 | 82 case splits exclude $C<389/97$ |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 84 | 0 | Root umbrella module re-exporting all 18 verified submodules |
-| **Total** | **16,952** | **433** | **359 public / 74 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 92 | 0 | Root umbrella module re-exporting all 25 verified submodules |
+| **Total** | **96,312** | **613** | **372 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### A stronger bounded-ratio obstruction
 
-**Lean proves that every listing satisfying the bounded-ratio rule for
-$C<71/20=3.55$ and any real additive slack $K$ contains a monotone 4-AP.**
-See [`boundedRatio_lt_seventy_one_twentieths_with_slack`](Erdos195/Record380.lean)
-and the explicit endpoint corollary `boundedRatio_silverRatio_with_slack`.
-The rule requires $u$ to precede $v$ whenever $C|u|+K<|v|$.
+**Every listing satisfying the bounded-ratio rule for $C<389/97\approx4.01031$
+and any real additive slack $K$ contains a monotone 4-AP.** The rule requires
+$u$ to precede $v$ whenever $C|u|+K<|v|$. The Lean theorem
+[`boundedRatio_lt_389_div_97_with_slack`](Erdos195/Record65.lean)
+includes both $C=1+\sqrt2$ and $C=4$.
 
-Suppose an avoiding listing satisfies this rule. Increase $C$ to at least
-zero and choose $C<D<71/20$. The [record reduction](Erdos195/RecordReduction.lean)
-takes the first entry above a sufficiently large positive cutoff, writes it
-as $380m+r$ with $0\le r<380$, and restricts the listing to $m\mathbb Z+r$.
-In the resulting coordinates 380 precedes every larger integer.
-The bounded shift costs at most $(C+1)r$ in the comparison.
+Suppose an avoiding listing satisfies the rule. Increase $C$ to at least
+zero and choose $C<D<389/97$. The [record reduction](Erdos195/RecordReduction.lean)
+takes the first entry at or above a sufficiently large positive cutoff, writes it
+as $65m+r$ with $0\le r<65$, and restricts the listing to $m\mathbb Z+r$.
+In the resulting coordinates 65 precedes every larger integer.
+The shift costs at most $(C+1)r$ in the comparison.
 For $D|u|<|v|$, the gap $|v|-C|u|$ is at least $\min(1,D-C)$,
 so large $m$ absorbs both the shift and $K$.
 
-The [finite certificate](Erdos195/Record380.lean) starts with these record
-comparisons and all needed radial comparisons $71|u|\le20|v|$ with $v\ne0$.
-It applies transitivity and one AP rule. If two of the three successive
-comparisons along a nonconstant 4-AP point forward, the third must point
-backward. This forces both $-699\prec450$ and $450\prec-699$.
-Lean checks every step independently of the search program.
-The shorter [record 150 proof](Erdos195/RecordObstruction.lean) illustrates
-the same method for $C<17/5$.
+The [finite certificate](Erdos195/Record65.lean) uses integers from $-390$ to $390$.
+It starts with the record comparisons and $u\prec v$ whenever
+$389|u|\le97|v|$ and $v\ne0$. It applies transitivity and one AP rule.
+If two of the three successive comparisons along a nonconstant 4-AP point
+forward, the third must point backward. Each of 82 trials assumes one
+comparison, derives a cycle, then retains the opposite comparison.
+The final cycle forces both $144\prec134$ and $134\prec144$.
+Lean checks the comparisons directly. [A separate Python replay](lab/padic_automata/replay_records.py)
+needs only the trial pairs. The shorter [record 150 proof](Erdos195/RecordObstruction.lean)
+illustrates the same rules without case splits for $C<17/5$.
+
+### An analytic proof using intervals
+
+The [interval proof](Erdos195/IntervalObstruction.lean) reaches
+$C<(3+\sqrt{17})/2$ without a finite search. After eliminating slack
+and increasing $C$ slightly if necessary, assume $3<C<(3+\sqrt{17})/2$.
+Choose $C/(2C+1)<A<B<2/(C+1)$. Say that $x$ leads if it precedes
+every integer in $(Ax,Bx)$. A positive tail record leads by applying the
+AP rule to $(2b-x,b,x,2x-b)$ for each $b$ in this interval.
+
+If $x$ leads and $A/(2-B)<y/x<B/(2-A)$, then $y$ leads too.
+Indeed, for $Ay<b<By$ we have $y\prec x\prec 2y-b$ and $2b-y\prec b$.
+Iterating two nearby scale factors gives leading integers $r,s$ with
+$Ar<s<Br$. A sufficiently large initial record makes rounding harmless.
+Pick $As<z<Bs$. Then $r\prec s\prec z$, but $z<r/4$ forces $z\prec r$.
+
+The [positive-ray variant](Erdos195/PositiveRay.lean) excludes $C<3$ with
+arbitrary slack using only comparisons of positive integers. It even allows
+an arbitrary injective ranking on those inputs and needs avoidance only
+of increasing 4-APs there.
 
 ### The elementary argument
 
@@ -133,7 +162,7 @@ successive magnitude ratios $b/(x-2b)$ and $x/b$ both tend to $1/r$,
 since $1-2r=r^2$. Both denominators grow without bound, so a bounded-ratio
 rule with any smaller constant eventually forces both comparisons despite $K$.
 
-The record certificates above leave $C=71/20$ and larger constants unresolved in Lean. The finite
+The record certificates above leave $C=389/97$ and larger constants unresolved in Lean. The finite
 SAT experiments in Corridor II concern specific constants and windows.
 This argument does not settle whether an unrestricted avoiding listing exists.
 
@@ -142,4 +171,5 @@ This argument does not settle whether an unrestricted avoiding listing exists.
 ```powershell
 cd 195
 lake build
+python3 lab/padic_automata/replay_records.py
 ```
