@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **25-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,312 LOC**, **613 theorems/lemmas** — 372 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **26-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,371 LOC**, **614 theorems/lemmas** — 373 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 25 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 26 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,885 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,886 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -92,12 +92,13 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,885 jobs`, *
 | [`PositiveRay.lean`](Erdos195/PositiveRay.lean) | 158 | 3 | Positive inputs alone suffice for $C<3$ |
 | [`Record60.lean`](Erdos195/Record60.lean) | 20,677 | 43 | 28 case splits exclude $C<4$ |
 | [`Record65.lean`](Erdos195/Record65.lean) | 58,248 | 125 | 82 case splits exclude $C<389/97$ |
+| [`CosetInversions.lean`](Erdos195/CosetInversions.lean) | 57 | 1 | Arbitrarily late inversions in every residue class |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 92 | 0 | Root umbrella module re-exporting all 25 verified submodules |
-| **Total** | **96,312** | **613** | **372 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 94 | 0 | Root umbrella module re-exporting all 26 verified submodules |
+| **Total** | **96,371** | **614** | **373 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### A stronger bounded-ratio obstruction
 
@@ -106,6 +107,13 @@ and any real additive slack $K$ contains a monotone 4-AP.** The rule requires
 $u$ to precede $v$ whenever $C|u|+K<|v|$. The Lean theorem
 [`boundedRatio_lt_389_div_97_with_slack`](Erdos195/Record65.lean)
 includes both $C=1+\sqrt2$ and $C=4$.
+
+**Necessary condition for unrestricted avoidance.** By
+[`late_coset_inversions`](Erdos195/CosetInversions.lean), in any avoiding
+listing, for every $m\ne0$, residue $r$, prefix length $N$, $1\le C<389/97$
+and real $K$, there are $u,v\in m\mathbb Z+r$ with
+$N<f^{-1}(v)<f^{-1}(u)$ and $|v|>C|u|+K$. This uses the original
+magnitudes, even when the residue class is translated.
 
 Suppose an avoiding listing satisfies the rule. Increase $C$ to at least
 zero and choose $C<D<389/97$. The [record reduction](Erdos195/RecordReduction.lean)

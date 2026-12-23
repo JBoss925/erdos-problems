@@ -16,6 +16,7 @@ public import Erdos195.RecordObstruction
 public import Erdos195.Record380
 public import Erdos195.Record60
 public import Erdos195.Record65
+public import Erdos195.CosetInversions
 public import Erdos195.IntervalObstruction
 public import Erdos195.PositiveRay
 public import Erdos195.FlagBarriersAndTwinNoGo
@@ -75,6 +76,7 @@ Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permu
 - `Erdos195.IntervalPropagation` and `IntervalObstruction`: Analytic bound (3 + √17)/2.
 - `Erdos195.PositiveRay`: Positive inputs alone suffice below C = 3.
 - `Erdos195.Record60` and `Record65`: Finite case splits exclude C < 4 and C < 389/97.
+- `Erdos195.CosetInversions`: Every affine copy contains arbitrarily late large inversions.
 - `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
   `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary
   Szemerédi Atom-Annihilation Lemma (`±m * t`), and zero-SAT 5-line 3-Band Twin-Ray Obstruction.
