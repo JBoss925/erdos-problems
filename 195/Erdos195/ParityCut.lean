@@ -33,7 +33,7 @@ private theorem parity_both {f : ℕ ≃ ℤ} {N K n : ℕ} {a b : ℤ} (h : a%2
 
 /-- Once the small anchors are in place, the midpoint of a record is
 unvisited if the corresponding fourth term is still unvisited. -/
-private theorem parity_half {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {L : ℤ}
+theorem parity_half {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {L : ℤ}
     (late : ∀ z : ℤ, L < |z| → rankGrowth f 2 < f.symm z)
     {b : ℤ} (hb : 2*L+4 < |b|) (r : ℤ) (hL : 0 ≤ L)
     (far : ∀ z : ℤ, z%2 = r%2 → 3*|b|-2 ≤ 2*|z| → f.symm b < f.symm z) :
@@ -113,7 +113,7 @@ private theorem parity_rectangle {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) 
   · exact parity_cross hno late hN hL (hN v (by omega)) (by omega : v%2 ≠ r%2)
       hv.symm hr.symm h₂ h₁ hrg hvr h hsu
 
-private theorem anchor_forces {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+theorem anchor_forces {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {L : ℤ} (late : ∀ z : ℤ, L < |z| → rankGrowth f 2 < f.symm z)
     {a b x P : ℤ} (ha : 0 ≤ a ∧ a ≤ 1)
     (hx : L < |x|) (hxb : f.symm x < f.symm b) (hprev : ∀ z, f.symm z < f.symm b → |z| ≤ P)
@@ -201,7 +201,7 @@ private theorem parity_large_jump {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
 
 /-- One parity reaches the threshold second. Its first crossing is a record,
 and the previous global maximum belongs to the other parity. -/
-private theorem exists_second_parity_record (f : ℕ ≃ ℤ) (D : ℤ) :
+theorem exists_second_parity_record (f : ℕ ≃ ℤ) (D : ℤ) :
     ∃ b p : ℤ, D < |b| ∧ D < |p| ∧ f.symm p < f.symm b ∧ p%2 ≠ b%2 ∧
       (∀ z, f.symm z < f.symm b → |z| ≤ |p|) ∧
       (∀ z : ℤ, z%2 = b%2 → |b| < |z| → f.symm b < f.symm z) := by
