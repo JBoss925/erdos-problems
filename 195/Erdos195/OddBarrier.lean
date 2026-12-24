@@ -56,7 +56,7 @@ private theorem starts (q : ℕ) (hq : Odd q) (t r : ℤ) (hr : 0 ≤ r) (hr' : 
     linarith
   rw [heq, Int.add_mul_emod_self_left, Int.emod_eq_of_lt hr hr']
 
-private theorem odd_cut (f : ℕ ≃ ℤ)
+theorem odd_cut (f : ℕ ≃ ℤ)
     (iso : ∀ x y, f.symm x < f.symm y ↔ adenRank x < adenRank y)
     (k q N : ℕ) (K : ℤ) (hq : Odd q) :
     ∃ n, CutAt f k q N K n (8 * q) := by
@@ -119,14 +119,9 @@ private theorem odd_cut (f : ℕ ≃ ℤ)
         abs_of_pos (by linarith : 0 < v a + j*(8*(q : ℤ)))]
     linarith [Int.self_le_toNat K]
 
-/-- Adenwalla's listing avoids monotone five-term progressions while realizing
-synchronized inversions modulo every odd number, including arbitrary odd prime
-products. The stride depends only on the modulus. -/
-theorem exists_five_free_odd_cuts :
-    ∃ f : ℕ ≃ ℤ, ¬ HasMonotoneAP f 5 ∧
-      ∀ k q N : ℕ, ∀ K : ℤ, Odd q → ∃ n, CutAt f k q N K n (8 * q) := by
-  obtain ⟨f,iso⟩ := exists_equiv_order_iso_of_injective adenRank adenRank_injective
-  refine ⟨f,?_,odd_cut f iso⟩
+theorem five_free_of_order_iso (f : ℕ ≃ ℤ)
+    (iso : ∀ x y, f.symm x < f.symm y ↔ adenRank x < adenRank y) :
+    ¬ HasMonotoneAP f 5 := by
   rw [hasMonotoneAP_equiv_iff_rank f (by omega)]
   rintro ⟨a,d,hd,h⟩
   have h0 := (iso _ _).mp (h 0 (by omega))
@@ -135,5 +130,14 @@ theorem exists_five_free_odd_cuts :
   have h3 := (iso _ _).mp (h 3 (by omega))
   norm_num at h0 h1 h2 h3
   exact adenRank_no_5AP a d hd ⟨h0,h1,h2,h3⟩
+
+/-- Adenwalla's listing avoids monotone five-term progressions while realizing
+synchronized inversions modulo every odd number, including arbitrary odd prime
+products. The stride depends only on the modulus. -/
+theorem exists_five_free_odd_cuts :
+    ∃ f : ℕ ≃ ℤ, ¬ HasMonotoneAP f 5 ∧
+      ∀ k q N : ℕ, ∀ K : ℤ, Odd q → ∃ n, CutAt f k q N K n (8 * q) := by
+  obtain ⟨f,iso⟩ := exists_equiv_order_iso_of_injective adenRank adenRank_injective
+  exact ⟨f,five_free_of_order_iso f iso,odd_cut f iso⟩
 
 end Erdos195.Adenwalla
