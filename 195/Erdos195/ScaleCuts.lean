@@ -1,6 +1,7 @@
 module
 
 public import Erdos195.AnnularRuns
+public import Erdos195.EqualStride
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -63,5 +64,19 @@ theorem scale_cuts_of_partition (k L : ℕ) (hL : 0 < L)
     exact early j hj
   · rw [eqA]
     exact (late i hi).trans (inv _ (by nlinarith))
+
+/-- Every sufficiently large prescribed scale in each coset admits a single
+late cut separating parallel length-k progressions by a factor greater
+than four. The stride bound depends only on k. -/
+theorem parallel_scale_cuts (k : ℕ) (hk : 0 < k) :
+    ∃ W : ℕ, ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
+      ∀ q r : ℤ, q ≠ 0 → ∀ (N : ℕ) (K : ℤ), ∃ T : ℤ, ∀ t : ℤ, T < t →
+      ∃ u v d : ℤ, ∃ n : ℕ, 0 < d ∧ d ≤ W ∧
+        SeparatedRuns f q r N K k n (fun i => q*(u+i*d)+r) (fun i => q*(v+i*d)+r) ∧
+        ∀ i j : ℕ, i < k → j < k →
+          t < 2*|u+i*d| ∧ |v+j*d| ≤ 1060001*t ∧
+          4*|u+i*d|+(t-6*W) < |v+j*d| := by
+  obtain ⟨L,hL,partition⟩ := equal_stride_cut k hk
+  exact scale_cuts_of_partition k L hL partition hk
 
 end Erdos195
