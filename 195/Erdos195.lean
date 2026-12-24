@@ -92,6 +92,10 @@ Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permu
 - `Erdos195.RecordWindows`: Simultaneous missing residue representatives at record cuts.
 - `Erdos195.RecordGrids` and `CosetRuns`: Progressions of late inversion pairs in every coset.
 - `Erdos195.CommonCut`: A single late cut separates two progressions at each large scale.
+- `Erdos195.FactorFourCut`: One cut separates whole progressions in a coset.
+- `Erdos195.ParityChildren`: Both children of any coset have simultaneous additive inversions.
+- `Erdos195.ScaleCuts`: Equal-stride progressions occur at every sufficiently large scale.
+- `Erdos195.JointPrimeCuts`: One cut and stride serve arbitrary finite subfamilies of primes.
 - `Erdos195.CosetInversions`: Every affine copy contains arbitrarily late large inversions.
 - `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
   `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary

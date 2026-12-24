@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "stats": {
-    "node_count": 102,
-    "edge_count": 491,
-    "resolved_edge_count": 491,
+    "node_count": 103,
+    "edge_count": 495,
+    "resolved_edge_count": 495,
     "dangling_edge_count": 0,
-    "cross_domain_edge_count": 377,
-    "cross_domain_bridge_ratio": 0.7678,
+    "cross_domain_edge_count": 378,
+    "cross_domain_bridge_ratio": 0.7636,
     "by_type": {
       "bridge": 23,
       "concept": 4,
       "construction": 3,
       "experiment": 26,
       "hypothesis": 8,
-      "lean-module": 11,
+      "lean-module": 12,
       "obstruction": 6,
       "paper": 4,
       "problem": 1,
@@ -26,7 +26,7 @@
       "dynamics": 13,
       "game-theory": 5,
       "geometry": 4,
-      "lean": 11,
+      "lean": 12,
       "order-theory": 7,
       "p-adic": 7,
       "probability": 5,
@@ -36,7 +36,7 @@
     "by_status": {
       "conjectured": 2,
       "experimental": 16,
-      "formalized": 16,
+      "formalized": 17,
       "open": 28,
       "proven": 40
     },
@@ -44,11 +44,11 @@
       "analogous_to": 75,
       "bridges": 163,
       "contradicts": 5,
-      "depends_on": 70,
+      "depends_on": 73,
       "formalizes": 55,
       "implies": 33,
       "inspired_by": 22,
-      "obstructs": 15,
+      "obstructs": 16,
       "reformulates": 8,
       "tests": 38,
       "witnesses": 7
@@ -568,7 +568,7 @@
         "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean"
       ],
       "out_degree": 0,
-      "in_degree": 62
+      "in_degree": 63
     },
     {
       "id": "erdos-195-status-and-formalization",
@@ -1363,7 +1363,7 @@
         "195/Erdos195/BoundedRatioAndBase3.lean"
       ],
       "out_degree": 5,
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "lean-195-continuous",
@@ -1442,7 +1442,35 @@
         "195/Erdos195/ForcedDigraph.lean"
       ],
       "out_degree": 4,
-      "in_degree": 4
+      "in_degree": 5
+    },
+    {
+      "id": "lean-195-joint-prime-cuts",
+      "title": "Shared factor-four cuts for finite families of primes",
+      "type": "lean-module",
+      "domain": "lean",
+      "status": "formalized",
+      "confidence": "high",
+      "author": "Codex",
+      "created": "2026-12-23",
+      "rel_path": "lean/lean-195-joint-prime-cuts.md",
+      "tags": [
+        "erdos-195",
+        "lean4",
+        "residue-classes",
+        "bounded-ratio",
+        "ultrafilters"
+      ],
+      "sources": [
+        "195/Erdos195/JointPrimeCuts.lean",
+        "195/Erdos195/PrimeCuts.lean",
+        "195/Erdos195/UniformCuts.lean",
+        "195/Erdos195/ProjectionBound.lean",
+        "195/Erdos195/EqualStride.lean",
+        "195/Erdos195/Annulus.lean"
+      ],
+      "out_degree": 4,
+      "in_degree": 0
     },
     {
       "id": "lean-195-joint23-sharp-ratio",
@@ -1518,7 +1546,7 @@
         "195/Erdos195/Obstructions.lean"
       ],
       "out_degree": 6,
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "lean-195-phase2-discoveries",
@@ -4541,6 +4569,34 @@
       "rel": "formalizes",
       "note": "Formalizes exact Pincer 2-Cycle finite deadlock obstruction in Lean 4",
       "cross_domain": true
+    },
+    {
+      "src": "lean-195-joint-prime-cuts",
+      "dst": "erdos-195-problem",
+      "rel": "obstructs",
+      "note": "Any avoiding listing must satisfy the simultaneous cut constraints.",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-joint-prime-cuts",
+      "dst": "lean-195-bounded-ratio-base3",
+      "rel": "depends_on",
+      "note": "Uses the bounded-ratio framework and the finite record certificate.",
+      "cross_domain": false
+    },
+    {
+      "src": "lean-195-joint-prime-cuts",
+      "dst": "lean-195-forced-digraph",
+      "rel": "depends_on",
+      "note": "The finite certificate uses the two forced comparison rules.",
+      "cross_domain": false
+    },
+    {
+      "src": "lean-195-joint-prime-cuts",
+      "dst": "lean-195-obstructions",
+      "rel": "depends_on",
+      "note": "Uses the formalized finite van der Waerden theorem.",
+      "cross_domain": false
     },
     {
       "src": "lean-195-joint23-sharp-ratio",

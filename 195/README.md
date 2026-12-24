@@ -5,9 +5,9 @@
 > **Status:** Open — formally bracketed to **$k \in \{3, 4\}$** (and rigorously proven in `Erdos195/UpperBound.lean` matching DeepMind's `FormalConjectures/ErdosProblems/195.lean` `rfl`-identically).
 
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
-1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **102 nodes**, **491 resolved edges**, **76.78% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
+1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **30-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **96,830 LOC**, **624 theorems/lemmas** — 383 public, 241 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **51-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **99,127 LOC**, **687 theorems/lemmas** — 422 public, 265 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -17,9 +17,9 @@ The Knowledge Graph connects primary 1975–2026 literature, cross-domain Langla
 
 | Metric | Value |
 |---|---|
-| Total Nodes | **102** (`additive-combinatorics`: 20, `computation`: 13, `dynamics`: 13, `lean`: 11, `spectral-fourier`: 10, `order-theory`: 7, `p-adic`: 7, `automata-logic`: 6, `game-theory`: 5, `probability`: 5, `geometry`: 4, `topology`: 1) |
-| Total Edges | **491** (491 resolved, 0 dangling; 377 cross-domain = **76.78%**) |
-| Node Types | `experiment` (26), `bridge` (23), `theorem` (16), `lean-module` (11), `hypothesis` (8), `obstruction` (6), `concept` (4), `paper` (4), `construction` (3), `problem` (1) |
+| Total Nodes | **103** (`additive-combinatorics`: 20, `computation`: 13, `dynamics`: 13, `lean`: 12, `spectral-fourier`: 10, `order-theory`: 7, `p-adic`: 7, `automata-logic`: 6, `game-theory`: 5, `probability`: 5, `geometry`: 4, `topology`: 1) |
+| Total Edges | **495** (495 resolved, 0 dangling; 378 cross-domain = **76.36%**) |
+| Node Types | `experiment` (26), `bridge` (23), `theorem` (16), `lean-module` (12), `hypothesis` (8), `obstruction` (6), `concept` (4), `paper` (4), `construction` (3), `problem` (1) |
 | Key Maps | [`kg/MOC.md`](kg/MOC.md) (auto-generated Obsidian Map of Content), [`kg/LANGLANDS_MAP.md`](kg/LANGLANDS_MAP.md) (cross-domain strategic synthesis), [`kg/SCHEMA.md`](kg/SCHEMA.md) |
 
 ### Quick CLI Commands (Zero External Python Dependencies)
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 30 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 51 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,890 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -91,23 +91,70 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,890 jobs`, *
 | [`IntervalObstruction.lean`](Erdos195/IntervalObstruction.lean) | 85 | 2 | Analytic obstruction for $C<(3+\sqrt{17})/2$ |
 | [`PositiveRay.lean`](Erdos195/PositiveRay.lean) | 158 | 3 | Positive inputs alone suffice for $C<3$ |
 | [`Record60.lean`](Erdos195/Record60.lean) | 20,677 | 43 | 28 case splits exclude $C<4$ |
-| [`Record65.lean`](Erdos195/Record65.lean) | 58,254 | 125 | 82 case splits exclude $C<389/97$ |
+| [`Record65.lean`](Erdos195/Record65.lean) | 58,259 | 126 | 82 case splits exclude $C<389/97$ |
 | [`RecordWindows.lean`](Erdos195/RecordWindows.lean) | 117 | 4 | Half-scale gaps at a common record cut on either ray |
 | [`RecordGrids.lean`](Erdos195/RecordGrids.lean) | 72 | 2 | Repeated inversion patterns on affine grids through a record |
-| [`CosetRuns.lean`](Erdos195/CosetRuns.lean) | 109 | 2 | Arbitrarily long progressions of inversion pairs in every residue class |
+| [`CosetRuns.lean`](Erdos195/CosetRuns.lean) | 134 | 3 | Arbitrarily long progressions of inversion pairs in every residue class |
 | [`CommonCut.lean`](Erdos195/CommonCut.lean) | 148 | 2 | Two progressions separated by one cut at every sufficiently large scale |
+| [`FirstRun.lean`](Erdos195/FirstRun.lean) | 57 | 1 | First completed progression of bounded diameter |
+| [`PairCut.lean`](Erdos195/PairCut.lean) | 33 | 2 | Separate subruns of ordered pairs |
+| [`GridGeometry.lean`](Erdos195/GridGeometry.lean) | 60 | 3 | Magnitude bounds across nearby grids |
+| [`GridRuns.lean`](Erdos195/GridRuns.lean) | 48 | 2 | Nonconstant progressions in grid columns |
+| [`GridAlternatives.lean`](Erdos195/GridAlternatives.lean) | 85 | 2 | A failed record comparison or a factor-four inversion |
+| [`CutExtraction.lean`](Erdos195/CutExtraction.lean) | 90 | 2 | Replace a constant grid column by the first completed run |
+| [`CosetCutTransfer.lean`](Erdos195/CosetCutTransfer.lean) | 93 | 2 | Transfer across signs, translations and prefixes |
+| [`FactorFourCut.lean`](Erdos195/FactorFourCut.lean) | 44 | 1 | One cut between two progressions with a factor-four gap |
+| [`ParityCut.lean`](Erdos195/ParityCut.lean) | 283 | 11 | Simultaneous additive gaps for even and odd integers |
+| [`ParityChildren.lean`](Erdos195/ParityChildren.lean) | 60 | 1 | Simultaneous additive gaps in both children of any coset |
+| [`ParallelAnchors.lean`](Erdos195/ParallelAnchors.lean) | 114 | 2 | Progressions of anchors with a common grid step |
+| [`ParallelPairs.lean`](Erdos195/ParallelPairs.lean) | 156 | 3 | Parallel inversion pairs with bounded stride |
+| [`Annulus.lean`](Erdos195/Annulus.lean) | 65 | 1 | A finite inversion witness avoiding the origin |
+| [`AnnularRuns.lean`](Erdos195/AnnularRuns.lean) | 68 | 2 | Uniform bounds for repeated witnesses |
+| [`EqualStride.lean`](Erdos195/EqualStride.lean) | 179 | 5 | Equal-stride rank partition by counting disjoint rank intervals |
+| [`ScaleCuts.lean`](Erdos195/ScaleCuts.lean) | 82 | 2 | Parallel factor-four cuts at every sufficiently large scale |
+| [`ColoredCuts.lean`](Erdos195/ColoredCuts.lean) | 113 | 1 | Combining local cuts with matching coefficients and steps |
+| [`ProjectionBound.lean`](Erdos195/ProjectionBound.lean) | 172 | 4 | Reciprocal sum bound for missing projections |
+| [`UniformCuts.lean`](Erdos195/UniformCuts.lean) | 160 | 2 | Stabilize rank orders independently of the label count |
+| [`PrimeCuts.lean`](Erdos195/PrimeCuts.lean) | 214 | 10 | Simultaneous cuts across all classes of a prime modulus |
+| [`JointPrimeCuts.lean`](Erdos195/JointPrimeCuts.lean) | 78 | 2 | One cut and stride for finite selections from a fixed family of primes |
 | [`CosetInversions.lean`](Erdos195/CosetInversions.lean) | 57 | 1 | Arbitrarily late inversions in every residue class |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 101 | 0 | Root umbrella module re-exporting all 30 verified submodules |
-| **Total** | **96,830** | **624** | **383 public / 241 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 114 | 0 | Root umbrella module re-exporting all 51 verified submodules |
+| **Total** | **99,127** | **687** | **422 public / 265 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
-These three results assume only that the listing avoids monotone 4-APs.
-They impose different kinds of simultaneous constraints.
+**One cut and stride across multiple prime moduli.** Assume a listing
+$f$ avoids monotone 4-APs. [`joint_prime_cuts`](Erdos195/JointPrimeCuts.lean)
+gives a fixed set $P$ of primes such that
+
+$$\sum_{p\in P}\frac1p=\infty,\qquad \sum_{p\notin P}\frac1p<\infty.$$
+
+Choose any nonempty finite $S\subset P$, length $k\ge1$, prefix bound $N$,
+and integer $K$. There is a single rank cut $n$ and a single positive stride
+$d$ divisible by every prime in $S$. For each $p\in S$, every residue class
+modulo $p$ contains an outer and an inner $k$-term progression of stride $d$.
+For that prime, every outer point $v$ and every inner point $u$, even from
+different classes, satisfy
+
+$$N<f^{-1}(v)\le n<f^{-1}(u),\qquad |v|>4|u|+K.$$
+
+The family $P$ may depend on the listing. It is fixed before choosing
+$S,k,N,K$. A [proof outline](kg/nodes/lean/lean-195-joint-prime-cuts.md)
+explains the finite grid, rank partition, and projection count. The theorem
+does not guarantee a specified prime such as 2, or coverage modulo the
+product of the primes. **No contradiction with avoidance has been proved.**
+
+**Other synchronized cuts.** [`parallel_scale_cuts`](Erdos195/ScaleCuts.lean)
+forces the factor-four separation in any one prescribed residue class at
+every sufficiently large scale. [`simultaneous_coset_children`](Erdos195/ParityChildren.lean)
+gives arbitrarily large additive gaps at one cut in both classes modulo
+$2m$ inside any chosen class modulo $m$.
+
+### Earlier unrestricted constraints
 
 * **One cut across all small moduli.** Fix a width $R$ and a prefix length $N$.
   On either ray choose a sufficiently distant record $x$, meaning that it
@@ -138,11 +185,6 @@ They impose different kinds of simultaneous constraints.
   For a point $b$ already seen before the pivot $c$, the anchor $2b-c$
   forces $2c-b$ to precede $c$.
   See [`common_cut_bands`](Erdos195/CommonCut.lean).
-
-The first result does not put the record in every residue class. The second
-allows different cuts for different pairs. The third allows different cuts
-for different classes and gives a smaller magnitude gap. Whether all these
-constraints can coexist in an avoiding listing remains open.
 
 ### A stronger bounded-ratio obstruction
 

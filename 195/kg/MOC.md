@@ -4,9 +4,9 @@
 
 ## Graph Overview
 
-- **Nodes:** 102
-- **Edges:** 491 (491 resolved, 0 dangling)
-- **Cross-Domain Bridges:** 377 (bridge ratio: 76.78%)
+- **Nodes:** 103
+- **Edges:** 495 (495 resolved, 0 dangling)
+- **Cross-Domain Bridges:** 378 (bridge ratio: 76.36%)
 
 ### Domain Distribution
 
@@ -23,7 +23,7 @@
 | `topology` | 1 |
 | `probability` | 5 |
 | `computation` | 13 |
-| `lean` | 11 |
+| `lean` | 12 |
 
 ## Nodes by Domain
 
@@ -34,7 +34,7 @@
 - [[chaotic-orders-abj-hirose-saito-karolyi-komjath]] — Chaotic Orderings and Well-Orderings: Ardal–Brown–Jungić (2011), Károlyi–Komjáth (2017), and Hirose–Saito (2025) (`theorem`, *proven*, in:6 out:4)
 - [[degs-1977-classical-foundations]] — Odda (1975) and Davis–Entringer–Graham–Simmons (1977): Foundations of Monotone AP Avoidance (`paper`, *proven*, in:4 out:4)
 - [[erdos-195-bottleneck-synthesis]] — Synthesis: The Exact Mathematical Bottlenecks Separating k = 3 from k = 4 on Z (Dec 2026) (`hypothesis`, *open*, in:0 out:7)
-- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:62 out:0)
+- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:63 out:0)
 - [[erdos-195-status-and-formalization]] — Erdős Problem #195: Live Open Status, Formal Conjectures Lean 4 Specification, and Companion #196 (`paper`, *open*, in:3 out:5)
 - [[feingold-2026-automatic-orders-and-ho-obstructions]] — Feingold (Dec 2026): All-Stages Ho Non-Extendability, Two-Level Parity-Trie Dichotomy, DRAT Automatic Order Exclusions, and P_109 (`obstruction`, *proven*, in:6 out:4)
 - [[flag-sign-pincer-fork3-exact-rational-34708]] — Outward Sign-Pincer 6-AP, Union-Tail Fork-3, and Exact Rational Q-Certificate (3.4708) (`experiment`, *proven*, in:2 out:5)
@@ -106,15 +106,16 @@
 - [[geom-balanced-22-shear-ho-deadlock-and-lopez-seams]] — Balanced (2+2) Crossing-Rectangle Deadlock of Twin Ho Rays, Bounded-Horizon Lopez Seam Obstruction, and 2D Mirsky/Zarankiewicz Diagnostics (`experiment`, *proven*, in:1 out:9)
 - [[geom-grid-class-obstruction]] — Geometric Grid Classes & Monotone Curve Decompositions of 4-AP-Free Bijections (`bridge`, *open*, in:3 out:4)
 
-### `lean` (11)
+### `lean` (12)
 
-- [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean-module`, *formalized*, in:1 out:5)
+- [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean-module`, *formalized*, in:2 out:5)
 - [[lean-195-continuous]] — Lean 4 Formalization: Continuous Erdős #195 — Bit-Flip Involution (0 monotone 5-APs), Staggered (4,2) Polarity Shells (k_cont^ae <= 4) & Universal Mixed-Radix 4-AP Theorem (k_cont^mixed-radix = 4) (`lean-module`, *formalized*, in:0 out:6)
 - [[lean-195-flag-barriers]] — Lean 4 Formalization: Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP (3/2), Finitary Atom-Annihilation & 5-Line 3-Band Twin-Ray No-Go (`lean-module`, *formalized*, in:0 out:5)
-- [[lean-195-forced-digraph]] — Lean 4 Formalization: Forced-Precedence Digraph D(P_n), Acyclicity, Pincer 2-Cycle & Ancestor-Cone Bound (`lean-module`, *formalized*, in:4 out:4)
+- [[lean-195-forced-digraph]] — Lean 4 Formalization: Forced-Precedence Digraph D(P_n), Acyclicity, Pincer 2-Cycle & Ancestor-Cone Bound (`lean-module`, *formalized*, in:5 out:4)
+- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean-module`, *formalized*, in:0 out:4)
 - [[lean-195-joint23-sharp-ratio]] — Lean 4 Formalization: Branch-Free C < 15/7 Bounded-Ratio Proof, Joint (2,3)-Scale Rigidity (x < -4x), 2/3-Contraction & Halo Reach (`lean-module`, *formalized*, in:0 out:3)
 - [[lean-195-langlands-bridges]] — Lean 4 Formalization: Coset-Bias Contraction, Mirsky Layers, 2-adic/3-adic Triangles & Scale-Invariant 3x<2x Rigidity (`lean-module`, *formalized*, in:5 out:5)
-- [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean-module`, *formalized*, in:1 out:6)
+- [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean-module`, *formalized*, in:2 out:6)
 - [[lean-195-phase2-discoveries]] — Lean 4 Formalization: Convex-Hull Localization, D^(∞) Closure, 2-Adic Twin Rays, Ho Deadlocks, Coset-Averaged limsup & Zero-Loss Fourier Contraction (`lean-module`, *formalized*, in:1 out:10)
 - [[lean-195-scaffold]] — Lean 4 Formalization Scaffold, Verbatim DeepMind Statement, and {3, 4} Bracket for Erdős #195 (`lean-module`, *formalized*, in:5 out:5)
 - [[lean-195-two-ray]] — Lean 4 Formalization: Márquez Two-Ray Equivalence (three_iff_no_cross), Twin-Ray Sufficiency & Gap-Collapse (`lean-module`, *formalized*, in:2 out:4)
@@ -285,12 +286,13 @@
 - [[sat-smt-transducer-and-window-synthesis]] — Dual SAT/SMT/CP-SAT Architecture: Precedence-Encoded Rank Refutation & Transducer Synthesis (`computation`, *experimental*)
 - [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`additive-combinatorics`, *conjectured*)
 
-### `lean-module` (11)
+### `lean-module` (12)
 
 - [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean`, *formalized*)
 - [[lean-195-continuous]] — Lean 4 Formalization: Continuous Erdős #195 — Bit-Flip Involution (0 monotone 5-APs), Staggered (4,2) Polarity Shells (k_cont^ae <= 4) & Universal Mixed-Radix 4-AP Theorem (k_cont^mixed-radix = 4) (`lean`, *formalized*)
 - [[lean-195-flag-barriers]] — Lean 4 Formalization: Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP (3/2), Finitary Atom-Annihilation & 5-Line 3-Band Twin-Ray No-Go (`lean`, *formalized*)
 - [[lean-195-forced-digraph]] — Lean 4 Formalization: Forced-Precedence Digraph D(P_n), Acyclicity, Pincer 2-Cycle & Ancestor-Cone Bound (`lean`, *formalized*)
+- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean`, *formalized*)
 - [[lean-195-joint23-sharp-ratio]] — Lean 4 Formalization: Branch-Free C < 15/7 Bounded-Ratio Proof, Joint (2,3)-Scale Rigidity (x < -4x), 2/3-Contraction & Halo Reach (`lean`, *formalized*)
 - [[lean-195-langlands-bridges]] — Lean 4 Formalization: Coset-Bias Contraction, Mirsky Layers, 2-adic/3-adic Triangles & Scale-Invariant 3x<2x Rigidity (`lean`, *formalized*)
 - [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean`, *formalized*)
@@ -498,6 +500,7 @@
 | [[lean-195-forced-digraph]] | `formalizes` | [[forced-precedence-digraph-and-potential]] | `lean` → `game-theory` | Formalizes Closed-3-AP Prefix Law, ForcedEdge/ForcedPath, forced_digraph_acyclic, source_peeling_law, pincer_two_cycle_obstruction, and ancestor_cone_rank_bound in Lean 4 |
 | [[lean-195-forced-digraph]] | `formalizes` | [[martini-2026-rank-growth-bounds]] | `lean` → `additive-combinatorics` | Machine-verifies ancestor_cone_rank_bound linking D(P_n) ancestor cones to Martini rankGrowth |
 | [[lean-195-forced-digraph]] | `formalizes` | [[rosales-2026-safe-completion-obstructions]] | `lean` → `additive-combinatorics` | Formalizes exact Pincer 2-Cycle finite deadlock obstruction in Lean 4 |
+| [[lean-195-joint-prime-cuts]] | `obstructs` | [[erdos-195-problem]] | `lean` → `additive-combinatorics` | Any avoiding listing must satisfy the simultaneous cut constraints. |
 | [[lean-195-joint23-sharp-ratio]] | `formalizes` | [[padic-bounded-ratio-branchfree-proof-1ray-and-v3-sparsity]] | `lean` → `automata-logic` | Formalizes zero-branching boundedRatio_lt_fifteen_sevenths_int_impossible and boundedRatio_lt_fifteen_sevenths_with_slack in Lean 4 |
 | [[lean-195-joint23-sharp-ratio]] | `formalizes` | [[padic-joint23-rigidity-x-lt-neg4x-and-3div-extinction]] | `lean` → `p-adic` | Formalizes joint23_scaleInvariant_lt_neg_four_mul, joint23_two_thirds_contraction, joint23_eventually_pow_two_dominates, and two_scaleInvariant_halo_reach in Lean 4 |
 | [[lean-195-langlands-bridges]] | `formalizes` | [[additive-energy-self-similar-density-increment]] | `lean` → `spectral-fourier` | Formalizes coset_bias_contraction_nat, coset_bias_contraction_freq, and linear_rank_equidistribution_or_blowup_dichotomy in Lean 4 |
