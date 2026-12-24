@@ -28,6 +28,7 @@ public import Erdos195.ParityChildren
 public import Erdos195.Annulus
 public import Erdos195.ScaleCuts
 public import Erdos195.PrimeCuts
+public import Erdos195.JointPrimeCuts
 public import Erdos195.CosetInversions
 public import Erdos195.IntervalObstruction
 public import Erdos195.PositiveRay

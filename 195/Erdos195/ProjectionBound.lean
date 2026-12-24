@@ -82,15 +82,16 @@ private theorem median_split {α : Type} (S : Finset α) (p : α → ℕ) :
   rw [he] at h'
   omega
 
-/-- Many coordinates force one on which both halves of a single color
-project surjectively. The label p may tie and the median belongs to both halves. -/
-theorem shared_projection {ι : Type} [Fintype ι] [DecidableEq ι]
+/-- One pivot serves all coordinates except those charged to a bounded
+reciprocal sum. The costs account for missing values in either half. -/
+theorem shared_projection_budget {ι : Type} [Fintype ι] [DecidableEq ι]
     (m : ι → ℕ) (hm : ∀ i, 0 < m i) {C : ℕ} (hc : 0 < C)
-    (mass : 4*(C : ℝ) < ∑ i, 1/(m i : ℝ))
     (color : (∀ i, Fin (m i)) → Fin C) (p : (∀ i, Fin (m i)) → ℕ) :
-    ∃ i : ι, ∃ c : Fin C, ∃ t : ℕ, ∀ a : Fin (m i),
-      (∃ x, color x = c ∧ x i = a ∧ p x ≤ t) ∧
-      (∃ y, color y = c ∧ y i = a ∧ t ≤ p y) := by
+    ∃ (c : Fin C) (z : ∀ i, Fin (m i)) (loss : ι → ℝ),
+      (∀ i, 0 ≤ loss i) ∧ (∑ i, loss i) ≤ 4*(C : ℝ) ∧
+      ∀ i, loss i < 1/(m i : ℝ) → ∀ a : Fin (m i),
+      (∃ x, color x = c ∧ x i = a ∧ p x ≤ p z) ∧
+      (∃ y, color y = c ∧ y i = a ∧ p z ≤ p y) := by
   classical
   let X := ∀ i, Fin (m i)
   let : Nonempty X := ⟨fun i => ⟨0,hm i⟩⟩
@@ -129,24 +130,43 @@ theorem shared_projection {ι : Type} [Fintype ι] [DecidableEq ι]
     change (1 + ∑ i, cost U i) * U.card ≤ (Fintype.card X : ℝ) at h1
     apply le_of_mul_le_mul_right _ up
     linarith
-  by_contra! hbad
-  have both (i : ι) : 1/(m i : ℝ) ≤ cost E i + cost F i := by
-    obtain ⟨a,h⟩ := hbad i c t
-    have miss : (∃ a : Fin (m i), ∀ x ∈ E, x i ≠ a) ∨
-        (∃ a : Fin (m i), ∀ x ∈ F, x i ≠ a) := by
-      by_cases ex : ∃ x ∈ E, x i = a
-      · obtain ⟨x,hx,eq⟩ := ex
-        simp only [E,S,mem_filter,mem_univ,true_and] at hx
-        right
-        refine ⟨a,?_⟩
-        intro y hy ey
-        simp only [F,S,mem_filter,mem_univ,true_and] at hy
-        exact (not_lt.mpr hy.2) (h ⟨x,hx.1,eq,hx.2⟩ y hy.1 ey)
-      · exact .inl ⟨a,fun x hx e => ex ⟨x,hx,e⟩⟩
-    unfold cost
-    rcases miss with h|h <;> rw [ite_eq_left h] <;> split <;> linarith [show 0 ≤ 1/(m i : ℝ) by positivity]
-  have sum := sum_le_sum (s := univ) (fun i _ => both i)
-  rw [sum_add_distrib] at sum
-  linarith [bound E he,bound F hl]
+  have hpos : 0 < S.card := by
+    by_contra! h
+    rw [Nat.eq_zero_of_le_zero h,mul_zero] at hd
+    omega
+  have hE : E.Nonempty := card_pos.mp (by unfold E; omega)
+  obtain ⟨z,hz,hmax⟩ := exists_max_image E p hE
+  have ht := (mem_filter.mp hz).2
+  have nn (U : Finset X) (i : ι) : 0 ≤ cost U i := by unfold cost; split <;> positivity
+  refine ⟨c,z,fun i => cost E i + cost F i,fun i => add_nonneg (nn E i) (nn F i),?_,?_⟩
+  · rw [sum_add_distrib]
+    linarith [bound E he,bound F hl]
+  intro i small a
+  have hit (U : Finset X) (lt : cost U i < 1/(m i : ℝ)) : ∃ x ∈ U, x i = a := by
+    by_contra! h
+    have miss : ∃ b : Fin (m i), ∀ x ∈ U, x i ≠ b := ⟨a,h⟩
+    unfold cost at lt
+    rw [ite_eq_left miss] at lt
+    exact lt_irrefl _ lt
+  obtain ⟨x,hx,ex⟩ := hit E (by linarith [nn F i])
+  obtain ⟨y,hy,ey⟩ := hit F (by linarith [nn E i])
+  exact ⟨⟨x,(mem_filter.mp (mem_filter.mp hx).1).2,ex,hmax x hx⟩,
+    ⟨y,(mem_filter.mp (mem_filter.mp hy).1).2,ey,ht.trans (mem_filter.mp hy).2⟩⟩
+
+/-- Many coordinates force one on which both halves of a single color
+project surjectively. The label p may tie and the median belongs to both halves. -/
+theorem shared_projection {ι : Type} [Fintype ι] [DecidableEq ι]
+    (m : ι → ℕ) (hm : ∀ i, 0 < m i) {C : ℕ} (hc : 0 < C)
+    (mass : 4*(C : ℝ) < ∑ i, 1/(m i : ℝ))
+    (color : (∀ i, Fin (m i)) → Fin C) (p : (∀ i, Fin (m i)) → ℕ) :
+    ∃ i : ι, ∃ c : Fin C, ∃ t : ℕ, ∀ a : Fin (m i),
+      (∃ x, color x = c ∧ x i = a ∧ p x ≤ t) ∧
+      (∃ y, color y = c ∧ y i = a ∧ t ≤ p y) := by
+  obtain ⟨c,z,loss,_,bound,cover⟩ := shared_projection_budget m hm hc color p
+  have ex : ∃ i, loss i < 1/(m i : ℝ) := by
+    by_contra! bad
+    exact (not_lt.mpr ((Finset.sum_le_sum (fun i _ => bad i)).trans bound)) mass
+  obtain ⟨i,hi⟩ := ex
+  exact ⟨i,c,p z,cover i hi⟩
 
 end Erdos195

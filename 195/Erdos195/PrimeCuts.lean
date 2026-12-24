@@ -10,12 +10,16 @@ namespace Erdos195
 
 /-- One cut and one positive stride work across every class modulo p.
 All outer terms precede all inner terms, including across different classes. -/
-def FullCut (f : ℕ ≃ ℤ) (k p N : ℕ) (K : ℤ) : Prop :=
-  ∃ n : ℕ, ∃ d : ℤ, 0 < d ∧ (p : ℤ) ∣ d ∧ ∃ u v : Fin p → ℤ,
+def CutAt (f : ℕ ≃ ℤ) (k p N : ℕ) (K : ℤ) (n : ℕ) (d : ℤ) : Prop :=
+  0 < d ∧ (p : ℤ) ∣ d ∧ ∃ u v : Fin p → ℤ,
     (∀ a, (p : ℤ) ∣ u a-a.val ∧ (p : ℤ) ∣ v a-a.val) ∧
     ∀ a b : Fin p, ∀ i j : ℕ, i < k → j < k →
       N < f.symm (v a+j*d) ∧ f.symm (v a+j*d) ≤ n ∧ n < f.symm (u b+i*d) ∧
         4*|u b+i*d|+K < |v a+j*d|
+
+/-- A synchronized cut for one modulus. -/
+def FullCut (f : ℕ ≃ ℤ) (k p N : ℕ) (K : ℤ) : Prop :=
+  ∃ n : ℕ, ∃ d : ℤ, CutAt f k p N K n d
 
 /-- Realize every tuple of residues by one offset below a common modulus. -/
 private theorem residue_box {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -39,38 +43,34 @@ private theorem residue_box {ι : Type} [Fintype ι] [DecidableEq ι]
   rw [Nat.mod_mod_of_dvd _ (hd i)]
   exact ((crt x).property i (Finset.mem_univ i)).symm
 
-/-- Any finite family of distinct primes with sufficiently large reciprocal
-sum contains a modulus admitting the full synchronization. -/
-theorem uniform_prime_selection :
+/-- One cut and stride serve the whole finite pool except for primes whose
+reciprocal sum is bounded independently of every demand. -/
+theorem prime_cut_budget :
     ∃ H : ℝ, ∀ k : ℕ, 0 < k → ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
       ∀ (N : ℕ) (K : ℤ) (S : Finset Nat.Primes),
-        H < ∑ p ∈ S, 1/(p : ℝ) → ∃ p ∈ S, FullCut f k p N K := by
+        ∃ (n : ℕ) (d : ℤ) (loss : S → ℝ), (∀ p, 0 ≤ loss p) ∧
+          (∑ p, loss p) ≤ H ∧ ∀ p : S, loss p < 1/(p.val : ℝ) → CutAt f k p.val N K n d := by
   classical
   obtain ⟨C,hC,localCuts⟩ := uniform_colored_cuts
   refine ⟨4*C,?_⟩
-  intro k hk f hno N K S mass
+  intro k hk f hno N K S
   let m (i : S) := i.val.val
   have hm (i : S) : (m i).Prime := i.val.property
   obtain ⟨Q,hQ,hd,box,hbox⟩ := residue_box m hm
     (fun _ _ h => Subtype.ext (Subtype.ext h))
   obtain ⟨color,cut,pivot⟩ := localCuts k hk hno Q hQ N K
-  have hmass : 4*(C : ℝ) < ∑ i : S, 1/(m i : ℝ) := by
-    rw [← Finset.sum_attach S] at mass
-    exact mass
-  obtain ⟨p,c,t,cover⟩ := shared_projection m (fun i => (hm i).pos) hC hmass
-    (color ∘ box) (cut ∘ box)
-  choose X hX using fun a => (cover a).1
-  choose Y hY using fun a => (cover a).2
+  obtain ⟨c,z,loss,nn,bound,cover⟩ := shared_projection_budget m (fun i => (hm i).pos)
+    hC (color ∘ box) (cut ∘ box)
+  obtain ⟨n,D,u,v,hD,hdiv,terms,cross⟩ := pivot (box z)
+  refine ⟨n,D,loss,nn,bound,?_⟩
+  intro p hp
+  choose X hX using fun a => (cover p hp a).1
+  choose Y hY using fun a => (cover p hp a).2
   let lo (a : Fin (m p)) := box (X a)
   let hi (a : Fin (m p)) := box (Y a)
   have same (a b : Fin (m p)) : color (lo a) = color (hi b) :=
     (hX a).1.trans (hY b).1.symm
-  let : Nonempty (Fin (m p)) := ⟨⟨0,(hm p).pos⟩⟩
-  obtain ⟨z,_,hz⟩ := Finset.exists_max_image Finset.univ (fun a => cut (lo a))
-    Finset.univ_nonempty
-  obtain ⟨n,D,u,v,hD,hdiv,terms,cross⟩ := pivot (lo z)
-  refine ⟨p.val,p.property,n,D,hD,(hd p).trans hdiv,
-    fun b => u (hi b),fun a => v (lo a),?_,?_⟩
+  refine ⟨hD,(hd p).trans hdiv,fun b => u (hi b),fun a => v (lo a),?_,?_⟩
   · intro a
     have h₁ := hbox (Y a) p
     have h₂ := hbox (X a) p
@@ -79,9 +79,24 @@ theorem uniform_prime_selection :
     exact ⟨by simpa [hi] using dvd_add ((hd p).trans (terms (hi a)).1) h₁,
       by simpa [lo] using dvd_add ((hd p).trans (terms (lo a)).2) h₂⟩
   intro a b i j h₁ h₂
-  have lower : cut (lo a) ≤ cut (lo z) := hz a (Finset.mem_univ _)
-  have upper : cut (lo z) ≤ cut (hi b) := (hX z).2.2.trans (hY b).2.2
-  exact cross (lo a) (hi b) (same a b) lower upper i j h₁ h₂
+  exact cross (lo a) (hi b) (same a b) (hX a).2.2 (hY b).2.2 i j h₁ h₂
+
+/-- Any finite family of distinct primes with sufficiently large reciprocal
+sum contains a modulus admitting the full synchronization. -/
+theorem uniform_prime_selection :
+    ∃ H : ℝ, ∀ k : ℕ, 0 < k → ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
+      ∀ (N : ℕ) (K : ℤ) (S : Finset Nat.Primes),
+        H < ∑ p ∈ S, 1/(p : ℝ) → ∃ p ∈ S, FullCut f k p N K := by
+  obtain ⟨H,pool⟩ := prime_cut_budget
+  refine ⟨H,?_⟩
+  intro k hk f hno N K S mass
+  obtain ⟨n,d,loss,_,bound,applyCut⟩ := pool k hk hno N K S
+  rw [← Finset.sum_attach S] at mass
+  have ex : ∃ p : S, loss p < 1/(p.val : ℝ) := by
+    by_contra! hn
+    exact (not_lt.mpr ((Finset.sum_le_sum (fun i _ => hn i)).trans bound)) mass
+  obtain ⟨p,hp⟩ := ex
+  exact ⟨p.val,p.property,n,d,applyCut p hp⟩
 
 theorem prime_cut_selection (k : ℕ) (hk : 0 < k) :
     ∃ H : ℝ, ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
