@@ -1462,6 +1462,16 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/HalfBase.lean",
+        "195/Erdos195/ShiftHalf.lean",
+        "195/Erdos195/HalfLarge.lean",
+        "195/Erdos195/HalfSmall.lean",
+        "195/Erdos195/HalfWindow.lean",
+        "195/Erdos195/HalfCut.lean",
+        "195/Erdos195/RootThreshold.lean",
+        "195/Erdos195/RootBinary.lean",
+        "195/Erdos195/RootChildren.lean",
+        "195/Erdos195/StrongBinary.lean",
         "195/Erdos195/BinaryCut.lean",
         "195/Erdos195/BinaryChildren.lean",
         "195/Erdos195/DyadicWindows.lean",

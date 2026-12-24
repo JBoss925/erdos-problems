@@ -8,6 +8,16 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/HalfBase.lean"
+  - "195/Erdos195/ShiftHalf.lean"
+  - "195/Erdos195/HalfLarge.lean"
+  - "195/Erdos195/HalfSmall.lean"
+  - "195/Erdos195/HalfWindow.lean"
+  - "195/Erdos195/HalfCut.lean"
+  - "195/Erdos195/RootThreshold.lean"
+  - "195/Erdos195/RootBinary.lean"
+  - "195/Erdos195/RootChildren.lean"
+  - "195/Erdos195/StrongBinary.lean"
   - "195/Erdos195/BinaryCut.lean"
   - "195/Erdos195/BinaryChildren.lean"
   - "195/Erdos195/DyadicWindows.lean"
@@ -98,20 +108,30 @@ bound. Only finitely many aligned positions can therefore fail along
 the ultrafilter. Every finite selection of the remaining positions has
 one cut and stride. Each position individually sees all words.
 
-At the low bit, `simultaneous_binary_cut` gives a weaker magnitude
-comparison $10|x|>11|y|+K$ within each parity at a shared cut. A key
-case occurs when a record $b$ of the lagging parity is less than one
-twentieth of the previous maximum magnitude $|p|$. Take $z$ of the
-same parity as $b$, opposite in sign to $p$, near $3|b|/4$ in magnitude.
-If $z$ comes before $b$, a missing midpoint near $b/2$ keeps an inversion
-active. If $b$ comes first, $z$ itself supplies the missing point.
-This prevents the other parity from setting a new record in between
-without giving both gaps. Reflection about $z$ sends $p$ outside its
-previous radius. The proof also handles an intervening large jump.
+At the low bit, `simultaneous_half_cut` gives $2|x|>3|y|+K$ within
+each parity at one cut. The proof starts when a second parity reaches
+a large threshold at $b$. Let $p$ be the largest previous value in
+absolute magnitude. The two have opposite parity.
 
-`binary_coset_children` transfers the result to every affine copy.
-`monotone_four_of_dyadic_blocks` rules out grouping siblings in each
-rank block when inversions across blocks obey the stated 11/10 bound.
+* For comparable magnitudes, the lack of a simultaneous gap forces
+  coverage inside the previous radius up to the 3/2 threshold.
+  Two crossed rank comparisons then give the desired gaps.
+* For large jumps, shifted midpoint estimates at $b$ and $p$ supply
+  two missing points. Either order of an auxiliary pair yields crossed
+  comparisons.
+* If $100|b|<17|p|$, four consecutive values of the same parity as $b$
+  near $b/2$ are missing. Order them in steps of two directed by the
+  sign of $p$. Their ranks cannot decrease throughout. Thus some pair
+  $y,z$ appears in that order with $|p+2(z-y)|>|p|$. While $z$ is
+  missing, a new record of the other parity would create both gaps.
+  A sufficiently large jump of the same parity returns to the preceding
+  cases. Otherwise reflect $p$ about $y$ and then about $z$. The final
+  reflection exceeds the previous radius, giving a crossed comparison.
+
+`half_binary_coset_children` transfers this result to every affine copy.
+`half_monotone_four_of_dyadic_blocks` rules out grouping siblings in each
+rank block when inversions across blocks obey the 3/2 bound.
+The two gaps do not compare outer and inner magnitudes across parities.
 
 ## Remaining gap
 
