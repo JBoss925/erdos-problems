@@ -8,6 +8,14 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/Parity156Base.lean"
+  - "195/Erdos195/Parity156Large.lean"
+  - "195/Erdos195/Parity156Small.lean"
+  - "195/Erdos195/Parity156Cut.lean"
+  - "195/Erdos195/LeadSwitch.lean"
+  - "195/Erdos195/PermanentLead.lean"
+  - "195/Erdos195/ParityCenter.lean"
+  - "195/Erdos195/ParitySeparation.lean"
   - "195/Erdos195/HalfBase.lean"
   - "195/Erdos195/ShiftHalf.lean"
   - "195/Erdos195/HalfLarge.lean"
@@ -132,6 +140,45 @@ absolute magnitude. The two have opposite parity.
 `half_monotone_four_of_dyadic_blocks` rules out grouping siblings in each
 rank block when inversions across blocks obey the 3/2 bound.
 The two gaps do not compare outer and inner magnitudes across parities.
+
+## From 3/2 to 39/25
+
+`simultaneous_parity156_cut` proves $25|x|>39|y|+K$ within each
+parity. The extra step treats $0.39|p|<|b|<0.67|p|$. Stop at the
+shifted missing midpoint of $b$ or the first subsequent point of its
+parity reaching $0.67|p|$, whichever comes first. While the midpoint
+is missing, a record of the opposite parity beyond $|p|$ would already
+give both gaps. Thus the same upper bound on earlier magnitudes persists
+until the stop. The midpoint falls in the smaller range handled by
+`parity156_binary_small_jump`. The other stop uses `parity156_large`.
+A separate stop at $0.19|p|$ handles the smallest records using the
+four-point argument above. The result transfers to both affine children.
+
+## Joint magnitude separation
+
+`CrossGap` requires the smaller of the two outer magnitudes to exceed
+11/10 times the larger inner magnitude, with slack $K/10$. Failure at
+some prefix and slack in a 4-AP-free listing has the following consequences.
+
+1. `no_lead_switch` rules out sufficiently late changes in the parity
+   holding the largest absolute value. A moderate change leaves both
+   midpoints missing. For a large change, an AP completion forces a
+   record crossing in the old parity while the other midpoint region
+   still has a missing point.
+2. At a large trailing value $b$, take the largest trailing magnitude
+   seen through $b$. Its missing midpoint at the time of that record
+   forces all leading values $x$ with $11|x|+K<10|b|$ to precede $b$.
+3. If an earlier leading value satisfies $2|x-b|\ge3|b|$, its reflection
+   $2b-x$ must also precede $b$. Otherwise the fourth term $3b-2x$
+   must precede the reflection, contradicting step 2. Maximizing distance
+   from $b$ therefore gives symmetric extrema $l,u$ with $l+u=2b$.
+4. At the next large trailing value $c$, the leading interval contains
+   its predecessor and has midpoint $c$. Its span grows by at least
+   $2|c-b|$. This rules out adjacent trailing values late in the listing.
+
+Hence recurring adjacent pairs of each parity force cross separation.
+Neither the exclusion of the centered case nor a contradiction from
+cross separation alone has been proved.
 
 ## Remaining gap
 

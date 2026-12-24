@@ -1462,6 +1462,14 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/Parity156Base.lean",
+        "195/Erdos195/Parity156Large.lean",
+        "195/Erdos195/Parity156Small.lean",
+        "195/Erdos195/Parity156Cut.lean",
+        "195/Erdos195/LeadSwitch.lean",
+        "195/Erdos195/PermanentLead.lean",
+        "195/Erdos195/ParityCenter.lean",
+        "195/Erdos195/ParitySeparation.lean",
         "195/Erdos195/HalfBase.lean",
         "195/Erdos195/ShiftHalf.lean",
         "195/Erdos195/HalfLarge.lean",

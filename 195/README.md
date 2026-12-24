@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **72-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **100,970 LOC**, **744 theorems/lemmas** — 470 public, 274 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **80-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **101,840 LOC**, **767 theorems/lemmas** — 490 public, 277 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 72 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 80 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -117,7 +117,15 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | [`RootChildren.lean`](Erdos195/RootChildren.lean) | 125 | 3 | Real-valued square-root bound in affine copies |
 | [`StrongBinary.lean`](Erdos195/StrongBinary.lean) | 22 | 1 | Simultaneous 7/5 inversions as a corollary |
 | [`BinaryCut.lean`](Erdos195/BinaryCut.lean) | 23 | 1 | Simultaneous 11/10 inversions in both parities |
-| [`BinaryChildren.lean`](Erdos195/BinaryChildren.lean) | 181 | 9 | Coset transfer and obstruction to dyadic block orders |
+| [`Parity156Base.lean`](Erdos195/Parity156Base.lean) | 89 | 4 | Records and crossed comparisons at factor 39/25 |
+| [`Parity156Large.lean`](Erdos195/Parity156Large.lean) | 64 | 1 | Large jumps via two shifted midpoints |
+| [`Parity156Small.lean`](Erdos195/Parity156Small.lean) | 99 | 2 | Smaller jumps and reflections at factor 39/25 |
+| [`Parity156Cut.lean`](Erdos195/Parity156Cut.lean) | 178 | 3 | Two stopping thresholds give simultaneous 39/25 gaps |
+| [`LeadSwitch.lean`](Erdos195/LeadSwitch.lean) | 126 | 3 | Changes in the leading parity force cross separation |
+| [`PermanentLead.lean`](Erdos195/PermanentLead.lean) | 90 | 1 | Eventual dominance by one parity if separation fails |
+| [`ParityCenter.lean`](Erdos195/ParityCenter.lean) | 121 | 3 | The preceding extrema have an exact midpoint |
+| [`ParitySeparation.lean`](Erdos195/ParitySeparation.lean) | 66 | 3 | Span growth and cross separation from recurring adjacent pairs |
+| [`BinaryChildren.lean`](Erdos195/BinaryChildren.lean) | 217 | 12 | Coset transfer and obstruction to dyadic block orders |
 | [`DyadicWindows.lean`](Erdos195/DyadicWindows.lean) | 91 | 3 | Finite bound on deficient digit positions |
 | [`JointDigitCuts.lean`](Erdos195/JointDigitCuts.lean) | 68 | 1 | Shared cuts at sufficiently high digit positions |
 | [`DyadicBarrier.lean`](Erdos195/DyadicBarrier.lean) | 93 | 4 | Exact odd-modulus criterion for one 5-AP-free listing |
@@ -143,8 +151,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 120 | 0 | Root umbrella module re-exporting all 72 verified submodules |
-| **Total** | **100,970** | **744** | **470 public / 274 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 121 | 0 | Root umbrella module re-exporting all 80 verified submodules |
+| **Total** | **101,840** | **767** | **490 public / 277 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -180,13 +188,13 @@ so the proof gives no reciprocal divergence guarantee for $P'$ and
 does not force any particular prime such as 2.
 
 **The two children of any residue class.** Fix $m\ne 0$, a class $r$
-modulo $m$, and natural numbers $N,K$. [`half_binary_coset_children`](Erdos195/BinaryChildren.lean)
+modulo $m$, and natural numbers $N,K$. [`parity156_binary_coset_children`](Erdos195/BinaryChildren.lean)
 gives a common cut $n$. Each of $r,r+m$ modulo $2m$ contains a pair
 $x,y$ satisfying
 
-$$N<f^{-1}(x)\le n<f^{-1}(y),\qquad 2|x|>3|y|+K.$$
+$$N<f^{-1}(x)\le n<f^{-1}(y),\qquad 25|x|>39|y|+K.$$
 
-The magnitude comparison is within each pair. The [parity proof](Erdos195/HalfCut.lean)
+The magnitude comparison is within each pair. The [parity proof](Erdos195/Parity156Cut.lean)
 uses four missing points near a record’s midpoint. Avoidance forces a
 rank increase in a prescribed direction among those points, allowing
 two reflections to exceed the previous maximum.
@@ -194,8 +202,25 @@ two reflections to exceed the previous maximum.
 If consecutive rank blocks
 group the two children separately in either order, both inversions cannot
 stay within their blocks. Thus for $m=2^s$, a listing that also obeys
-$2|x|\le3|y|+K$ across different blocks within either child must
-contain a monotone 4-AP (`half_monotone_four_of_dyadic_blocks`).
+$25|x|\le39|y|+K$ across different blocks within either child must
+contain a monotone 4-AP (`parity156_monotone_four_of_dyadic_blocks`).
+
+**Comparisons across parities.** Suppose adjacent even-even pairs and
+adjacent odd-odd pairs both occur arbitrarily late in the listing.
+Then [`cross_gap_of_recurring_pairs`](Erdos195/ParitySeparation.lean)
+gives one cut with two outer points $a,b$ of opposite parity after
+the prescribed prefix and two later points $x,y$ of opposite parity,
+with arbitrary natural slack $K$ and
+
+$$10\min(|a|,|b|)>11\max(|x|,|y|)+K.$$
+
+If this fails for some prefix and slack, one parity eventually holds
+all magnitude records. Before each sufficiently large value $b$ of
+the other parity, the minimum and maximum earlier values of the
+leading parity [have midpoint exactly $b$](Erdos195/ParityCenter.lean).
+In particular, between two such trailing values a new leading extreme
+must occur. The [proof outline](kg/nodes/lean/lean-195-joint-prime-cuts.md)
+explains the remaining case.
 
 **High binary digits.** [`joint_digit_cuts`](Erdos195/JointDigitCuts.lean)
 applied with $B=2^s$ for $s\ge1$ covers every word of width $s$ in each
