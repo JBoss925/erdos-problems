@@ -63,7 +63,7 @@ private theorem projection_loss {ι : Type} [Fintype ι] [DecidableEq ι]
       exact prod_le_prod₀ (fun i _ => mul_nonneg (by linarith [hw i]) (by positivity))
         (fun i _ => step i)
 
-private theorem median_split {α : Type} (S : Finset α) (p : α → ℕ) :
+theorem median_split {α : Type} (S : Finset α) (p : α → ℕ) :
     ∃ t : ℕ, S.card ≤ 2*(S.filter (fun x => p x ≤ t)).card ∧
       S.card ≤ 2*(S.filter (fun x => t ≤ p x)).card := by
   classical

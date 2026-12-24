@@ -30,6 +30,8 @@ public import Erdos195.ScaleCuts
 public import Erdos195.PrimeCuts
 public import Erdos195.JointPrimeCuts
 public import Erdos195.ProductChain
+public import Erdos195.ProductDensity
+public import Erdos195.OddBarrier
 public import Erdos195.CosetInversions
 public import Erdos195.IntervalObstruction
 public import Erdos195.PositiveRay

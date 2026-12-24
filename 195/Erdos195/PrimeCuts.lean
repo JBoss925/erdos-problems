@@ -22,7 +22,7 @@ def FullCut (f : ℕ ≃ ℤ) (k p N : ℕ) (K : ℤ) : Prop :=
   ∃ n : ℕ, ∃ d : ℤ, CutAt f k p N K n d
 
 /-- Realize every tuple of residues by one offset below a common modulus. -/
-private theorem residue_box {ι : Type} [Fintype ι] [DecidableEq ι]
+theorem residue_box {ι : Type} [Fintype ι] [DecidableEq ι]
     (m : ι → ℕ) (hm : ∀ i, (m i).Prime) (hinj : Function.Injective m) :
     ∃ Q : ℕ, 0 < Q ∧ (∀ i, (m i : ℤ) ∣ (Q : ℤ)) ∧
       ∃ box : (∀ i, Fin (m i)) → Fin Q,
