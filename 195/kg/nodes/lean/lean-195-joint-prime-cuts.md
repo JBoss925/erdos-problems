@@ -8,6 +8,11 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/BinaryCut.lean"
+  - "195/Erdos195/BinaryChildren.lean"
+  - "195/Erdos195/DyadicWindows.lean"
+  - "195/Erdos195/JointDigitCuts.lean"
+  - "195/Erdos195/DyadicBarrier.lean"
   - "195/Erdos195/DenseFibers.lean"
   - "195/Erdos195/ProductWindows.lean"
   - "195/Erdos195/ProductDensity.lean"
@@ -86,9 +91,32 @@ each finite product. The family may differ from the one above.
    Every finite product from this chain divides a later modulus, so
    restricting its witnesses proves the required cut.
 
+## Powers of two
+
+For base $B=2^s$, a missing digit costs $1/B$ in the finite projection
+bound. Only finitely many aligned positions can therefore fail along
+the ultrafilter. Every finite selection of the remaining positions has
+one cut and stride. Each position individually sees all words.
+
+At the low bit, `simultaneous_binary_cut` gives a weaker magnitude
+comparison $10|x|>11|y|+K$ within each parity at a shared cut. A key
+case occurs when a record $b$ of the lagging parity is less than one
+twentieth of the previous maximum magnitude $|p|$. Take $z$ of the
+same parity as $b$, opposite in sign to $p$, near $3|b|/4$ in magnitude.
+If $z$ comes before $b$, a missing midpoint near $b/2$ keeps an inversion
+active. If $b$ comes first, $z$ itself supplies the missing point.
+This prevents the other parity from setting a new record in between
+without giving both gaps. Reflection about $z$ sends $p$ outside its
+previous radius. The proof also handles an intervening large jump.
+
+`binary_coset_children` transfers the result to every affine copy.
+`monotone_four_of_dyadic_blocks` rules out grouping siblings in each
+rank block when inversions across blocks obey the stated 11/10 bound.
+
 ## Remaining gap
 
 The exception bound varies with the modulus. This argument gives no
 divergence guarantee for the product family. Adenwalla's 5-AP-free
-listing realizes every odd modulus with stride $8q$. Deriving a 4-AP
+listing realizes every odd modulus with stride $8q$ and fails every even
+modulus for positive lengths, nonnegative slack and sufficiently late cuts. Deriving a 4-AP
 from the synchronized cuts remains open. See [[erdos-195-problem]].
