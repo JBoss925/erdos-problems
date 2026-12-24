@@ -1,6 +1,6 @@
 module
 
-public import Erdos195.ColoredCuts
+public import Erdos195.UniformCuts
 import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.Tactic.Linarith
 
@@ -41,19 +41,19 @@ private theorem residue_box {ι : Type} [Fintype ι] [DecidableEq ι]
 
 /-- Any finite family of distinct primes with sufficiently large reciprocal
 sum contains a modulus admitting the full synchronization. -/
-theorem prime_cut_selection (k : ℕ) (hk : 0 < k) :
-    ∃ H : ℝ, ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
+theorem uniform_prime_selection :
+    ∃ H : ℝ, ∀ k : ℕ, 0 < k → ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
       ∀ (N : ℕ) (K : ℤ) (S : Finset Nat.Primes),
         H < ∑ p ∈ S, 1/(p : ℝ) → ∃ p ∈ S, FullCut f k p N K := by
   classical
-  obtain ⟨C,hC,localCuts⟩ := colored_cuts k hk
+  obtain ⟨C,hC,localCuts⟩ := uniform_colored_cuts
   refine ⟨4*C,?_⟩
-  intro f hno N K S mass
+  intro k hk f hno N K S mass
   let m (i : S) := i.val.val
   have hm (i : S) : (m i).Prime := i.val.property
   obtain ⟨Q,hQ,hd,box,hbox⟩ := residue_box m hm
     (fun _ _ h => Subtype.ext (Subtype.ext h))
-  obtain ⟨color,cut,d,u,v,terms,cross⟩ := localCuts hno Q hQ N K
+  obtain ⟨color,cut,pivot⟩ := localCuts k hk hno Q hQ N K
   have hmass : 4*(C : ℝ) < ∑ i : S, 1/(m i : ℝ) := by
     rw [← Finset.sum_attach S] at mass
     exact mass
@@ -65,25 +65,30 @@ theorem prime_cut_selection (k : ℕ) (hk : 0 < k) :
   let hi (a : Fin (m p)) := box (Y a)
   have same (a b : Fin (m p)) : color (lo a) = color (hi b) :=
     (hX a).1.trans (hY b).1.symm
-  let z : Fin (m p) := ⟨0,(hm p).pos⟩
-  let D := d (lo z)
-  have ehi (b : Fin (m p)) : D = d (hi b) := (cross _ _ (same z b)).1
-  have elo (a : Fin (m p)) : D = d (lo a) :=
-    (ehi z).trans (cross _ _ (same a z)).1.symm
-  refine ⟨p.val,p.property,t,D,(terms _).1,(hd p).trans (terms _).2.1,
+  let : Nonempty (Fin (m p)) := ⟨⟨0,(hm p).pos⟩⟩
+  obtain ⟨z,_,hz⟩ := Finset.exists_max_image Finset.univ (fun a => cut (lo a))
+    Finset.univ_nonempty
+  obtain ⟨n,D,u,v,hD,hdiv,terms,cross⟩ := pivot (lo z)
+  refine ⟨p.val,p.property,n,D,hD,(hd p).trans hdiv,
     fun b => u (hi b),fun a => v (lo a),?_,?_⟩
   · intro a
     have h₁ := hbox (Y a) p
     have h₂ := hbox (X a) p
     rw [(hY a).2.1] at h₁
     rw [(hX a).2.1] at h₂
-    exact ⟨by simpa [hi] using dvd_add ((hd p).trans (terms (hi a)).2.2.1) h₁,
-      by simpa [lo] using dvd_add ((hd p).trans (terms (lo a)).2.2.2) h₂⟩
+    exact ⟨by simpa [hi] using dvd_add ((hd p).trans (terms (hi a)).1) h₁,
+      by simpa [lo] using dvd_add ((hd p).trans (terms (lo a)).2) h₂⟩
   intro a b i j h₁ h₂
-  obtain ⟨late,early,after,gap⟩ := (cross _ _ (same a b)).2 i j h₁ h₂
-  rw [← elo a] at late early gap
-  rw [← ehi b] at after gap
-  exact ⟨late,early.trans (hX a).2.2,lt_of_le_of_lt (hY b).2.2 after,gap⟩
+  have lower : cut (lo a) ≤ cut (lo z) := hz a (Finset.mem_univ _)
+  have upper : cut (lo z) ≤ cut (hi b) := (hX z).2.2.trans (hY b).2.2
+  exact cross (lo a) (hi b) (same a b) lower upper i j h₁ h₂
+
+theorem prime_cut_selection (k : ℕ) (hk : 0 < k) :
+    ∃ H : ℝ, ∀ {f : ℕ ≃ ℤ}, ¬ HasMonotoneAP f 4 →
+      ∀ (N : ℕ) (K : ℤ) (S : Finset Nat.Primes),
+        H < ∑ p ∈ S, 1/(p : ℝ) → ∃ p ∈ S, FullCut f k p N K := by
+  obtain ⟨H,h⟩ := uniform_prime_selection
+  exact ⟨H,h k hk⟩
 
 /-- A fixed modulus works for every prefix and additive gap. -/
 def GoodPrime (f : ℕ ≃ ℤ) (k : ℕ) (p : Nat.Primes) : Prop :=
@@ -137,5 +142,58 @@ theorem infinitely_many_good_primes {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 
   intro h
   let : Fintype {p : Nat.Primes // GoodPrime f k p} := h.fintype
   exact good_primes_not_summable hno k hk (hasSum_fintype _).summable
+
+/-- A prime that supports arbitrarily long simultaneous cuts, with the
+same prime used for every length, prefix bound and additive gap. -/
+def UniversalCutPrime (f : ℕ ≃ ℤ) (p : Nat.Primes) : Prop :=
+  ∀ k : ℕ, 0 < k → GoodPrime f k p
+
+/-- Exceptional primes have finite reciprocal sum even when the requested
+length can vary with the prime. Restricting longer runs preserves the cut. -/
+theorem universal_exceptions_summable {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) :
+    Summable (fun p : {p : Nat.Primes // ¬ UniversalCutPrime f p} => 1/(p.val : ℝ)) := by
+  classical
+  obtain ⟨H,select⟩ := uniform_prime_selection
+  apply summable_of_sum_le (c := H) (fun _ => by dsimp; positivity)
+  intro S
+  let emb : {p : Nat.Primes // ¬ UniversalCutPrime f p} ↪ Nat.Primes :=
+    ⟨Subtype.val,Subtype.val_injective⟩
+  have fail (p : {p : Nat.Primes // ¬ UniversalCutPrime f p}) :
+      ∃ k N K, ¬ FullCut f k p.val N K := by
+    have h := p.property
+    unfold UniversalCutPrime GoodPrime at h
+    push Not at h
+    obtain ⟨k,_,N,K,hbad⟩ := h
+    exact ⟨k,N,K,hbad⟩
+  choose k N K bad using fail
+  by_contra! h
+  have mass : H < ∑ p ∈ S.map emb, 1/(p : ℝ) := by
+    rw [Finset.sum_map]
+    exact h
+  obtain ⟨p,hp,cut⟩ := select (S.sup k + 1) (by omega) hno (S.sup N)
+    (S.sup (fun i => (K i).toNat) : ℕ) _ mass
+  obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hp
+  apply bad i
+  obtain ⟨n,d,hd,div,u,v,res,sep⟩ := cut
+  refine ⟨n,d,hd,div,u,v,res,?_⟩
+  intro a b j l hj hl
+  have hk := Finset.le_sup (f := k) hi
+  have hn := Finset.le_sup (f := N) hi
+  have hm := Finset.le_sup (f := fun i => (K i).toNat) hi
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := sep a b j l (by omega) (by omega)
+  exact ⟨hn.trans_lt h₁,h₂,h₃,by omega⟩
+
+theorem universal_cut_primes_not_summable {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) :
+    ¬ Summable (fun p : {p : Nat.Primes // UniversalCutPrime f p} => 1/(p.val : ℝ)) := by
+  intro h
+  apply Nat.Primes.not_summable_one_div
+  exact (summable_subtype_and_compl (s := {p | UniversalCutPrime f p})).mp
+    ⟨h,universal_exceptions_summable hno⟩
+
+theorem infinitely_many_universal_cut_primes {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) :
+    Set.Infinite {p : Nat.Primes | UniversalCutPrime f p} := by
+  intro h
+  let : Fintype {p : Nat.Primes // UniversalCutPrime f p} := h.fintype
+  exact universal_cut_primes_not_summable hno (hasSum_fintype _).summable
 
 end Erdos195
