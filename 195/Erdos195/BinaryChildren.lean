@@ -1,6 +1,7 @@
 module
 
 public import Erdos195.BinaryCut
+public import Erdos195.Parity156Cut
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Group.Abs
@@ -13,10 +14,10 @@ namespace Erdos195
 /-- Both children of any coset have arbitrarily large multiplicative inversions
 across one common cut. The cut and all ranks refer to the original listing.
 The two children are represented by a = 0 and a = 1. -/
-theorem half_binary_coset_children {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+theorem parity156_binary_coset_children {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {m : ℤ} (hm : m ≠ 0) (r : ℤ) (N K : ℕ) :
     ∃ t : ℕ, ∀ a : ℤ, ∃ x y : ℤ, (2*m) ∣ x-(m*a+r) ∧ (2*m) ∣ y-(m*a+r) ∧
-      N < f.symm x ∧ f.symm x ≤ t ∧ t < f.symm y ∧ 3*|y|+K < 2*|x| := by
+      N < f.symm x ∧ f.symm x ≤ t ∧ t < f.symm y ∧ 39*|y|+K < 25*|x| := by
   obtain ⟨g,hg,iso⟩ := exists_equiv_avoiding_of_coset (by decide : 2 ≤ 4) hno hm r
   let R := (Finset.range (N+1)).sup (fun i => (f i).natAbs)
   let T := rankGrowth g (R+r.natAbs)
@@ -39,7 +40,7 @@ theorem half_binary_coset_children {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4
       _ = m*(z-a) := by ring
       _ = m*(2*(z/2-a/2)) := by rw [show z-a = 2*(z/2-a/2) by omega]
       _ = _ := by ring
-  obtain ⟨n,cut⟩ := simultaneous_half_cut hg T (K+5*r.natAbs)
+  obtain ⟨n,cut⟩ := simultaneous_parity156_cut hg T (K+64*r.natAbs)
   refine ⟨f.symm (m*g n+r),?_⟩
   intro a
   obtain ⟨x,y,hx,hy,hT,h₁,h₂,gap⟩ := cut a
@@ -54,21 +55,21 @@ theorem half_binary_coset_children {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4
     rw [add_sub_cancel_right,abs_mul] at h
     have h' := abs_add_le (m*y) r
     rw [abs_mul] at h'
-    have hd : 0 ≤ 2*|x|-3*|y| := by have := abs_nonneg r; omega
+    have hd : 0 ≤ 25*|x|-39*|y| := by have := abs_nonneg r; omega
     linarith [mul_le_mul_of_nonneg_right hm1 hd]
 
 /-- If each rank block groups the two children separately, arbitrarily
 late multiplicative inversions must cross block boundaries. The order
 of the children may change from one block to the next. -/
-theorem half_binary_block_escape {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+theorem parity156_binary_block_escape {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {m : ℤ} (hm : m ≠ 0) (r : ℤ) (N K : ℕ) (block : ℕ → ℕ)
     (mono : Monotone block) (first : ℕ → Prop)
     (grouped : ∀ x y : ℤ, (2*m) ∣ x-r → (2*m) ∣ y-(m+r) →
       N < f.symm x → N < f.symm y → block (f.symm x) = block (f.symm y) →
       (f.symm x < f.symm y ↔ first (block (f.symm x)))) :
     ∃ x y : ℤ, m ∣ x-r ∧ m ∣ y-r ∧ (2*m) ∣ x-y ∧ N < f.symm x ∧
-      block (f.symm x) < block (f.symm y) ∧ 3*|y|+K < 2*|x| := by
-  obtain ⟨n,cut⟩ := half_binary_coset_children hno hm r N K
+      block (f.symm x) < block (f.symm y) ∧ 39*|y|+K < 25*|x| := by
+  obtain ⟨n,cut⟩ := parity156_binary_coset_children hno hm r N K
   by_contra missing
   have pair (a : ℤ) : ∃ x y : ℤ, (2*m) ∣ x-(m*a+r) ∧ (2*m) ∣ y-(m*a+r) ∧
       N < f.symm x ∧ f.symm x ≤ n ∧ n < f.symm y ∧
@@ -94,6 +95,41 @@ theorem half_binary_block_escape {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
 /-- A dyadic sibling order forces a monotone four-term progression if
 the magnitude can drop by at most the stated amount across blocks.
 Inside a block there is no restriction on the magnitudes. -/
+theorem parity156_monotone_four_of_dyadic_blocks (f : ℕ ≃ ℤ) (s : ℕ) (r : ℤ)
+    (N K : ℕ) (block : ℕ → ℕ) (mono : Monotone block) (first : ℕ → Prop)
+    (grouped : ∀ x y : ℤ, (2*2^s) ∣ x-r → (2*2^s) ∣ y-(2^s+r) →
+      N < f.symm x → N < f.symm y → block (f.symm x) = block (f.symm y) →
+      (f.symm x < f.symm y ↔ first (block (f.symm x))))
+    (control : ∀ x y : ℤ, 2^s ∣ x-r → 2^s ∣ y-r → (2*2^s) ∣ x-y →
+      N < f.symm x → block (f.symm x) < block (f.symm y) →
+      25*|x| ≤ 39*|y|+K) :
+    HasMonotoneAP f 4 := by
+  by_contra hno
+  obtain ⟨x,y,hx,hy,hxy,late,lt,gap⟩ :=
+    parity156_binary_block_escape hno (show (2 : ℤ)^s ≠ 0 by positivity) r N K block mono first grouped
+  exact gap.not_ge (control x y hx hy hxy late lt)
+
+theorem half_binary_coset_children {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {m : ℤ} (hm : m ≠ 0) (r : ℤ) (N K : ℕ) :
+    ∃ t : ℕ, ∀ a : ℤ, ∃ x y : ℤ, (2*m) ∣ x-(m*a+r) ∧ (2*m) ∣ y-(m*a+r) ∧
+      N < f.symm x ∧ f.symm x ≤ t ∧ t < f.symm y ∧ 3*|y|+K < 2*|x| := by
+  obtain ⟨n,h⟩ := parity156_binary_coset_children hno hm r N (25*K)
+  refine ⟨n,fun a => ?_⟩
+  obtain ⟨x,y,hx,hy,late,early,after,gap⟩ := h a
+  exact ⟨x,y,hx,hy,late,early,after,by have := abs_nonneg y; omega⟩
+
+theorem half_binary_block_escape {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {m : ℤ} (hm : m ≠ 0) (r : ℤ) (N K : ℕ) (block : ℕ → ℕ)
+    (mono : Monotone block) (first : ℕ → Prop)
+    (grouped : ∀ x y : ℤ, (2*m) ∣ x-r → (2*m) ∣ y-(m+r) →
+      N < f.symm x → N < f.symm y → block (f.symm x) = block (f.symm y) →
+      (f.symm x < f.symm y ↔ first (block (f.symm x)))) :
+    ∃ x y : ℤ, m ∣ x-r ∧ m ∣ y-r ∧ (2*m) ∣ x-y ∧ N < f.symm x ∧
+      block (f.symm x) < block (f.symm y) ∧ 3*|y|+K < 2*|x| := by
+  obtain ⟨x,y,hx,hy,hxy,late,lt,gap⟩ :=
+    parity156_binary_block_escape hno hm r N (25*K) block mono first grouped
+  exact ⟨x,y,hx,hy,hxy,late,lt,by have := abs_nonneg y; omega⟩
+
 theorem half_monotone_four_of_dyadic_blocks (f : ℕ ≃ ℤ) (s : ℕ) (r : ℤ)
     (N K : ℕ) (block : ℕ → ℕ) (mono : Monotone block) (first : ℕ → Prop)
     (grouped : ∀ x y : ℤ, (2*2^s) ∣ x-r → (2*2^s) ∣ y-(2^s+r) →
