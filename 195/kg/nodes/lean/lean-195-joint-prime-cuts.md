@@ -8,6 +8,12 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/DenseFibers.lean"
+  - "195/Erdos195/ProductWindows.lean"
+  - "195/Erdos195/ProductDensity.lean"
+  - "195/Erdos195/ProductChain.lean"
+  - "195/Erdos195/ProductCuts.lean"
+  - "195/Erdos195/OddBarrier.lean"
   - "195/Erdos195/JointPrimeCuts.lean"
   - "195/Erdos195/PrimeCuts.lean"
   - "195/Erdos195/UniformCuts.lean"
@@ -58,9 +64,31 @@ $$N<f^{-1}(v)\le n<f^{-1}(u),\qquad |v|>4|u|+K.$$
 5. The reciprocal bound is independent of length, prefix, and slack.
    An ultrafilter selects one family that serves every finite demand.
 
+## Synchronizing products
+
+`product_cuts` gives a fixed infinite family with full coverage modulo
+each finite product. The family may differ from the one above.
+
+1. Retain both dense halves of the residue grid at the median cut.
+   Call a modulus $M$ admissible when it divides the stride and each
+   of its classes retains a uniform positive fraction of the whole grid
+   on both sides along the ultrafilter. Start with $M=1$.
+2. For each class and side, mark one sparse digit per deficient prime
+   coordinate. Independence of the coordinates bounds the variance of
+   their indicator sum. On the retained set the mean drops by at least
+   half the marked reciprocal mass. If the retained fraction is at least
+   $1/C$, a second-moment estimate bounds that mass by $4C$.
+3. Summing across both sides and all classes costs at most $8MC$.
+   Outside the exceptional coordinates, CRT gives every class modulo
+   $Mp$ density at least $1/(2pC)$ for $p>M$. The ultrafilter transfers
+   the finite bound to the primes that fail to extend $M$.
+4. Prime reciprocal divergence lets us append arbitrarily large primes.
+   Every finite product from this chain divides a later modulus, so
+   restricting its witnesses proves the required cut.
+
 ## Remaining gap
 
-Starting points may differ between moduli. The proof gives coverage modulo
-each selected prime separately. It leaves open coverage modulo their
-product, membership of any specified small prime, and whether these
-constraints contradict avoidance. See [[erdos-195-problem]].
+The exception bound varies with the modulus. This argument gives no
+divergence guarantee for the product family. Adenwalla's 5-AP-free
+listing realizes every odd modulus with stride $8q$. Deriving a 4-AP
+from the synchronized cuts remains open. See [[erdos-195-problem]].

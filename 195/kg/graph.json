@@ -1462,6 +1462,12 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/DenseFibers.lean",
+        "195/Erdos195/ProductWindows.lean",
+        "195/Erdos195/ProductDensity.lean",
+        "195/Erdos195/ProductChain.lean",
+        "195/Erdos195/ProductCuts.lean",
+        "195/Erdos195/OddBarrier.lean",
         "195/Erdos195/JointPrimeCuts.lean",
         "195/Erdos195/PrimeCuts.lean",
         "195/Erdos195/UniformCuts.lean",

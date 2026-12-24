@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **51-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **99,127 LOC**, **687 theorems/lemmas** — 422 public, 265 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **57-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **99,764 LOC**, **704 theorems/lemmas** — 431 public, 273 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 51 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 57 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -117,13 +117,19 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | [`UniformCuts.lean`](Erdos195/UniformCuts.lean) | 160 | 2 | Stabilize rank orders independently of the label count |
 | [`PrimeCuts.lean`](Erdos195/PrimeCuts.lean) | 214 | 10 | Simultaneous cuts across all classes of a prime modulus |
 | [`JointPrimeCuts.lean`](Erdos195/JointPrimeCuts.lean) | 78 | 2 | One cut and stride for finite selections from a fixed family of primes |
+| [`DenseFibers.lean`](Erdos195/DenseFibers.lean) | 159 | 5 | Variance bound for sparse coordinate fibers |
+| [`ProductWindows.lean`](Erdos195/ProductWindows.lean) | 84 | 1 | Positive density on both sides of a cut |
+| [`ProductDensity.lean`](Erdos195/ProductDensity.lean) | 81 | 3 | Reciprocal bound for prime extensions of a modulus |
+| [`ProductChain.lean`](Erdos195/ProductChain.lean) | 56 | 1 | Infinite prime family from extendible moduli |
+| [`ProductCuts.lean`](Erdos195/ProductCuts.lean) | 115 | 3 | Common cuts across all classes of finite products |
+| [`OddBarrier.lean`](Erdos195/OddBarrier.lean) | 139 | 4 | Odd product cuts in a 5-AP-free listing |
 | [`CosetInversions.lean`](Erdos195/CosetInversions.lean) | 57 | 1 | Arbitrarily late inversions in every residue class |
 | `Erdos195/FlagBarriersAndTwinNoGo.lean` | 381 | 12 | Single-Cut 2-Adic Escape Barrier (`precEscape R`), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary Szemerédi Atom-Annihilation, 5-line 3-Band Twin-Ray Obstruction |
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 114 | 0 | Root umbrella module re-exporting all 51 verified submodules |
-| **Total** | **99,127** | **687** | **422 public / 265 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 117 | 0 | Root umbrella module re-exporting all 57 verified submodules |
+| **Total** | **99,764** | **704** | **431 public / 273 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -144,9 +150,24 @@ $$N<f^{-1}(v)\le n<f^{-1}(u),\qquad |v|>4|u|+K.$$
 
 The family $P$ may depend on the listing. It is fixed before choosing
 $S,k,N,K$. A [proof outline](kg/nodes/lean/lean-195-joint-prime-cuts.md)
-explains the finite grid, rank partition, and projection count. The theorem
-does not guarantee a specified prime such as 2, or coverage modulo the
-product of the primes. **No contradiction with avoidance has been proved.**
+explains the finite grid, rank partition, and projection count.
+
+**All classes of a product.** [`product_cuts`](Erdos195/ProductCuts.lean)
+gives a fixed infinite prime set $P'$ such that for every finite
+$S\subset P'$ the same inequalities hold across all residue classes
+modulo $q=\prod_{p\in S}p$. For example, choosing two primes gives
+every pair of residues simultaneously, with one cut and one stride
+for the entire grid. The cut and stride may depend on $S,k,N,K$.
+
+At each admissible modulus, the larger primes that fail to extend it
+have summable reciprocals. The exceptional set can change at each step,
+so the proof gives no reciprocal divergence guarantee for $P'$ and
+does not force any particular prime such as 2.
+
+**Remaining gap.** [Adenwalla's 5-AP-free listing](Erdos195/OddBarrier.lean)
+satisfies these cuts for every odd $q$ with stride $8q$. This rules out
+forcing a monotone 5-AP from odd product cuts alone. Whether the cuts
+force a monotone 4-AP remains open.
 
 **Other synchronized cuts.** [`parallel_scale_cuts`](Erdos195/ScaleCuts.lean)
 forces the factor-four separation in any one prescribed residue class at
