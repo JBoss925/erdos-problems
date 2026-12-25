@@ -30,6 +30,7 @@ public import Erdos195.ParitySeparation
 public import Erdos195.NestedSeparation
 public import Erdos195.FullReflection
 public import Erdos195.TrailingDistance
+public import Erdos195.LeadingBlocks
 public import Erdos195.RootChildren
 public import Erdos195.Annulus
 public import Erdos195.ScaleCuts
