@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **80-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **101,840 LOC**, **767 theorems/lemmas** — 490 public, 277 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **85-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **102,285 LOC**, **782 theorems/lemmas** — 499 public, 283 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 80 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 85 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -125,6 +125,11 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | [`PermanentLead.lean`](Erdos195/PermanentLead.lean) | 90 | 1 | Eventual dominance by one parity if separation fails |
 | [`ParityCenter.lean`](Erdos195/ParityCenter.lean) | 121 | 3 | The preceding extrema have an exact midpoint |
 | [`ParitySeparation.lean`](Erdos195/ParitySeparation.lean) | 66 | 3 | Span growth and cross separation from recurring adjacent pairs |
+| [`FullReflection.lean`](Erdos195/FullReflection.lean) | 72 | 4 | Exact reflection and balanced counts at trailing inversions |
+| [`TrailingInversion.lean`](Erdos195/TrailingInversion.lean) | 25 | 1 | Factor-four inversion in the trailing parity |
+| [`NestedSeparation.lean`](Erdos195/NestedSeparation.lean) | 116 | 4 | Joint separation at parity or in one parity modulo four |
+| [`TrailingDistance.lean`](Erdos195/TrailingDistance.lean) | 141 | 4 | Rank distance grows with separation in the trailing parity |
+| [`LeadingBlocks.lean`](Erdos195/LeadingBlocks.lean) | 87 | 2 | Arbitrarily long runs of the leading parity |
 | [`BinaryChildren.lean`](Erdos195/BinaryChildren.lean) | 217 | 12 | Coset transfer and obstruction to dyadic block orders |
 | [`DyadicWindows.lean`](Erdos195/DyadicWindows.lean) | 91 | 3 | Finite bound on deficient digit positions |
 | [`JointDigitCuts.lean`](Erdos195/JointDigitCuts.lean) | 68 | 1 | Shared cuts at sufficiently high digit positions |
@@ -151,8 +156,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 121 | 0 | Root umbrella module re-exporting all 80 verified submodules |
-| **Total** | **101,840** | **767** | **490 public / 277 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 125 | 0 | Root umbrella module re-exporting all 85 verified submodules |
+| **Total** | **102,285** | **782** | **499 public / 283 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -221,6 +226,24 @@ leading parity [have midpoint exactly $b$](Erdos195/ParityCenter.lean).
 In particular, between two such trailing values a new leading extreme
 must occur. The [proof outline](kg/nodes/lean/lean-195-joint-prime-cuts.md)
 explains the remaining case.
+
+**Unconditional two-level alternative.** [`parity_or_child_separation`](Erdos195/NestedSeparation.lean)
+proves that under 4-AP avoidance at least one of the following holds.
+
+* Every prefix and slack admit the joint $11/10$ cut above.
+* There is one fixed parity whose two classes modulo four admit joint
+  cuts for every prefix and slack, with
+  $5\min(|u|,|v|)>8\max(|x|,|y|)+K$. Each class supplies one early
+  and one late point.
+
+If the first alternative fails, [full reflection](Erdos195/FullReflection.lean)
+holds at the late end of sufficiently large factor-four inversions in
+the trailing parity. The earlier leading points then split equally between
+their two classes modulo four. For sufficiently large trailing values
+$b,c$ occurring in that order, [their ranks satisfy](Erdos195/TrailingDistance.lean)
+$|c-b|\le 8(f^{-1}(c)-f^{-1}(b)-1)$. This also forces
+[arbitrarily long runs](Erdos195/LeadingBlocks.lean) of one parity.
+The second alternative leaves open whether a joint even-odd gap must occur.
 
 **High binary digits.** [`joint_digit_cuts`](Erdos195/JointDigitCuts.lean)
 applied with $B=2^s$ for $s\ge1$ covers every word of width $s$ in each

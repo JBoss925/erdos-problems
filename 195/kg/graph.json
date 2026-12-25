@@ -1462,6 +1462,11 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/FullReflection.lean",
+        "195/Erdos195/TrailingInversion.lean",
+        "195/Erdos195/NestedSeparation.lean",
+        "195/Erdos195/TrailingDistance.lean",
+        "195/Erdos195/LeadingBlocks.lean",
         "195/Erdos195/Parity156Base.lean",
         "195/Erdos195/Parity156Large.lean",
         "195/Erdos195/Parity156Small.lean",

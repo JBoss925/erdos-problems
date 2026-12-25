@@ -8,6 +8,11 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/FullReflection.lean"
+  - "195/Erdos195/TrailingInversion.lean"
+  - "195/Erdos195/NestedSeparation.lean"
+  - "195/Erdos195/TrailingDistance.lean"
+  - "195/Erdos195/LeadingBlocks.lean"
   - "195/Erdos195/Parity156Base.lean"
   - "195/Erdos195/Parity156Large.lean"
   - "195/Erdos195/Parity156Small.lean"
@@ -179,6 +184,36 @@ some prefix and slack in a 4-AP-free listing has the following consequences.
 Hence recurring adjacent pairs of each parity force cross separation.
 Neither the exclusion of the centered case nor a contradiction from
 cross separation alone has been proved.
+
+## What happens at the next dyadic level
+
+Assume a joint even-odd cut fails for some demands. Choose a late
+trailing value $b$ preceded by a trailing $q$ with $|q|>4|b|+D$
+for arbitrarily large $D$. Such inversions follow from `factor_four_cut`.
+
+* At $q$ the leading extrema sum to $2q$ and their span is at least
+  $3|q|$. One therefore has magnitude at least $5|q|/2$.
+* The earlier leading interval at $b$ contains those extrema. Its own
+  endpoints sum to $2b$, so their magnitudes differ by at most $2|b|$
+  and they belong to different classes modulo four. The larger
+  magnitude $R$ exceeds $10|b|+5D/2$.
+* Cut at the later of those two endpoint ranks. Each of the two classes
+  has a missing point near half the later endpoint, by the four-term
+  completion law with a small anchor. Both inner magnitudes are at
+  most $R/2+4$, and both outer magnitudes are at least $R-2|b|$.
+  The spare $D$ absorbs rounding and the requested slack. This gives
+  the joint $8/5$ bound in `nested_separation`.
+
+Separately, at such a $b$ all earlier leading points reflect to earlier
+points. Magnitude precedence at $q$ handles the central interval and
+the reflection lemma handles the rest. The involution swaps the two
+leading children, giving identical counts. For any sufficiently late
+trailing pair $b,c$, two reflections supply new points in distinct
+residue classes modulo $2(c-b)$. Counting them yields the rank bound
+$|c-b|\le8(f^{-1}(c)-f^{-1}(b)-1)$. If runs of the leading parity were
+bounded, the trailing values would have bounded jumps. Coloring each
+integer threshold by its first crossing overshoot would then force a
+monotone progression by van der Waerden’s theorem.
 
 ## Remaining gap
 
