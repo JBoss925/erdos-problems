@@ -9,12 +9,16 @@ import Mathlib.Algebra.Order.Ring.Abs
 
 namespace Erdos195
 
-/-- A common 8/5 gap across both children of parity a. -/
-def SiblingSeparation (f : ℕ ≃ ℤ) (a : ℤ) (N K n : ℕ) : Prop :=
+/-- A joint gap with weights A on the inner and B on the outer magnitudes. -/
+def WeightedSiblingSeparation (f : ℕ ≃ ℤ) (a : ℤ) (N K n A B : ℕ) : Prop :=
   ∃ u v x y : ℤ, u%2 = a%2 ∧ v%2 = a%2 ∧ u%4 ≠ v%4 ∧
     x%4 = u%4 ∧ y%4 = v%4 ∧ N < f.symm u ∧ N < f.symm v ∧
     f.symm u ≤ n ∧ f.symm v ≤ n ∧ n < f.symm x ∧ n < f.symm y ∧
-    8*max |x| |y| + K < 5*min |u| |v|
+    (A : ℤ)*max |x| |y| + K < (B : ℤ)*min |u| |v|
+
+/-- A common 8/5 gap across both children of parity a. -/
+def SiblingSeparation (f : ℕ ≃ ℤ) (a : ℤ) (N K n : ℕ) : Prop :=
+  WeightedSiblingSeparation f a N K n 8 5
 
 private theorem missing_mod_four {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {L : ℤ} (late : ∀ z : ℤ, L < |z| → rankGrowth f 10 < f.symm z)
@@ -36,15 +40,16 @@ private theorem missing_mod_four {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     omega
   · exact e
 
-private theorem nested_witness {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {N K : ℕ} {L a u v : ℤ} (hL : K ≤ L)
+theorem weighted_nested_witness {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {N K A B : ℕ} {L a u v : ℤ} (hL : K ≤ L)
     (late : ∀ z : ℤ, L < |z| → max N (rankGrowth f 10) < f.symm z)
     (hu : u%2 = a%2) (hv : v%2 = a%2) (ne : u%4 ≠ v%4)
     (uv : f.symm u < f.symm v)
     (high : 100*(L+10) < min |u| |v|)
     (near : 4*max |u| |v| + 10*(L+10) < 5*min |u| |v|)
-    (prev : ∀ z, z%2 = a%2 → f.symm z < f.symm v → |z| ≤ max |u| |v|) :
-    ∃ n, SiblingSeparation f a N K n := by
+    (prev : ∀ z, z%2 = a%2 → f.symm z < f.symm v → |z| ≤ max |u| |v|)
+    (gap : ∀ w : ℤ, 2*w ≤ max |u| |v| + 8 → (A : ℤ)*w + K < (B : ℤ)*min |u| |v|) :
+    ∃ n, WeightedSiblingSeparation f a N K n A B := by
   have half := missing_mod_four hno (fun z hz => (le_max_right _ _).trans_lt (late z hz))
     (by omega : 4*L+20 < |v|) (by omega) (fun z hz h => by
       have := prev z (hz.trans hv) h
@@ -52,7 +57,7 @@ private theorem nested_witness {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   obtain ⟨x,hx,sx,vx⟩ := half u (hu.trans hv.symm)
   obtain ⟨y,hy,sy,vy⟩ := half v rfl
   exact ⟨_,u,v,x,y,hu,hv,ne,hx,hy,(le_max_left _ _).trans_lt (late u (by omega)),
-    (le_max_left _ _).trans_lt (late v (by omega)),uv.le,le_rfl,vx,vy,by omega⟩
+    (le_max_left _ _).trans_lt (late v (by omega)),uv.le,le_rfl,vx,vy,gap _ (by omega)⟩
 
 /-- Failure of separation between even and odd forces a fixed parity
 whose two children admit common 8/5 gaps for all demands. -/
@@ -98,11 +103,12 @@ theorem nested_separation {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : 
   have prev (z : ℤ) (hz : z%2 = a%2) (ez : f.symm z < f.symm b) : |z| ≤ max |l| |u| := by
     have := bound z hz ez
     rw [abs_eq_max_neg]; have := le_abs_self u; have := neg_le_abs l; omega
+  unfold SiblingSeparation
   rcases lt_or_gt_of_ne (f.symm.injective.ne (show l ≠ u by omega)) with e|e
-  · exact nested_witness hno hL.2 late hl hu ne e (by omega) (by omega)
-      (fun z hz h => prev z hz (h.trans eu))
-  · exact nested_witness hno hL.2 late hu hl ne.symm e (by omega) (by omega)
-      (fun z hz h => by rw [max_comm]; exact prev z hz (h.trans el))
+  · exact weighted_nested_witness hno hL.2 late hl hu ne e (by omega) (by omega)
+      (fun z hz h => prev z hz (h.trans eu)) (by intro w hw; omega)
+  · exact weighted_nested_witness hno hL.2 late hu hl ne.symm e (by omega) (by omega)
+      (fun z hz h => by rw [max_comm]; exact prev z hz (h.trans el)) (by intro w hw; omega)
 
 theorem parity_or_child_separation {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) :
     (∀ N K : ℕ, ∃ n, CrossGap f N K n) ∨
