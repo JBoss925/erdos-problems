@@ -8,6 +8,13 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/SyndeticRuns.lean"
+  - "195/Erdos195/CrossingGain.lean"
+  - "195/Erdos195/CrossingAverage.lean"
+  - "195/Erdos195/RankCost.lean"
+  - "195/Erdos195/RankVariation.lean"
+  - "195/Erdos195/WideCenter.lean"
+  - "195/Erdos195/NearDouble.lean"
   - "195/Erdos195/FullReflection.lean"
   - "195/Erdos195/TrailingInversion.lean"
   - "195/Erdos195/NestedSeparation.lean"
@@ -214,6 +221,46 @@ $|c-b|\le8(f^{-1}(c)-f^{-1}(b)-1)$. If runs of the leading parity were
 bounded, the trailing values would have bounded jumps. Coloring each
 integer threshold by its first crossing overshoot would then force a
 monotone progression by van der Waerden’s theorem.
+
+## Why the child factor approaches two
+
+For any fixed length, a run of the leading parity must occur in every
+sufficiently wide rank window. Otherwise sample trailing values in
+consecutive subwindows. Their bounded jumps give a finite overshoot
+coloring. This is `syndetic_leading_blocks`.
+
+The same rank-distance inequality gives a second, independent conclusion.
+Write $p(i)$ for the rank of the trailing value $s+2i$ on a sufficiently
+late positive ray. Then $|i-j|\le8|p(i)-p(j)|$. The following steps
+exclude a linear upper bound on $p$.
+
+1. Interpolate the values at ranks $p(i)$ by taking the minimum of
+   $i+8|t-p(i)|$ over $i$ at each rank $t$. This path visits $i$ at
+   $p(i)$ and crosses at most eight unit gaps per step.
+2. Suppose a value interval has $r$ crossings, witnessed by $r+1$
+   visits alternating between the two sides. Each child interval
+   inherits these crossings. Color equally spaced interior points by
+   their time slots among those visits. Van der Waerden gives four
+   equally spaced points in a single slot. Their ranks must rise and
+   fall. Inserting visits in the appropriate direction gives a child
+   interval with an extra crossing.
+3. For a target $R$, a single branching number $m$ works for every
+   $r<R$. At depth $t\le Rm$ the average crossing count is at least
+   $r+(R-r)t/(2Rm)$ when starting with $r$ crossings. In particular
+   a fully visited interval of width $m^{Rm}$ requires at least $R/2$
+   crossings per unit gap on average. The interpolation bound rules
+   out $p(i)\le Ci+D$ by choosing $R>16(C+D+1)$.
+4. If every earlier leading magnitude were bounded by $C|b|+T$ at all
+   large trailing centers $b$, the midpoint rule at earlier trailing
+   values would also bound those values. Counting distinct integers
+   in the resulting interval would give a linear rank bound.
+
+Consequently some arbitrarily late centers have endpoint magnitudes
+arbitrarily large relative to $|b|$. Their magnitudes differ by at most
+$2|b|$, and the missing midpoint bound still applies. The resulting
+`near_double` theorem gives every factor $2-1/d$ in the same fixed
+parity, for all positive integers $d$ and arbitrary slack. The witnesses
+may change with $d$, so this argument leaves the endpoint open.
 
 ## Remaining gap
 

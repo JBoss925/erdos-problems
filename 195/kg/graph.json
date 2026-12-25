@@ -1462,6 +1462,13 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/SyndeticRuns.lean",
+        "195/Erdos195/CrossingGain.lean",
+        "195/Erdos195/CrossingAverage.lean",
+        "195/Erdos195/RankCost.lean",
+        "195/Erdos195/RankVariation.lean",
+        "195/Erdos195/WideCenter.lean",
+        "195/Erdos195/NearDouble.lean",
         "195/Erdos195/FullReflection.lean",
         "195/Erdos195/TrailingInversion.lean",
         "195/Erdos195/NestedSeparation.lean",
