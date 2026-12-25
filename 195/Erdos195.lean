@@ -27,6 +27,9 @@ public import Erdos195.ParallelPairs
 public import Erdos195.ParityChildren
 public import Erdos195.BinaryChildren
 public import Erdos195.ParitySeparation
+public import Erdos195.NestedSeparation
+public import Erdos195.FullReflection
+public import Erdos195.TrailingDistance
 public import Erdos195.RootChildren
 public import Erdos195.Annulus
 public import Erdos195.ScaleCuts
