@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/DenseStride.lean"
+  - "195/Erdos195/MedianTriples.lean"
+  - "195/Erdos195/FanningRuns.lean"
   - "195/Erdos195/RecordStretch.lean"
   - "195/Erdos195/TripleSets.lean"
   - "195/Erdos195/TripleRuns.lean"
@@ -581,6 +584,31 @@ Two complementary forms of synchronization hold in any putative avoider.
 
 The rank cost is conditional on the two records. Neither synchronization
 theorem provides records violating that cost.
+
+**Equal spacing and the fourth row.**
+For any hypothetical avoider, `aligned_three_rows` works after every
+prefix on every affine ray $x\mapsto qx+r$ with $q\ne0$. In ray
+coordinates there are positive $a,d,s$ with $d>3s+N$ and four rows
+$a+jd+is$ for $0\le j\le3$, $0\le i\le2$. Two common rank cuts
+separate the first three rows in increasing order. In each column the
+fourth point must precede the third. Taking $q<0$ gives the corresponding
+reverse ordering in increasing spatial coordinates.
+
+All nine choices of middle entries $B=a+d+is$, $C=a+2d+js$ give
+increasing triples $2B-C,B,C$. Their extensions $2C-B$ must follow
+the first cut and precede $C$. This does not order the entire fourth
+row relative to the third.
+
+The proof minimizes a median rank among distant blocks of width $W$,
+then compares the blocks starting at $t$ and $2t$. At least half of
+each block participates, and the first terms stay in a bounded window.
+A dense difference fiber and Mathlib's Roth theorem give two
+three-term progressions with the same stride (`dense_stride`).
+The reduction `aligned_rows_of_dense_stride` also works at general
+length given the corresponding finite density assertion. Independently,
+`fanning_runs` gives arbitrarily many columns with equally spaced
+starts and respective row steps $2-v,1,v,2v-1$ for $v\ge3$.
+The last comparison in each column still prevents monotonicity.
 
 ## Remaining gap
 

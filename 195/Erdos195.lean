@@ -41,6 +41,9 @@ public import Erdos195.ColumnTriples
 public import Erdos195.ManyInversions
 public import Erdos195.TripleSets
 public import Erdos195.TripleRuns
+public import Erdos195.DenseStride
+public import Erdos195.MedianTriples
+public import Erdos195.FanningRuns
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
