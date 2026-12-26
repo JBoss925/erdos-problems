@@ -8,6 +8,7 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/CommonScale.lean"
   - "195/Erdos195/OddRefinement.lean"
   - "195/Erdos195/ResidueConflict.lean"
   - "195/Erdos195/ResidueCenter.lean"
@@ -432,6 +433,31 @@ $z\equiv a\pmod2$ and $x\not\equiv a\pmod2$
 The witnesses and their magnitudes may vary by class. These are
 one-direction inversions, so this does not supply the two early
 parities required for a joint gap.
+
+**One magnitude scale across all classes.**
+Under a failed root gap below $\sqrt{2}$, `common_scale_cut` gives one
+parity $a$ and, for any positive $m,C$, slack $H$ and prefix $M$, a
+cut $n>M$ and scale $R>H$ with the following properties.
+
+- Every integer of parity $a$ through magnitude $CR+H+2m$ is present.
+  Each such class modulo $2m$ has a witness of rank in $(M,n]$ in the
+  same interval $(CR+H,CR+H+2m]$.
+- Each opposite class modulo $2m$ has a center $b$ of rank above $n$
+  with $R/3180000\le |b|\le R$. The leading prefix just before each
+  center is symmetric about that center.
+
+The stride version of the annular coloring lets the path argument run
+in each residue class with the same scale parameters
+(`uniform_solid_centers`). Taking the last rank in the common leading
+interval gives the cut. The theorem gives arbitrarily late such cuts,
+whereas the earlier directed inversion theorem applies at every late cut.
+
+If all affine restrictions realize every gap below $\sqrt{2}$,
+`all_gaps_with_odd_congruence` keeps the two children of $m\mathbb Z+r$
+and puts all four witnesses in $r\pmod d$ for any odd $d$.
+This allows simultaneous compatible congruences by taking a common
+odd multiple. Different choices of $r$ may still require different cuts.
+Neither result forces the four witnesses to form an arithmetic progression.
 
 ## Remaining gap
 

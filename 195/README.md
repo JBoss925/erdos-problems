@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **109-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **107,685 LOC**, **900 theorems/lemmas** — 577 public, 323 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **110-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **107,856 LOC**, **904 theorems/lemmas** — 581 public, 323 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 109 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 110 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -135,15 +135,16 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`WideCenter.lean`](Erdos195/WideCenter.lean) | 134 | 3 | Earlier leading extrema arbitrarily large relative to a trailing center |
 | [`NearDouble.lean`](Erdos195/NearDouble.lean) | 73 | 2 | Joint sibling separation at every factor below two |
 | [`AnchorEscape.lean`](Erdos195/AnchorEscape.lean) | 247 | 6 | Transfer of an earlier rank excludes bad shifted anchors (`anchor_escape`, `anchor_escape_mod`, `MultiModSiblingSeparation`) |
-| [`AnnularColors.lean`](Erdos195/AnnularColors.lean) | 63 | 1 | Finite dilation coloring preserving 4-AP avoidance on translated centers |
+| [`AnnularColors.lean`](Erdos195/AnnularColors.lean) | 78 | 2 | Finite dilation coloring preserving 4-AP avoidance on translated centers |
 | [`PathGain.lean`](Erdos195/PathGain.lean) | 112 | 1 | Colored crossing-gain bound forcing a height failure along a path |
 | [`ReflectionPath.lean`](Erdos195/ReflectionPath.lean) | 78 | 1 | Maximal reflection-transfer heights on nearby symmetric centers |
 | [`ExactDouble.lean`](Erdos195/ExactDouble.lean) | 305 | 5 | Exact factor-two sibling separation (`exact_double`, `parity_or_exact_double`) |
 | [`SolidPrefix.lean`](Erdos195/SolidPrefix.lean) | 220 | 3 | Arbitrarily wide solid symmetric leading intervals (`solidBall_expand`, `solid_prefix`) |
 | [`RootCrossGap.lean`](Erdos195/RootCrossGap.lean) | 765 | 16 | Cross-parity separation, permanent lead, midpoint rigidity, and reflection below $\sqrt{2}$ |
-| [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 481 | 7 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
+| [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 525 | 8 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
 | [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`CommonScale.lean`](Erdos195/CommonScale.lean) | 111 | 2 | One cut and magnitude scale across residue classes, plus compatible odd congruences in the all-gaps case |
 | [`OddRefinement.lean`](Erdos195/OddRefinement.lean) | 140 | 4 | Propagation to odd refinements, uniform residue conflicts and simultaneous directed inversions at every late cut |
 | [`LeadingPair.lean`](Erdos195/LeadingPair.lean) | 102 | 1 | Large directed inversions at every sufficiently complete proper prefix |
 | [`ResidueCenter.lean`](Erdos195/ResidueCenter.lean) | 62 | 1 | Arbitrarily distant symmetric centers in prescribed trailing classes |
@@ -180,8 +181,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 148 | 0 | Root umbrella module re-exporting all 109 verified submodules |
-| **Total** | **107,685** | **900** | **577 public / 323 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 149 | 0 | Root umbrella module re-exporting all 110 verified submodules |
+| **Total** | **107,856** | **904** | **581 public / 323 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -354,6 +355,31 @@ $z\equiv a\pmod2$ and $x\not\equiv a\pmod2$
 The witnesses and their magnitudes may vary by class. These are
 one-direction inversions, so this does not supply the two early
 parities required for a joint gap.
+
+**One magnitude scale across all classes.**
+Under a failed root gap below $\sqrt{2}$, `common_scale_cut` gives one
+parity $a$ and, for any positive $m,C$, slack $H$ and prefix $M$, a
+cut $n>M$ and scale $R>H$ with the following properties.
+
+- Every integer of parity $a$ through magnitude $CR+H+2m$ is present.
+  Each such class modulo $2m$ has a witness of rank in $(M,n]$ in the
+  same interval $(CR+H,CR+H+2m]$.
+- Each opposite class modulo $2m$ has a center $b$ of rank above $n$
+  with $R/3180000\le |b|\le R$. The leading prefix just before each
+  center is symmetric about that center.
+
+The stride version of the annular coloring lets the path argument run
+in each residue class with the same scale parameters
+(`uniform_solid_centers`). Taking the last rank in the common leading
+interval gives the cut. The theorem gives arbitrarily late such cuts,
+whereas the earlier directed inversion theorem applies at every late cut.
+
+If all affine restrictions realize every gap below $\sqrt{2}$,
+`all_gaps_with_odd_congruence` keeps the two children of $m\mathbb Z+r$
+and puts all four witnesses in $r\pmod d$ for any odd $d$.
+This allows simultaneous compatible congruences by taking a common
+odd multiple. Different choices of $r$ may still require different cuts.
+Neither result forces the four witnesses to form an arithmetic progression.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

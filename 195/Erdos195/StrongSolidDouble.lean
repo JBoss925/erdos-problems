@@ -304,57 +304,64 @@ theorem strong_parity_or_exact_double {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP 
     obtain ⟨n, hn⟩ := ha 2 M H (by decide)
     exact ⟨n, hn.to_weightedSiblingSeparation⟩
 
-/-- Whenever WeightedCrossGap P Q fails for any rational P/Q < sqrt(2),
-arbitrarily late symmetric trailing centers are preceded by the entire
-solid leading interval [-C|b|-T, C|b|+T]. -/
-theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+/-- Simultaneously in every trailing class modulo 2m, symmetric centers
+at one common scale have arbitrarily wide solid leading intervals. -/
+theorem uniform_solid_centers {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     {N K P Q : ℕ} (hQ : 0 < Q) (hPQ : P ^ 2 < 2 * Q ^ 2)
     (miss : ¬ ∃ n, WeightedCrossGap f N K n P Q) :
-    ∃ a : ℤ, ∀ C T : ℕ, ∃ b : ℤ, b % 2 ≠ a % 2 ∧ (T : ℤ) < |b| ∧
-      PrefixSymmetric f a b ∧
-      ∀ x : ℤ, x % 2 = a % 2 → |x| ≤ (C : ℤ) * |b| + T → f.symm x < f.symm b := by
+    ∃ a : ℤ, ∀ m C T : ℕ, 0 < m → ∃ t : ℤ, (T : ℤ) < t ∧
+      ∀ r : ℤ, r%2 ≠ a%2 → ∃ b : ℤ, (2*(m : ℤ)) ∣ b-r ∧ b%2 = r%2 ∧
+        t ≤ |b| ∧ |b| ≤ 3180000*t ∧ PrefixSymmetric f a b ∧
+        ∀ x : ℤ, x%2 = a%2 → |x| ≤ (C : ℤ)*|b|+T → f.symm x < f.symm b := by
   classical
   obtain ⟨a, T₀, hT₀, order⟩ := root_parity_precedence hno hQ hPQ miss
   refine ⟨a, ?_⟩
-  intro C T
+  intro m C T hm
   let L : ℤ := T₀ + (P : ℤ) + T + 10
   have hL : 0 ≤ L ∧ T₀ + (P : ℤ) ≤ L ∧ (T : ℤ) ≤ L := by unfold L; omega
-  let r : ℤ := (a + 1) % 2
-  have hr : r % 2 ≠ a % 2 ∧ 0 ≤ r ∧ r ≤ 1 := by unfold r; omega
-  let Mt : ℕ := 100 * (L.toNat + 10)
-  have hMt : (Mt : ℤ) = 100 * (L + 10) := by
+  let Mt : ℕ := 100 * (L.toNat + 10) * m
+  have hMt : (Mt : ℤ) = 100 * (L + 10) * m := by
     unfold Mt
-    rw [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_ofNat, Int.toNat_of_nonneg hL.1]
+    push_cast
+    rw [Int.toNat_of_nonneg hL.1]
   let B : ℕ := 3 * (C + 2) * 1060000 * Mt
   obtain ⟨W, hW, gain⟩ := path_gain 2120001 B (by decide)
   let t : ℤ := (Mt : ℤ) * W
-  have hMt_lo : (1000 : ℤ) ≤ Mt := by linarith
-  have ht_lo : 1000 * (W : ℤ) ≤ t := by
+  have hMt_lo : 1000 * (m : ℤ) ≤ Mt := by rw [hMt]; nlinarith [hL.1]
+  have ht_lo : 1000 * ((m : ℤ)*W) ≤ t := by
     unfold t
     linarith [mul_le_mul_of_nonneg_right hMt_lo (show (0 : ℤ) ≤ W by omega)]
-  have htW : (W : ℤ) < t := by omega
+  have mw : (m : ℤ) ≤ (m : ℤ)*W := le_mul_of_one_le_right (by omega) (by omega)
+  have htW : (m : ℤ)*W < t := by omega
   have ht0 : 2 * t ≠ 0 := by omega
-  have inv (i : ℕ) := annular_inversion hno ht0 (2 * (i : ℤ) + r)
+  have htL : 100 * (L + 10) ≤ t := by
+    unfold t
+    rw [hMt, mul_assoc]
+    exact le_mul_of_one_le_right (by omega) (by omega)
+  refine ⟨t,by omega,?_⟩
+  intro r₀ hr₀
+  let r := r₀ % (2*(m : ℤ))
+  have rem : 2*(m : ℤ) ∣ r₀-r := Int.dvd_self_sub_emod
+  have parity : 2 ∣ r₀-r := dvd_trans (dvd_mul_right _ _) rem
+  have hr : r%2 ≠ a%2 ∧ 0 ≤ r ∧ r < 2*(m : ℤ) :=
+    ⟨by omega,Int.emod_nonneg _ (by omega),Int.emod_lt_of_pos _ (by omega)⟩
+  have inv (i : ℕ) := annular_inversion hno ht0 (2 * (m : ℤ) * (i : ℤ) + r)
   choose A B' hA1 hAmax _ hAB hord using inv
-  let b (i : ℕ) : ℤ := 2 * t * A i + 2 * (i : ℤ) + r
-  let q (i : ℕ) : ℤ := 2 * t * B' i + 2 * (i : ℤ) + r
+  let b (i : ℕ) : ℤ := 2 * t * A i + 2 * (m : ℤ) * (i : ℤ) + r
+  let q (i : ℕ) : ℤ := 2 * t * B' i + 2 * (m : ℤ) * (i : ℤ) + r
   let Pr (i : ℕ) : ℤ := t * |A i|
   let Cap (i : ℕ) : ℤ := 3 * ((C : ℤ) + 2) * Pr i
   have hb_mod (k : ℕ) : b k % 2 = r % 2 := by
-    rw [show b k = 2 * (t * A k + k) + r by unfold b; ring]
+    rw [show b k = 2 * (t * A k + (m : ℤ)*k) + r by unfold b; ring]
     omega
   have hq_mod (k : ℕ) : q k % 2 = r % 2 := by
-    rw [show q k = 2 * (t * B' k + k) + r by unfold q; ring]
+    rw [show q k = 2 * (t * B' k + (m : ℤ)*k) + r by unfold q; ring]
     omega
   have hP_lo (i : ℕ) : t ≤ Pr i := by
     unfold Pr
     have := mul_le_mul_of_nonneg_left (hA1 i) (show 0 ≤ t by omega)
     linarith
   have hLP (i : ℕ) : 100 * (L + 10) ≤ Pr i := by
-    have htL : 100 * (L + 10) ≤ t := by
-      unfold t; rw [hMt]
-      have h1 : (1 : ℤ) ≤ W := by omega
-      nlinarith
     linarith [hP_lo i]
   have hCap_le (i : ℕ) : Cap i ≤ ↑(B * W) := by
     unfold Cap Pr B
@@ -365,9 +372,14 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     unfold t at *
     linarith
   have hgeo (i : ℕ) (hi : i ≤ W) :
-      2 * (W : ℤ) ≤ |b i| ∧ |b i| ≤ 3 * Pr i ∧ Pr i ≤ |b i| ∧ 4 * |b i| ≤ |q i| := by
-    let off : ℤ := 2 * (i : ℤ) + r
-    have hoff : 0 ≤ off ∧ off ≤ 2 * (W : ℤ) + 1 := by unfold off; omega
+      2 * ((m : ℤ)*W) ≤ |b i| ∧ |b i| ≤ 3 * Pr i ∧ Pr i ≤ |b i| ∧ 4 * |b i| ≤ |q i| := by
+    let off : ℤ := 2 * (m : ℤ) * (i : ℤ) + r
+    have hoff : 0 ≤ off ∧ off ≤ 4 * ((m : ℤ)*W) := by
+      unfold off
+      have h := mul_le_mul_of_nonneg_left (show (i : ℤ) ≤ W by omega) (show 0 ≤ (m : ℤ) by omega)
+      have h0 : 0 ≤ (m : ℤ)*i := by positivity
+      rw [mul_assoc]
+      omega
     have hb_lo : 2 * Pr i - off ≤ |b i| := by
       have h := abs_sub (2 * t * A i + off) off
       rw [add_sub_cancel_right, abs_mul, abs_mul,
@@ -413,16 +425,17 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
       (hsol : SolidBall f a (b i) (2 * (d : ℤ))) : d ∈ S i := by
     have hcapB := hCap_le i
     exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), hcap, hsol⟩
-  have hW_mem (i : ℕ) (hi : i ≤ W) : W ∈ S i := by
+  have hW_mem (i : ℕ) (hi : i ≤ W) : m*W ∈ S i := by
     have h1 := hP_lo i
     have h2 := (hgeo i hi).1
-    have hcapW : (W : ℤ) ≤ Cap i := by
+    have hcapW : ↑(m*W : ℕ) ≤ Cap i := by
       unfold Cap
+      push_cast
       have := mul_le_mul_of_nonneg_right (show (6 : ℤ) ≤ 3 * ((C : ℤ) + 2) by omega)
         (show 0 ≤ Pr i by omega)
       linarith
-    exact hmem i hi W hcapW (fun x hx hxw => hball0 i hi x hx (by omega))
-  have hne (i : ℕ) (hi : i ≤ W) : (S i).Nonempty := ⟨W, hW_mem i hi⟩
+    exact hmem i hi (m*W) hcapW (fun x hx hxw => hball0 i hi x hx (by push_cast at hxw; omega))
+  have hne (i : ℕ) (hi : i ≤ W) : (S i).Nonempty := ⟨m*W, hW_mem i hi⟩
   let h (i : ℕ) : ℕ := if hi : i ≤ W then (S i).max' (hne i hi) else 0
   have hvalid (i : ℕ) (hi : i ≤ W) : h i ∈ S i := by
     simp only [h, dite_eq_left hi]
@@ -430,10 +443,10 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   have hle_h (j : ℕ) (hj : j ≤ W) (d : ℕ) (hd : d ∈ S j) : d ≤ h j := by
     simp only [h, dite_eq_left hj]
     exact Finset.le_max' _ _ hd
-  have hW_le (i : ℕ) (hi : i ≤ W) : W ≤ h i := hle_h i hi W (hW_mem i hi)
+  have hW_le (i : ℕ) (hi : i ≤ W) : m*W ≤ h i := hle_h i hi (m*W) (hW_mem i hi)
   have hbound (i : ℕ) (hi : i ≤ W) : h i ≤ B * W :=
     Nat.le_of_lt_succ (Finset.mem_range.mp (Finset.mem_filter.mp (hvalid i hi)).1)
-  obtain ⟨c, hcoeff, hinj, havoid⟩ := annular_colors hno W t r htW A hAmax
+  obtain ⟨c, hcoeff, hinj, havoid⟩ := annular_colors_stride hno W t r m (by omega) htW A hAmax
   obtain ⟨i, j, hi, hj, hcij, hlt, hdrop⟩ :=
     gain (fun i => f.symm (b i)) c (fun i => (i : ℤ)) h hinj havoid
       (fun _ _ _ _ _ => rfl)
@@ -442,9 +455,12 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   have hAeq : A i = A j := hcoeff i j hcij
   have hPeq : Pr i = Pr j := by unfold Pr; rw [hAeq]
   have hCapeq : Cap i = Cap j := by unfold Cap; rw [hPeq]
-  have hdiff : b j - b i = 2 * ((j : ℤ) - i) := by unfold b; rw [hAeq]; ring
-  let Δ : ℕ := ((j : ℤ) - i).natAbs
-  have hΔ_le : Δ ≤ W := by unfold Δ; omega
+  have hdiff : b j - b i = 2 * ((m : ℤ)*((j : ℤ) - i)) := by unfold b; rw [hAeq]; ring
+  let Δ : ℕ := ((m : ℤ)*((j : ℤ) - i)).natAbs
+  have hΔ_le : Δ ≤ m*W := by
+    unfold Δ
+    rw [Int.natAbs_mul, Int.natAbs_natCast]
+    exact Nat.mul_le_mul_left m (by omega)
   have habs_diff : |b j - b i| = 2 * (Δ : ℤ) := by
     rw [hdiff, abs_mul, abs_of_pos (by decide : (0 : ℤ) < 2), ← Int.natCast_natAbs]
   have hclose : |b j - b i| ≤ 2 * (h i : ℤ) := by
@@ -460,8 +476,13 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     by_contra! hle
     have hmem_j : h i + Δ ∈ S j := hmem j hj (h i + Δ) (by push_cast; exact hle) hexp
     have hle_j : h i + Δ ≤ h j := hle_h j hj (h i + Δ) hmem_j
-    have hsub_le : (j : ℤ) - i ≤ Δ := by unfold Δ; omega
+    have hsub_le : (j : ℤ) - i ≤ Δ := by
+      unfold Δ
+      rw [Int.natCast_natAbs, abs_mul, abs_of_nonneg (Nat.cast_nonneg m)]
+      exact (le_abs_self _).trans (le_mul_of_one_le_left (abs_nonneg _) (by omega))
     omega
+  have hΔ : (Δ : ℤ) ≤ t := by
+    exact le_trans (by exact_mod_cast hΔ_le : (Δ : ℤ) ≤ (m : ℤ)*W) htW.le
   have hbi_hi := (hgeo i hi).2.1
   have hbi_P := (hgeo i hi).2.2.1
   have hLPi := hLP i
@@ -472,10 +493,33 @@ theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
       mul_le_mul_of_nonneg_left hbi_hi (by omega)
     have h3 : 0 ≤ ((C : ℤ) + 1) * Pr i := mul_nonneg (by omega) (by omega)
     linarith
-  refine ⟨b i, by rw [hb_mod]; exact hr.1, by omega, hsymm i hi, ?_⟩
+  have dvd : 2*(m : ℤ) ∣ b i-r := by
+    refine ⟨100*((L.toNat : ℤ)+10)*W*A i+i,?_⟩
+    unfold b t Mt
+    push_cast
+    ring
+  have upper := mul_le_mul_of_nonneg_left (hAmax i) (show 0 ≤ t by omega)
+  refine ⟨b i,by simpa using dvd_sub dvd rem,by rw [hb_mod]; omega,
+    hP_W.trans hbi_P,by unfold Pr at hbi_hi; linarith,hsymm i hi,?_⟩
   intro x hx hxb
   have htri := abs_add_le x (-b i)
   rw [← sub_eq_add_neg, abs_neg] at htri
   exact hsol_i x hx (by linarith)
+
+/-- Whenever WeightedCrossGap P Q fails for any rational P/Q < sqrt(2),
+arbitrarily late symmetric trailing centers are preceded by the entire
+solid leading interval [-C|b|-T, C|b|+T]. -/
+theorem strong_solid_prefix {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {N K P Q : ℕ} (hQ : 0 < Q) (hPQ : P ^ 2 < 2 * Q ^ 2)
+    (miss : ¬ ∃ n, WeightedCrossGap f N K n P Q) :
+    ∃ a : ℤ, ∀ C T : ℕ, ∃ b : ℤ, b % 2 ≠ a % 2 ∧ (T : ℤ) < |b| ∧
+      PrefixSymmetric f a b ∧
+      ∀ x : ℤ, x % 2 = a % 2 → |x| ≤ (C : ℤ) * |b| + T → f.symm x < f.symm b := by
+  obtain ⟨a,centers⟩ := uniform_solid_centers hno hQ hPQ miss
+  refine ⟨a,?_⟩
+  intro C T
+  obtain ⟨t,ht,allr⟩ := centers 1 C T (by decide)
+  obtain ⟨b,_,par,lo,_,sym,full⟩ := allr (a+1) (by omega)
+  exact ⟨b,by omega,ht.trans_le lo,sym,full⟩
 
 end Erdos195
