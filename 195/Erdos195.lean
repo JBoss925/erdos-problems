@@ -27,6 +27,7 @@ public import Erdos195.ParallelPairs
 public import Erdos195.ParityChildren
 public import Erdos195.BinaryChildren
 public import Erdos195.ParitySeparation
+public import Erdos195.RootCrossGap
 public import Erdos195.NestedSeparation
 public import Erdos195.NearDouble
 public import Erdos195.ExactDouble
