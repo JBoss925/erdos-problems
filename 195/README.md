@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **111-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **108,060 LOC**, **908 theorems/lemmas** — 585 public, 323 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **113-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **108,318 LOC**, **917 theorems/lemmas** — 592 public, 325 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 111 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 113 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -144,6 +144,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 525 | 8 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
 | [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`Thirteen.lean`](Erdos195/Thirteen.lean) | 155 | 5 | Sharp finite alternative between increasing four-term progressions and decreasing triples |
+| [`RecordOverlap.lean`](Erdos195/RecordOverlap.lean) | 101 | 4 | Cross-cut record exclusions and a point of neither record type on every thirteen-term ray progression |
 | [`ExactSpacing.lean`](Erdos195/ExactSpacing.lean) | 203 | 4 | Paired 1243 and 1324 progressions in every class at late cuts and alternating five-term progressions at a common scale |
 | [`CommonScale.lean`](Erdos195/CommonScale.lean) | 111 | 2 | One cut and magnitude scale across residue classes, plus compatible odd congruences in the all-gaps case |
 | [`OddRefinement.lean`](Erdos195/OddRefinement.lean) | 140 | 4 | Propagation to odd refinements, uniform residue conflicts and simultaneous directed inversions at every late cut |
@@ -182,8 +184,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 150 | 0 | Root umbrella module re-exporting all 111 verified submodules |
-| **Total** | **108,060** | **908** | **585 public / 323 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 152 | 0 | Root umbrella module re-exporting all 113 verified submodules |
+| **Total** | **108,318** | **917** | **592 public / 325 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -409,6 +411,33 @@ instead realizes $b-d,b,b+d,b+2d,b+3d$ across one cut, with $b$ and
 $b+2d$ unseen and the other three seen. Every trailing class of $b$
 modulo $4m$ supports every odd step class modulo $2m$ at that cut.
 These rank patterns remain compatible with avoidance.
+
+**Overlaps across cuts and a sharp finite alternative.**
+An outward record $z$ precedes all points farther out on its ray.
+A cover record $x$ follows every point of strictly smaller magnitude.
+For records on the same ray with $x=z+2d$ farther out, the ranks of
+$z,z+d,x$ increase. Avoidance forces both extensions $z-d$ and $x+d$
+strictly between the two record ranks. If the listing has covered
+$[-A,A]$ by the rank of $z$ and stays inside $[-B,B]$ before $x$, then
+`record_overlap_bounds` gives
+$2A<|3z-x|$, $|3x-z|\le 2B$, and a rank difference of at least four.
+Thus every sufficiently distant outward record excludes same-parity
+cover records in any prescribed fixed window about $3z$
+(`no_cover_record_near_triple`).
+
+For any ordering of thirteen positions, `thirteen_alternative` gives
+either an increasing four-term progression of positions or a decreasing
+three-term subsequence. Indeed, label each position by whether it has
+a smaller rank later. Without a decreasing triple, every descent goes
+from label one to zero. The finite binary check forces four equally
+spaced positions with nondecreasing labels. The twelve-point ordering
+$7,0,8,1,9,10,2,3,11,4,5,6$ avoids both patterns
+(`twelve_point_example`). Both finite checks use kernel reduction.
+
+Consequently, in a 4-AP-free listing every thirteen-term progression
+along a ray has an interior point of neither record type
+(`nonrecord_on_thirteen`). The descending triple need not be equally
+spaced. These constraints do not yet force a forbidden overlap.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

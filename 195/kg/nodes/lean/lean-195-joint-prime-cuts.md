@@ -8,6 +8,8 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/RecordOverlap.lean"
+  - "195/Erdos195/Thirteen.lean"
   - "195/Erdos195/ExactSpacing.lean"
   - "195/Erdos195/CommonScale.lean"
   - "195/Erdos195/OddRefinement.lean"
@@ -487,6 +489,33 @@ instead realizes $b-d,b,b+d,b+2d,b+3d$ across one cut, with $b$ and
 $b+2d$ unseen and the other three seen. Every trailing class of $b$
 modulo $4m$ supports every odd step class modulo $2m$ at that cut.
 These rank patterns remain compatible with avoidance.
+
+**Overlaps across cuts and a sharp finite alternative.**
+An outward record $z$ precedes all points farther out on its ray.
+A cover record $x$ follows every point of strictly smaller magnitude.
+For records on the same ray with $x=z+2d$ farther out, the ranks of
+$z,z+d,x$ increase. Avoidance forces both extensions $z-d$ and $x+d$
+strictly between the two record ranks. If the listing has covered
+$[-A,A]$ by the rank of $z$ and stays inside $[-B,B]$ before $x$, then
+`record_overlap_bounds` gives
+$2A<|3z-x|$, $|3x-z|\le 2B$, and a rank difference of at least four.
+Thus every sufficiently distant outward record excludes same-parity
+cover records in any prescribed fixed window about $3z$
+(`no_cover_record_near_triple`).
+
+For any ordering of thirteen positions, `thirteen_alternative` gives
+either an increasing four-term progression of positions or a decreasing
+three-term subsequence. Indeed, label each position by whether it has
+a smaller rank later. Without a decreasing triple, every descent goes
+from label one to zero. The finite binary check forces four equally
+spaced positions with nondecreasing labels. The twelve-point ordering
+$7,0,8,1,9,10,2,3,11,4,5,6$ avoids both patterns
+(`twelve_point_example`). Both finite checks use kernel reduction.
+
+Consequently, in a 4-AP-free listing every thirteen-term progression
+along a ray has an interior point of neither record type
+(`nonrecord_on_thirteen`). The descending triple need not be equally
+spaced. These constraints do not yet force a forbidden overlap.
 
 ## Remaining gap
 

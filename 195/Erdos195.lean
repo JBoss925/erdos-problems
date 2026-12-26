@@ -35,6 +35,8 @@ public import Erdos195.SolidPrefix
 public import Erdos195.StrongSolidDouble
 public import Erdos195.CommonScale
 public import Erdos195.ExactSpacing
+public import Erdos195.RecordOverlap
+public import Erdos195.Thirteen
 public import Erdos195.LinearCoverCross
 public import Erdos195.RootTrailingDistance
 public import Erdos195.EverywhereSuperlinear
