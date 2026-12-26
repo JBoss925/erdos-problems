@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/RecordStretch.lean"
+  - "195/Erdos195/TripleSets.lean"
+  - "195/Erdos195/TripleRuns.lean"
   - "195/Erdos195/Eight.lean"
   - "195/Erdos195/ColumnTriples.lean"
   - "195/Erdos195/ManyInversions.lean"
@@ -548,6 +551,36 @@ also achieve rank gaps greater than $H$ on both sides
 (`separated_inversion_triples`). The proof counts thirteen-term
 progressions avoiding prescribed sparse sets of neighbors. It does
 not show that two extremal records must overlap in a forbidden way.
+
+**Rank cost and synchronized decreasing triples.**
+For a positive-ray outward record $z$ and cover record $x>z$, put
+$g=x-z$. For any natural $k$ with $\lfloor(g-1)/2\rfloor<4^k$,
+`record_rank_stretch` gives
+$3(f^{-1}(x)-f^{-1}(z))\ge 5g-2k-4$.
+This holds even with no intermediate records. For each selected
+$0<i<g/2$, test the four-term progressions of step $g-i$ with $z$
+second and with $x$ third. Each test forces an exterior point between
+the record ranks. Selecting indices with no pair $i,2i$ prevents
+double-counting. Odd indices together with four times a recursively
+selected set give the logarithmic correction.
+
+Two complementary forms of synchronization hold in any putative avoider.
+
+- For $D>36504H$, every interval of $72D$ integers contains three sets
+  $X<Y<Z$ of more than $H$ points each. Every choice $x,y,z$ from the
+  respective sets has value gaps at least $D$ and ranks in reverse order
+  with gaps greater than $H$ (`dense_triple_inversions`). Group the
+  middle points into intervals of width $D$ and use the first and last
+  ranks in a large group to choose the two outside sets.
+- For fixed positive $k$ and all sufficiently large $D$, every interval
+  of $25D$ integers contains three $k$-term progressions of the same
+  positive step, at least $D$ apart. All points of the right progression
+  precede all points of the middle one, which precede all points of the
+  left one (`triple_inversion_runs`). The common step is internal to
+  each progression. Their starting points need not be equally spaced.
+
+The rank cost is conditional on the two records. Neither synchronization
+theorem provides records violating that cost.
 
 ## Remaining gap
 

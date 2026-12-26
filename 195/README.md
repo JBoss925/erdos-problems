@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **117-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **108,777 LOC**, **925 theorems/lemmas** — 599 public, 326 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **120-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **109,132 LOC**, **931 theorems/lemmas** — 603 public, 328 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 117 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 120 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -144,6 +144,9 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 525 | 8 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
 | [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`RecordStretch.lean`](Erdos195/RecordStretch.lean) | 153 | 3 | Rank cost of at least five thirds of the distance up to logarithmic loss between opposite record types |
+| [`TripleSets.lean`](Erdos195/TripleSets.lean) | 80 | 1 | Three sets of linear size in reverse rank order, separated in rank and value |
+| [`TripleRuns.lean`](Erdos195/TripleRuns.lean) | 119 | 2 | Three equal-stride progressions in reverse rank order at two common cuts |
 | [`Eight.lean`](Erdos195/Eight.lean) | 137 | 3 | Eight-term and ten-term record exclusions on rays |
 | [`ColumnTriples.lean`](Erdos195/ColumnTriples.lean) | 64 | 1 | Decreasing triples in all residue classes inside one interval |
 | [`ManyInversions.lean`](Erdos195/ManyInversions.lean) | 158 | 3 | Progressions avoiding sparse forbidden pairs and many inversions separated in value and rank |
@@ -188,8 +191,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 156 | 0 | Root umbrella module re-exporting all 117 verified submodules |
-| **Total** | **108,777** | **925** | **599 public / 326 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 159 | 0 | Root umbrella module re-exporting all 120 verified submodules |
+| **Total** | **109,132** | **931** | **603 public / 328 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -470,6 +473,36 @@ also achieve rank gaps greater than $H$ on both sides
 (`separated_inversion_triples`). The proof counts thirteen-term
 progressions avoiding prescribed sparse sets of neighbors. It does
 not show that two extremal records must overlap in a forbidden way.
+
+**Rank cost and synchronized decreasing triples.**
+For a positive-ray outward record $z$ and cover record $x>z$, put
+$g=x-z$. For any natural $k$ with $\lfloor(g-1)/2\rfloor<4^k$,
+`record_rank_stretch` gives
+$3(f^{-1}(x)-f^{-1}(z))\ge 5g-2k-4$.
+This holds even with no intermediate records. For each selected
+$0<i<g/2$, test the four-term progressions of step $g-i$ with $z$
+second and with $x$ third. Each test forces an exterior point between
+the record ranks. Selecting indices with no pair $i,2i$ prevents
+double-counting. Odd indices together with four times a recursively
+selected set give the logarithmic correction.
+
+Two complementary forms of synchronization hold in any putative avoider.
+
+- For $D>36504H$, every interval of $72D$ integers contains three sets
+  $X<Y<Z$ of more than $H$ points each. Every choice $x,y,z$ from the
+  respective sets has value gaps at least $D$ and ranks in reverse order
+  with gaps greater than $H$ (`dense_triple_inversions`). Group the
+  middle points into intervals of width $D$ and use the first and last
+  ranks in a large group to choose the two outside sets.
+- For fixed positive $k$ and all sufficiently large $D$, every interval
+  of $25D$ integers contains three $k$-term progressions of the same
+  positive step, at least $D$ apart. All points of the right progression
+  precede all points of the middle one, which precede all points of the
+  left one (`triple_inversion_runs`). The common step is internal to
+  each progression. Their starting points need not be equally spaced.
+
+The rank cost is conditional on the two records. Neither synchronization
+theorem provides records violating that cost.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

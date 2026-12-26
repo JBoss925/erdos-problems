@@ -1462,6 +1462,9 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/RecordStretch.lean",
+        "195/Erdos195/TripleSets.lean",
+        "195/Erdos195/TripleRuns.lean",
         "195/Erdos195/Eight.lean",
         "195/Erdos195/ColumnTriples.lean",
         "195/Erdos195/ManyInversions.lean",
