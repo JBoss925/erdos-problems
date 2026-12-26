@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **101-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **105,670 LOC**, **852 theorems/lemmas** — 545 public, 307 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **104-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **107,061 LOC**, **884 theorems/lemmas** — 565 public, 319 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 101 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 104 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,973 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -143,6 +143,9 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,973 jobs`, *
 | [`RootCrossGap.lean`](Erdos195/RootCrossGap.lean) | 765 | 16 | Cross-parity separation, permanent lead, midpoint rigidity, and reflection below $\sqrt{2}$ |
 | [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 481 | 7 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
+| [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`EverywhereSuperlinear.lean`](Erdos195/EverywhereSuperlinear.lean) | 485 | 14 | Uniform interval rank variation, everywhere superlinear cover divergence, hereditary `FrequentlyLinearRank` coset cross-separation below $\sqrt{2}$, `boundedRatio_linear_cover`, and `master_linear_rank_trichotomy` |
+| [`TailParityRigidity.lean`](Erdos195/TailParityRigidity.lean) | 521 | 6 | Two-ray tail parity lock, factor-2 parity dominance, and no compatible 3-AP-free tail completions at balanced covers and wide symmetric trailing centers |
 | [`NestedSeparation.lean`](Erdos195/NestedSeparation.lean) | 122 | 4 | Joint separation at parity or in one parity modulo four |
 | [`TrailingDistance.lean`](Erdos195/TrailingDistance.lean) | 141 | 4 | Rank distance grows with separation in the trailing parity |
 | [`LeadingBlocks.lean`](Erdos195/LeadingBlocks.lean) | 87 | 2 | Arbitrarily long runs of the leading parity |
@@ -172,8 +175,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,973 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 136 | 0 | Root umbrella module re-exporting all 101 verified submodules |
-| **Total** | **105,670** | **852** | **545 public / 307 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 145 | 0 | Root umbrella module re-exporting all 104 verified submodules |
+| **Total** | **107,061** | **884** | **565 public / 319 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -267,6 +270,27 @@ Contrapositively, under any linear cover-time bound $\operatorname{rankGrowth}f\
 every affine coset $m\mathbb{Z}+r$ ($m\ne0$) unconditionally exhibits joint
 cross-child separation at every rational $P/Q<\sqrt{2}$
 (`linear_cover_forces_coset_crossGap`).
+
+**Everywhere superlinear cover, hereditary `liminf`, and tail parity rigidity.**
+Lifting Lipschitz trailing rank-distance (constant $16$) and syndetic
+leading blocks to every $P/Q<\sqrt{2}$ ([`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean))
+lets [`EverywhereSuperlinear.lean`](Erdos195/EverywhereSuperlinear.lean)
+upgrade the superlinear cover-time obstruction to **everywhere divergence**
+($\forall C,\exists R_0,\forall r\ge R_0, Cr<\operatorname{rankGrowth} f\,r$,
+uniformly on all sufficiently long late positive intervals via
+`rank_variation_uniform`). Thus even `FrequentlyLinearRank f C` (finite
+`liminf` linear rank) — which is hereditary on every affine coset
+(`frequentlyLinearRank_coset`) — forces joint cross-child separation below
+$\sqrt{2}$ in every affine coset $m\mathbb{Z}+r$
+(`frequentlyLinearRank_forces_coset_crossGap`), upgrading the three-way
+dichotomy to `master_linear_rank_trichotomy`; bounded-ratio listings likewise
+obey `boundedRatio_linear_cover` and `boundedRatio_forces_coset_crossGap`.
+Separately, [`TailParityRigidity.lean`](Erdos195/TailParityRigidity.lean)
+proves `threeAPFree_two_ray_parity_lock`,
+`threeAPFree_tail_forced_parity_dominance`, and impossibility of compatible
+3-AP-free linear tail completions both at balanced covers
+(`no_threeAPFree_tail_of_balanced_cover`) and at arbitrarily late wide
+symmetric trailing centers (`no_threeAPFree_tail_at_wide_centers`).
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

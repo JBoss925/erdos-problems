@@ -34,6 +34,9 @@ public import Erdos195.ExactDouble
 public import Erdos195.SolidPrefix
 public import Erdos195.StrongSolidDouble
 public import Erdos195.LinearCoverCross
+public import Erdos195.RootTrailingDistance
+public import Erdos195.EverywhereSuperlinear
+public import Erdos195.TailParityRigidity
 public import Erdos195.FullReflection
 public import Erdos195.TrailingDistance
 public import Erdos195.LeadingBlocks
@@ -122,6 +125,9 @@ Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permu
 - `Erdos195.RootCrossGap`: Cross-parity separation, permanent lead, midpoint rigidity, and full reflection pushed to every rational factor `P/Q < √2`.
 - `Erdos195.StrongSolidDouble`: Exact factor-two separation across all even moduli `2m` (`strong_exact_double_mod`, `strong_parity_or_exact_double_mod`) and solid symmetric prefixes (`strong_solid_prefix`) below `√2`.
 - `Erdos195.LinearCoverCross`: Superlinear cover time in the solid symmetric prefix regime (`superlinear_cover_of_no_crossGap`) and hereditary cross-child separation below `√2` in every affine coset under linear cover (`linear_cover_forces_coset_crossGap`).
+- `Erdos195.RootTrailingDistance`: Lipschitz trailing rank-distance (`root_trailing_distance`, constant `16`) and syndetic leading blocks (`root_syndetic_leading_blocks`) below every rational `P/Q < √2`.
+- `Erdos195.EverywhereSuperlinear`: Uniform interval rank variation (`rank_variation_uniform`), everywhere superlinear cover divergence (`everywhere_superlinear_cover_of_no_crossGap`), hereditary `FrequentlyLinearRank` coset cross-separation below `√2`, `boundedRatio_linear_cover` / `boundedRatio_forces_coset_crossGap`, and `master_linear_rank_trichotomy`.
+- `Erdos195.TailParityRigidity`: Two-ray tail parity lock (`threeAPFree_two_ray_parity_lock`), factor-2 parity-dominance obstruction (`threeAPFree_tail_forced_parity_dominance`), and impossibility of compatible 3-AP-free tail completions at balanced covers and wide symmetric trailing centers.
 - `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
   `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary
   Szemerédi Atom-Annihilation Lemma (`±m * t`), and zero-SAT 5-line 3-Band Twin-Ray Obstruction.

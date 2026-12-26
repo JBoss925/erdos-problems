@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/TailParityRigidity.lean"
+  - "195/Erdos195/EverywhereSuperlinear.lean"
+  - "195/Erdos195/RootTrailingDistance.lean"
   - "195/Erdos195/LinearCoverCross.lean"
   - "195/Erdos195/StrongSolidDouble.lean"
   - "195/Erdos195/RootCrossGap.lean"
@@ -337,6 +340,33 @@ configuration, and the unrestricted $k=3$ versus $k=4$ question remain open.
 Cross-parity separation at or above $\sqrt{2}$, sibling separation strictly
 above $2$, eliminating the solid symmetric prefix regime without a linear
 cover-time bound, and the unrestricted $k=3$ versus $k=4$ question remain open.
+
+## Everywhere superlinear cover, hereditary `liminf`, and tail parity rigidity
+
+1. **Root-two Lipschitz trailing distance & syndetic runs (`RootTrailingDistance.lean`).**
+   Replacing `11/10` with any rational $P/Q<\sqrt{2}$ (`7P<10Q`, `P<2Q`)
+   gives `root_trailing_distance` ($|c-b|\le 16(f^{-1}(c)-f^{-1}(b)-1)$ for
+   late trailing points) and `root_syndetic_leading_blocks`.
+2. **Uniform rank variation & `master_linear_rank_trichotomy` (`EverywhereSuperlinear.lean`).**
+   Partitioning translated intervals into crossing-average blocks proves
+   `rank_variation_uniform`, upgrading failed `WeightedCrossGap P Q` to
+   `everywhere_superlinear_interval_of_no_crossGap` and everywhere divergence
+   `everywhere_superlinear_cover_of_no_crossGap`
+   ($\lim_{r\to\infty}\operatorname{rankGrowth}f\,r/r=\infty$).
+   Contrapositively, `FrequentlyLinearRank f C` (hereditary on every affine
+   coset by `frequentlyLinearRank_coset`) forces joint cross-child separation
+   below $\sqrt{2}$ in every affine coset $m\mathbb{Z}+r$
+   (`frequentlyLinearRank_forces_coset_crossGap`), combining with
+   `linear_rank_equidistribution_or_blowup_dichotomy` into
+   `master_linear_rank_trichotomy`. Every `BoundedRatio` listing also obeys
+   `boundedRatio_linear_cover` and `boundedRatio_forces_coset_crossGap`.
+3. **Two-ray tail parity lock & wide-center obstruction (`TailParityRigidity.lean`).**
+   Any 3-AP-free strict linear order on $(-\infty,-K]\cup[K,\infty)$ shares
+   one parity orientation on both rays (`threeAPFree_two_ray_parity_lock`).
+   Coupling with `ForcedEdge` yields `threeAPFree_tail_forced_parity_dominance`,
+   excluding compatible 3-AP-free tail completions at balanced covers
+   (`no_threeAPFree_tail_of_balanced_cover`) and at arbitrarily late wide
+   symmetric trailing centers (`no_threeAPFree_tail_at_wide_centers`).
 
 ## Remaining gap
 
