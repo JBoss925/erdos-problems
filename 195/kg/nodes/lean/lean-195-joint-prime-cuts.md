@@ -8,6 +8,10 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/Eight.lean"
+  - "195/Erdos195/ColumnTriples.lean"
+  - "195/Erdos195/ManyInversions.lean"
+  - "195/Erdos195/OverlapCount.lean"
   - "195/Erdos195/RecordOverlap.lean"
   - "195/Erdos195/Thirteen.lean"
   - "195/Erdos195/ExactSpacing.lean"
@@ -516,6 +520,34 @@ Consequently, in a 4-AP-free listing every thirteen-term progression
 along a ray has an interior point of neither record type
 (`nonrecord_on_thirteen`). The descending triple need not be equally
 spaced. These constraints do not yet force a forbidden overlap.
+
+**Shorter record obstructions and many simultaneous inversions.**
+For outward progressions starting at $a$ with step $d$ and
+$2|a|>3|d|$, eight positions suffice to force a point of neither record
+type (`nonrecord_on_eight`). Three equally spaced outward records
+extend by one term to the right. Three cover records extend to the
+left under the distance hypothesis. A binary check shows that avoiding
+both triples forces two outward records followed by two cover records
+on four equally spaced positions. All three configurations give an
+increasing 4-AP. Starting two steps later yields `nonrecord_on_ten`
+on either ray, even from zero.
+
+For positive-ray records $0\le z<x$ of outward and cover type respectively,
+`record_overlap_count` lower-bounds their rank difference by $x-z$
+plus the number of cover records in $(z,x]$ matching the parity of $z$
+and outward records in $[z,x)$ matching the parity of $x$. The two
+sets of extensions occupy distinct extra ranks outside the value interval.
+
+The sharp thirteen-position alternative also forces inversions throughout
+each interval. In $13D$ consecutive values, `column_triples` finds one
+decreasing triple per residue modulo $D$. In $36D$ consecutive values,
+when $D>1014H$, more than $H$ distinct middle points each have more than
+$H$ larger predecessors and more than $H$ smaller successors at value
+distance at least $D$ inside the interval. Thus each middle point can
+also achieve rank gaps greater than $H$ on both sides
+(`separated_inversion_triples`). The proof counts thirteen-term
+progressions avoiding prescribed sparse sets of neighbors. It does
+not show that two extremal records must overlap in a forbidden way.
 
 ## Remaining gap
 

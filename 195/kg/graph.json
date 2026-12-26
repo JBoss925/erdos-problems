@@ -1462,6 +1462,10 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/Eight.lean",
+        "195/Erdos195/ColumnTriples.lean",
+        "195/Erdos195/ManyInversions.lean",
+        "195/Erdos195/OverlapCount.lean",
         "195/Erdos195/RecordOverlap.lean",
         "195/Erdos195/Thirteen.lean",
         "195/Erdos195/ExactSpacing.lean",

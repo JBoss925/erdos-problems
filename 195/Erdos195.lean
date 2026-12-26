@@ -37,6 +37,10 @@ public import Erdos195.CommonScale
 public import Erdos195.ExactSpacing
 public import Erdos195.RecordOverlap
 public import Erdos195.Thirteen
+public import Erdos195.ColumnTriples
+public import Erdos195.ManyInversions
+public import Erdos195.OverlapCount
+public import Erdos195.Eight
 public import Erdos195.LinearCoverCross
 public import Erdos195.RootTrailingDistance
 public import Erdos195.EverywhereSuperlinear
