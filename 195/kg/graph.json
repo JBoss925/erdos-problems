@@ -1462,6 +1462,7 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/ReflectedCover.lean",
         "195/Erdos195/TailParityRigidity.lean",
         "195/Erdos195/EverywhereSuperlinear.lean",
         "195/Erdos195/RootTrailingDistance.lean",

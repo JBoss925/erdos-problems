@@ -36,6 +36,7 @@ public import Erdos195.StrongSolidDouble
 public import Erdos195.LinearCoverCross
 public import Erdos195.RootTrailingDistance
 public import Erdos195.EverywhereSuperlinear
+public import Erdos195.ReflectedCover
 public import Erdos195.TailParityRigidity
 public import Erdos195.FullReflection
 public import Erdos195.TrailingDistance

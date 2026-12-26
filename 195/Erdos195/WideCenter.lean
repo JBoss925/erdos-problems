@@ -25,7 +25,7 @@ private theorem ray_avoids {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) (s : �
     have e : ((2-j : ℕ) : ℤ) = 2-j := by omega
     convert h (2-j) (by omega) using 2 <;> simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_one,e] <;> ring
 
-private theorem rank_bound (f : ℕ ≃ ℤ) (b : ℤ) (M : ℕ)
+theorem rank_le_of_prefix_abs_le (f : ℕ ≃ ℤ) (b : ℤ) (M : ℕ)
     (bound : ∀ x, f.symm x < f.symm b → |x| ≤ M) : f.symm b ≤ 2*M+1 := by
   have h : (Finset.range (f.symm b)).card ≤ (Finset.Icc (-(M : ℤ)) M).card := by
     apply Finset.card_le_card_of_injOn f _ f.injective.injOn
@@ -126,7 +126,7 @@ theorem wide_center {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ}
     have hi := no u hu' (eu.trans hx)
     rw [abs_eq_max_neg] at lo hi ⊢
     omega
-  have := rank_bound f (b n) M bound
+  have := rank_le_of_prefix_abs_le f (b n) M bound
   change 4*C*n + (2*(C*s.toNat+S)+1) < f.symm (b n) at over
   unfold M at this
   nlinarith

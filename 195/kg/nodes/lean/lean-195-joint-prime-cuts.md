@@ -8,6 +8,7 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/ReflectedCover.lean"
   - "195/Erdos195/TailParityRigidity.lean"
   - "195/Erdos195/EverywhereSuperlinear.lean"
   - "195/Erdos195/RootTrailingDistance.lean"
@@ -367,6 +368,27 @@ cover-time bound, and the unrestricted $k=3$ versus $k=4$ question remain open.
    excluding compatible 3-AP-free tail completions at balanced covers
    (`no_threeAPFree_tail_of_balanced_cover`) and at arbitrarily late wide
    symmetric trailing centers (`no_threeAPFree_tail_at_wide_centers`).
+
+## Reflected cover dichotomy
+
+**Reflection and cover time in the leading parity.**
+Suppose a putative 4-AP-free listing misses a joint parity gap at some
+rational factor below $\sqrt{2}$. In one fixed parity, write the induced
+listing in coordinates $2z+a$ as $g$. Then either $g$ has joint gaps of
+every integer factor beyond every prefix and additive slack, or
+$\liminf_{r\to\infty}\operatorname{rankGrowth}(g,r)/r$ is finite
+(`reflected_cover_dichotomy`). In the latter case every affine restriction
+of $g$ has all joint gaps below $\sqrt{2}$. Thus a second failure anywhere
+inside this parity forces unbounded factors in $g$
+(`repeated_failure_forces_unbounded_gaps`).
+
+At a sufficiently wide symmetric prefix, reflection sends $z$ to $d-z$
+with $d$ odd. Let $r+1$ be the least omitted magnitude. Both an omitted
+point and its reflection are late, with magnitudes at most $3r$. If a
+factor $A$ gap fails in $g$, every earlier point has magnitude at most
+$(3A+2)r$, since a larger point and its reflection would supply the early
+pair. Counting these points gives a linear cover bound along unbounded
+radii. This leaves open whether either alternative forces a monotone 4-AP.
 
 ## Remaining gap
 
