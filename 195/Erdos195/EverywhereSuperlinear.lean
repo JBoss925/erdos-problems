@@ -283,21 +283,17 @@ theorem frequentlyLinearRank_coset {f g : ℕ ≃ ℤ} {m r : ℤ} (hm : m ≠ 0
   have hKR' : (K : ℝ) ≤ (R' : ℝ) := by exact_mod_cast hK_le
   nlinarith
 
-/-- Under `FrequentlyLinearRank f C` (far weaker than a uniform linear cover bound),
-every affine coset `mℤ + r` (`m ≠ 0`) admits joint cross-child separation below `√2`
-in original magnitudes and ranks. -/
-theorem frequentlyLinearRank_forces_coset_crossGap {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hfreq : FrequentlyLinearRank f C)
-    {m : ℤ} (hm : m ≠ 0) (r : ℤ)
-    {P Q : ℕ} (hQ : 0 < Q) (hPQ : P ^ 2 < 2 * Q ^ 2) (N K : ℕ) :
+/-- Lift joint gaps through any nonconstant affine embedding, accounting
+for the shift in magnitudes and the change in prefix ranks. -/
+theorem lift_coset_crossGap {f g : ℕ ≃ ℤ} {m r : ℤ} (hm : m ≠ 0)
+    (iso : ∀ x y, g.symm x < g.symm y ↔ f.symm (m*x+r) < f.symm (m*y+r))
+    {P Q : ℕ} (gaps : ∀ T H, ∃ n, WeightedCrossGap g T H n P Q) (N K : ℕ) :
     ∃ n : ℕ, ∃ a b x y : ℤ,
       (2 * m) ∣ a - r ∧ (2 * m) ∣ b - (m + r) ∧
       (2 * m) ∣ x - r ∧ (2 * m) ∣ y - (m + r) ∧
       N < f.symm a ∧ N < f.symm b ∧
       f.symm a ≤ n ∧ f.symm b ≤ n ∧ n < f.symm x ∧ n < f.symm y ∧
       (P : ℤ) * max |x| |y| + K < (Q : ℤ) * min |a| |b| := by
-  obtain ⟨g, hg, iso⟩ := exists_equiv_avoiding_of_coset (by decide : 2 ≤ 4) hno hm r
-  have hgfreq := frequentlyLinearRank_coset hm iso hfreq
   let R₀ := (Finset.range (N + 1)).sup (fun i => (f i).natAbs)
   let T := rankGrowth g (R₀ + r.natAbs)
   have hm1 : 1 ≤ |m| := abs_pos.mpr hm
@@ -314,7 +310,7 @@ theorem frequentlyLinearRank_forces_coset_crossGap {f : ℕ ≃ ℤ} (hno : ¬ H
       linarith [mul_le_mul_of_nonneg_right hm1 (abs_nonneg z)]
     exact (not_le.mpr hz) (le_rankGrowth_of_mem_Icc g (abs_le.mp hsmall))
   obtain ⟨n', a', b', x', y', hab, hxy, haT, hbT, han, hbn, hnx, hny, gap⟩ :=
-    frequentlyLinearRank_forces_weighted_crossGap hg hgfreq hQ hPQ T (K + (P + Q) * r.natAbs)
+    gaps T (K + (P + Q) * r.natAbs)
   let a₀ : ℤ := if a' % 2 = 0 then a' else b'
   let b₀ : ℤ := if a' % 2 = 0 then b' else a'
   let x₀ : ℤ := if x' % 2 = 0 then x' else y'
@@ -394,6 +390,24 @@ theorem frequentlyLinearRank_forces_coset_crossGap {f : ℕ ≃ ℤ} (hno : ¬ H
     late a₀ hord_ab.2.2.1, late b₀ hord_ab.2.2.2.1,
     hle_cut a₀ hord_ab.2.2.2.2.1, hle_cut b₀ hord_ab.2.2.2.2.2.1,
     hgt_cut x₀ hord_xy.2.2.1, hgt_cut y₀ hord_xy.2.2.2.1, hgap_final⟩
+
+/-- Under `FrequentlyLinearRank f C` (far weaker than a uniform linear cover bound),
+every affine coset `mℤ + r` (`m ≠ 0`) admits joint cross-child separation below `√2`
+in original magnitudes and ranks. -/
+theorem frequentlyLinearRank_forces_coset_crossGap {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
+    {C : ℝ} (hfreq : FrequentlyLinearRank f C)
+    {m : ℤ} (hm : m ≠ 0) (r : ℤ)
+    {P Q : ℕ} (hQ : 0 < Q) (hPQ : P ^ 2 < 2 * Q ^ 2) (N K : ℕ) :
+    ∃ n : ℕ, ∃ a b x y : ℤ,
+      (2 * m) ∣ a - r ∧ (2 * m) ∣ b - (m + r) ∧
+      (2 * m) ∣ x - r ∧ (2 * m) ∣ y - (m + r) ∧
+      N < f.symm a ∧ N < f.symm b ∧
+      f.symm a ≤ n ∧ f.symm b ≤ n ∧ n < f.symm x ∧ n < f.symm y ∧
+      (P : ℤ) * max |x| |y| + K < (Q : ℤ) * min |a| |b| := by
+  obtain ⟨g, hg, iso⟩ := exists_equiv_avoiding_of_coset (by decide : 2 ≤ 4) hno hm r
+  have hgfreq := frequentlyLinearRank_coset hm iso hfreq
+  exact lift_coset_crossGap hm iso
+    (frequentlyLinearRank_forces_weighted_crossGap hg hgfreq hQ hPQ) N K
 
 /-- Every bounded-ratio listing automatically has linear cover time `rankGrowth`. -/
 theorem boundedRatio_linear_cover {f : ℕ ≃ ℤ} {C K : ℝ} (hbr : BoundedRatio f C K) :

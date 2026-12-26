@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **108-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **107,530 LOC**, **895 theorems/lemmas** — 572 public, 323 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **109-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **107,685 LOC**, **900 theorems/lemmas** — 577 public, 323 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 108 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 109 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -144,11 +144,12 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 481 | 7 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
 | [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`OddRefinement.lean`](Erdos195/OddRefinement.lean) | 140 | 4 | Propagation to odd refinements, uniform residue conflicts and simultaneous directed inversions at every late cut |
 | [`LeadingPair.lean`](Erdos195/LeadingPair.lean) | 102 | 1 | Large directed inversions at every sufficiently complete proper prefix |
 | [`ResidueCenter.lean`](Erdos195/ResidueCenter.lean) | 62 | 1 | Arbitrarily distant symmetric centers in prescribed trailing classes |
 | [`ResidueConflict.lean`](Erdos195/ResidueConflict.lean) | 138 | 4 | Incompatibility of gap failures under reflection within and between residue classes |
 | [`ReflectedCover.lean`](Erdos195/ReflectedCover.lean) | 165 | 5 | A repeated gap failure in an affine descendant forces arbitrarily large joint gaps in the leading parity |
-| [`EverywhereSuperlinear.lean`](Erdos195/EverywhereSuperlinear.lean) | 485 | 14 | Uniform interval rank variation, everywhere superlinear cover divergence, hereditary `FrequentlyLinearRank` coset cross-separation below $\sqrt{2}$, `boundedRatio_linear_cover`, and `master_linear_rank_trichotomy` |
+| [`EverywhereSuperlinear.lean`](Erdos195/EverywhereSuperlinear.lean) | 499 | 15 | Uniform interval rank variation, everywhere superlinear cover divergence, hereditary `FrequentlyLinearRank` coset cross-separation below $\sqrt{2}$, `boundedRatio_linear_cover`, and `master_linear_rank_trichotomy` |
 | [`TailParityRigidity.lean`](Erdos195/TailParityRigidity.lean) | 521 | 6 | Two-ray tail parity lock, factor-2 parity dominance, and no compatible 3-AP-free tail completions at balanced covers and wide symmetric trailing centers |
 | [`NestedSeparation.lean`](Erdos195/NestedSeparation.lean) | 122 | 4 | Joint separation at parity or in one parity modulo four |
 | [`TrailingDistance.lean`](Erdos195/TrailingDistance.lean) | 141 | 4 | Rank distance grows with separation in the trailing parity |
@@ -179,8 +180,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 147 | 0 | Root umbrella module re-exporting all 108 verified submodules |
-| **Total** | **107,530** | **895** | **572 public / 323 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 148 | 0 | Root umbrella module re-exporting all 109 verified submodules |
+| **Total** | **107,685** | **900** | **577 public / 323 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -334,6 +335,25 @@ Reflection then sends this inversion to a pair that the second failing
 restriction must order in reverse. For odd $m$ one can reflect the class
 into itself. This rules out the indicated combinations of failures,
 leaving both isolated failures and the case of no failures unresolved.
+
+**Odd refinements and simultaneous cuts.**
+A missing gap propagates at the same ratio to every odd-index refinement,
+with possibly different prefix and slack (`odd_refinement_miss`). Thus two
+failures at moduli $4du$ and $4dv$, with $u,v$ positive and odd, can be
+compared at $4duv$. Under root failure the selected parity has just one
+possible side modulo four for all failures at fixed $d>0$, independently
+of the odd multiplier (`uniform_residue_conflict`).
+
+More strongly, if a joint gap below $\sqrt{2}$ fails in a 4-AP-free
+listing, there is a single parity $a$ with the following property.
+Fix any factor $C\in\mathbb N$ and any finite family of odd-modulus
+residue classes. At **every sufficiently late cut** $n$, each class
+contains $z,x$ with $f^{-1}(z)\le n<f^{-1}(x)$, $|z|>C|x|$,
+$z\equiv a\pmod2$ and $x\not\equiv a\pmod2$
+(`simultaneous_odd_inversions`). The cut and direction are common.
+The witnesses and their magnitudes may vary by class. These are
+one-direction inversions, so this does not supply the two early
+parities required for a joint gap.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

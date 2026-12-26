@@ -8,6 +8,7 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/OddRefinement.lean"
   - "195/Erdos195/ResidueConflict.lean"
   - "195/Erdos195/ResidueCenter.lean"
   - "195/Erdos195/LeadingPair.lean"
@@ -412,6 +413,25 @@ Reflection then sends this inversion to a pair that the second failing
 restriction must order in reverse. For odd $m$ one can reflect the class
 into itself. This rules out the indicated combinations of failures,
 leaving both isolated failures and the case of no failures unresolved.
+
+**Odd refinements and simultaneous cuts.**
+A missing gap propagates at the same ratio to every odd-index refinement,
+with possibly different prefix and slack (`odd_refinement_miss`). Thus two
+failures at moduli $4du$ and $4dv$, with $u,v$ positive and odd, can be
+compared at $4duv$. Under root failure the selected parity has just one
+possible side modulo four for all failures at fixed $d>0$, independently
+of the odd multiplier (`uniform_residue_conflict`).
+
+More strongly, if a joint gap below $\sqrt{2}$ fails in a 4-AP-free
+listing, there is a single parity $a$ with the following property.
+Fix any factor $C\in\mathbb N$ and any finite family of odd-modulus
+residue classes. At **every sufficiently late cut** $n$, each class
+contains $z,x$ with $f^{-1}(z)\le n<f^{-1}(x)$, $|z|>C|x|$,
+$z\equiv a\pmod2$ and $x\not\equiv a\pmod2$
+(`simultaneous_odd_inversions`). The cut and direction are common.
+The witnesses and their magnitudes may vary by class. These are
+one-direction inversions, so this does not supply the two early
+parities required for a joint gap.
 
 ## Remaining gap
 
