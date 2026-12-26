@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/ResidueConflict.lean"
+  - "195/Erdos195/ResidueCenter.lean"
+  - "195/Erdos195/LeadingPair.lean"
   - "195/Erdos195/ReflectedCover.lean"
   - "195/Erdos195/TailParityRigidity.lean"
   - "195/Erdos195/EverywhereSuperlinear.lean"
@@ -389,6 +392,26 @@ factor $A$ gap fails in $g$, every earlier point has magnitude at most
 $(3A+2)r$, since a larger point and its reflection would supply the early
 pair. Counting these points gives a linear cover bound along unbounded
 radii. This leaves open whether either alternative forces a monotone 4-AP.
+
+**Which residue classes can fail together?**
+Call a class failing if its induced listing misses some joint parity gap
+below $\sqrt{2}$ for some prefix and additive slack. If the root fails,
+`residue_failure_conflict` selects one parity $a$ with the following
+properties for each $m>0$ and classes $2m\mathbb Z+r$ with $r\equiv a\pmod2$.
+
+- For odd $m$, no such class fails.
+- For even $m$, all failing classes at this modulus agree modulo four.
+  In particular, at least one of the two classes modulo four inside $a$
+  realizes every gap below $\sqrt{2}$.
+
+The key is timing. In a failing restriction, `leading_pair` produces
+an arbitrarily large inversion from a fixed parity to the other at **every**
+sufficiently complete proper prefix. By `residue_center` we can choose
+a symmetric prefix with a prescribed trailing center modulo $2m$.
+Reflection then sends this inversion to a pair that the second failing
+restriction must order in reverse. For odd $m$ one can reflect the class
+into itself. This rules out the indicated combinations of failures,
+leaving both isolated failures and the case of no failures unresolved.
 
 ## Remaining gap
 
