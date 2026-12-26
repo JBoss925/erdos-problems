@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **92-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **103,100 LOC**, **802 theorems/lemmas** — 509 public, 293 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **98-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **104,061 LOC**, **821 theorems/lemmas** — 522 public, 299 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 92 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 98 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,970 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -123,17 +123,23 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | [`Parity156Cut.lean`](Erdos195/Parity156Cut.lean) | 178 | 3 | Two stopping thresholds give simultaneous 39/25 gaps |
 | [`LeadSwitch.lean`](Erdos195/LeadSwitch.lean) | 126 | 3 | Changes in the leading parity force cross separation |
 | [`PermanentLead.lean`](Erdos195/PermanentLead.lean) | 90 | 1 | Eventual dominance by one parity if separation fails |
-| [`ParityCenter.lean`](Erdos195/ParityCenter.lean) | 121 | 3 | The preceding extrema have an exact midpoint |
+| [`ParityCenter.lean`](Erdos195/ParityCenter.lean) | 128 | 4 | The preceding extrema have an exact midpoint (`centers_of_order`) |
 | [`ParitySeparation.lean`](Erdos195/ParitySeparation.lean) | 66 | 3 | Span growth and cross separation from recurring adjacent pairs |
-| [`FullReflection.lean`](Erdos195/FullReflection.lean) | 72 | 4 | Exact reflection and balanced counts at trailing inversions |
+| [`FullReflection.lean`](Erdos195/FullReflection.lean) | 83 | 5 | Exact reflection and balanced counts at trailing inversions (`full_reflection_of_order`) |
 | [`TrailingInversion.lean`](Erdos195/TrailingInversion.lean) | 25 | 1 | Factor-four inversion in the trailing parity |
 | [`SyndeticRuns.lean`](Erdos195/SyndeticRuns.lean) | 153 | 3 | Long runs of one parity in every sufficiently wide rank window |
-| [`CrossingGain.lean`](Erdos195/CrossingGain.lean) | 219 | 5 | One subinterval gains a crossing by van der Waerden’s theorem |
-| [`CrossingAverage.lean`](Erdos195/CrossingAverage.lean) | 113 | 3 | Repeated subdivision forces large average crossing counts |
+| [`CrossingGain.lean`](Erdos195/CrossingGain.lean) | 249 | 6 | One subinterval gains a crossing by van der Waerden’s theorem (colored window version) |
+| [`CrossingAverage.lean`](Erdos195/CrossingAverage.lean) | 142 | 5 | Repeated subdivision forces large average crossing counts (colored window version) |
 | [`RankCost.lean`](Erdos195/RankCost.lean) | 51 | 1 | Interpolation bounds the total number of crossings |
 | [`RankVariation.lean`](Erdos195/RankVariation.lean) | 63 | 3 | No linear upper bound for an avoiding rank map with bounded inverse speed |
 | [`WideCenter.lean`](Erdos195/WideCenter.lean) | 134 | 3 | Earlier leading extrema arbitrarily large relative to a trailing center |
 | [`NearDouble.lean`](Erdos195/NearDouble.lean) | 73 | 2 | Joint sibling separation at every factor below two |
+| [`AnchorEscape.lean`](Erdos195/AnchorEscape.lean) | 104 | 3 | Transfer of an earlier rank excludes the bad order of shifted anchors |
+| [`AnnularColors.lean`](Erdos195/AnnularColors.lean) | 63 | 1 | Finite dilation coloring preserving 4-AP avoidance on translated centers |
+| [`PathGain.lean`](Erdos195/PathGain.lean) | 112 | 1 | Colored crossing-gain bound forcing a height failure along a path |
+| [`ReflectionPath.lean`](Erdos195/ReflectionPath.lean) | 78 | 1 | Maximal reflection-transfer heights on nearby symmetric centers |
+| [`ExactDouble.lean`](Erdos195/ExactDouble.lean) | 305 | 5 | Exact factor-two sibling separation (`exact_double`, `parity_or_exact_double`) |
+| [`SolidPrefix.lean`](Erdos195/SolidPrefix.lean) | 220 | 3 | Arbitrarily wide solid symmetric leading intervals (`solidBall_expand`, `solid_prefix`) |
 | [`NestedSeparation.lean`](Erdos195/NestedSeparation.lean) | 122 | 4 | Joint separation at parity or in one parity modulo four |
 | [`TrailingDistance.lean`](Erdos195/TrailingDistance.lean) | 141 | 4 | Rank distance grows with separation in the trailing parity |
 | [`LeadingBlocks.lean`](Erdos195/LeadingBlocks.lean) | 87 | 2 | Arbitrarily long runs of the leading parity |
@@ -163,8 +169,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,923 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 128 | 0 | Root umbrella module re-exporting all 92 verified submodules |
-| **Total** | **103,100** | **802** | **509 public / 293 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 130 | 0 | Root umbrella module re-exporting all 98 verified submodules |
+| **Total** | **104,061** | **821** | **522 public / 299 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -234,15 +240,14 @@ In particular, between two such trailing values a new leading extreme
 must occur. The [proof outline](kg/nodes/lean/lean-195-joint-prime-cuts.md)
 explains the remaining case.
 
-**Unconditional two-level alternative.** [`parity_or_near_double`](Erdos195/NearDouble.lean)
+**Unconditional two-level alternative.** [`parity_or_exact_double`](Erdos195/ExactDouble.lean)
 proves that under 4-AP avoidance at least one of the following holds.
 
 * Every prefix and slack admit the joint $11/10$ cut above.
 * There is one fixed parity whose two classes modulo four admit joint
-  cuts for every prefix, slack $K$ and integer $d\ge1$, with
-  $d\min(|u|,|v|)>(2d-1)\max(|x|,|y|)+K$. Each class supplies one early
-  and one late point. The factor $2-1/d$ approaches 2. The cut may
-  depend on $d$.
+  cuts for every prefix and slack $K$, with
+  $\min(|u|,|v|)>2\max(|x|,|y|)+K$. Each class supplies one early
+  and one late point.
 
 If the first alternative fails, [full reflection](Erdos195/FullReflection.lean)
 holds at the late end of sufficiently large factor-four inversions in
@@ -252,11 +257,14 @@ $b,c$ occurring in that order, [their ranks satisfy](Erdos195/TrailingDistance.l
 $|c-b|\le 8(f^{-1}(c)-f^{-1}(b)-1)$. For each requested run length, one fixed parity
 [occurs in runs of that length in every sufficiently wide rank window](Erdos195/SyndeticRuns.lean).
 
-The distance bound also forces [arbitrarily wide centered intervals](Erdos195/WideCenter.lean).
-For any $C,T$ there is a trailing $b$ with $|b|>T$ and an earlier
-leading $x$ with $|x|>C|b|+T$. The two earlier extrema then have nearly
-equal magnitudes. This is what improves the earlier $8/5$ bound.
-The second alternative leaves open whether a joint even-odd gap must occur.
+The distance bound also forces [arbitrarily wide centered intervals](Erdos195/WideCenter.lean),
+and applying the colored crossing-gain bound to maximal solid ball radii around
+symmetric centers strengthens this to [arbitrarily wide solid symmetric leading prefixes](Erdos195/SolidPrefix.lean):
+for any $C,T$ there is a symmetric trailing center $b$ with $|b|>T$ preceded by
+every leading integer $x$ with $|x|\le C|b|+T$.
+The second alternative leaves open factors strictly greater than $2$, whether
+the exceptional midpoint configuration can be eliminated entirely, and the
+unrestricted $k=3$ versus $k=4$ question.
 
 **High binary digits.** [`joint_digit_cuts`](Erdos195/JointDigitCuts.lean)
 applied with $B=2^s$ for $s\ge1$ covers every word of width $s$ in each

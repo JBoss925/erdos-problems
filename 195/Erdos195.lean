@@ -113,6 +113,9 @@ Erdős Problem #195 (longest guaranteed monotone arithmetic progression in permu
 - `Erdos195.ScaleCuts`: Equal-stride progressions occur at every sufficiently large scale.
 - `Erdos195.JointPrimeCuts`: One cut and stride serve arbitrary finite subfamilies of primes.
 - `Erdos195.CosetInversions`: Every affine copy contains arbitrarily late large inversions.
+- `Erdos195.AnchorEscape`, `AnnularColors`, `PathGain`, `ReflectionPath`: Reflection transfer heights and colored crossing-gain paths on annular progressions.
+- `Erdos195.ExactDouble`: Exact factor-two sibling separation (`exact_double`, `parity_or_exact_double`) whenever joint cross-parity separation fails.
+- `Erdos195.SolidPrefix`: Arbitrarily wide solid symmetric leading intervals (`solidBall_expand`, `solid_prefix`) preceding symmetric trailing centers.
 - `Erdos195.FlagBarriersAndTwinNoGo`: Single-Cut 2-Adic Escape Barrier (`precEscape R` on all of
   `ℤ`, 0 monotone 4-APs), Outward Sign-Pincer 6-AP & exact `3/2` density inequality, Finitary
   Szemerédi Atom-Annihilation Lemma (`±m * t`), and zero-SAT 5-line 3-Band Twin-Ray Obstruction.

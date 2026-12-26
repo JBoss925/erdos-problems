@@ -8,6 +8,12 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/SolidPrefix.lean"
+  - "195/Erdos195/ExactDouble.lean"
+  - "195/Erdos195/ReflectionPath.lean"
+  - "195/Erdos195/PathGain.lean"
+  - "195/Erdos195/AnnularColors.lean"
+  - "195/Erdos195/AnchorEscape.lean"
   - "195/Erdos195/SyndeticRuns.lean"
   - "195/Erdos195/CrossingGain.lean"
   - "195/Erdos195/CrossingAverage.lean"
@@ -259,8 +265,42 @@ Consequently some arbitrarily late centers have endpoint magnitudes
 arbitrarily large relative to $|b|$. Their magnitudes differ by at most
 $2|b|$, and the missing midpoint bound still applies. The resulting
 `near_double` theorem gives every factor $2-1/d$ in the same fixed
-parity, for all positive integers $d$ and arbitrary slack. The witnesses
-may change with $d$, so this argument leaves the endpoint open.
+parity, for all positive integers $d$ and arbitrary slack.
+
+## Exact factor two and solid symmetric prefixes
+
+Colored finite-window versions of `colored_crossing_gain` and
+`colored_crossing_average` yield `path_gain`: along any finite family of
+colored positions avoiding monochromatic 4-APs with bounded heights
+$h(i)\le BW$ and isometric coordinate offsets $s(i)$ on each color, some
+same-color rank step $p(i)<p(j)$ satisfies $h(j)<h(i)$ or
+$h(j)<h(i)+s(j)-s(i)$.
+
+Applying `annular_inversion` at $2tA_i+2i+r$ for $i\le W$ and coloring by
+the bounded dilation coefficient $A_i$ (`annular_colors`) produces
+symmetric trailing centers $b_i$ with earlier factor-four companions $q_i$
+and exact reflection symmetry (`full_reflection_of_order`).
+
+* **Exact factor two (`exact_double`, `parity_or_exact_double`).**
+  Define $h(i)$ to be the largest capped reflection-transfer translation
+  (`Transfers`, capped at $3P_i/5$ where $P_i=t|A_i|$) carried by earlier
+  centers through $b_i$. Composing reflections at $b_i$ and $b_j$ prevents
+  both failure inequalities unless $h(i)$ already lies in $[0.58P_j,0.60P_j]$.
+  That transfer shifts the missing midpoint witnesses past the opposite
+  edge of the wide leading interval at $b_j$ (`anchor_escape`,
+  `double_at_center`), forcing the exact factor-$2$ joint separation
+  $\min(|u|,|v|)>2\max(|x|,|y|)+K$ for arbitrary prefix and slack.
+* **Solid symmetric prefixes (`solidBall_expand`, `solid_prefix`).**
+  Define $h(i)$ to be the largest half-radius (capped at $3(C+2)P_i$) such
+  that every leading point within distance $2h(i)$ of $b_i$ precedes $b_i$.
+  Moving from $b_i$ to a later same-color symmetric center $b_j$ expands
+  the solid ball radius by the exact displacement $|b_j-b_i|$. A height
+  failure therefore forces the cap to be saturated, proving that
+  arbitrarily late symmetric centers $b$ are preceded by the entire solid
+  leading interval $[-C|b|-T,C|b|+T]$.
+
+Factors strictly larger than $2$, eliminating the exceptional midpoint
+configuration, and the unrestricted $k=3$ versus $k=4$ question remain open.
 
 ## Remaining gap
 
