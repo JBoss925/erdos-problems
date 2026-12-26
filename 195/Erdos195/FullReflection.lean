@@ -13,14 +13,13 @@ def PrefixSymmetric (f : ℕ ≃ ℤ) (a b : ℤ) : Prop :=
 /-- At the late end of a factor-four inversion in the trailing parity,
 the leading prefix is fully symmetric. The earlier outer point supplies
 all nearby leading values, while the AP law supplies distant reflections. -/
-theorem full_reflection {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ}
-    (miss : ¬ ∃ n, CrossGap f N K n) :
-    ∃ a T : ℤ, 0 ≤ T ∧ ∀ b q : ℤ, b%2 ≠ a%2 → q%2 = b%2 → T < |b| →
-      4*|b| ≤ |q| → f.symm q < f.symm b →
-      PrefixSymmetric f a b ∧ ∀ x : ℤ, x%2 = a%2 → |x| ≤ 3*|b| → f.symm x < f.symm b := by
-  obtain ⟨a,T,hT,order⟩ := parity_precedence hno miss
-  refine ⟨a,T,by omega,?_⟩
-  intro b q hb hq big wide qb
+theorem full_reflection_of_order {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {K : ℕ} {a T : ℤ}
+    (hT : K ≤ T)
+    (order : ∀ b : ℤ, b%2 ≠ a%2 → T < |b| →
+      ∀ x : ℤ, x%2 = a%2 → 11*|x|+K < 10*|b| → f.symm x < f.symm b)
+    {b q : ℤ} (hb : b%2 ≠ a%2) (hq : q%2 = b%2) (big : T < |b|)
+    (wide : 4*|b| ≤ |q|) (qb : f.symm q < f.symm b) :
+    PrefixSymmetric f a b ∧ ∀ x : ℤ, x%2 = a%2 → |x| ≤ 3*|b| → f.symm x < f.symm b := by
   have fill (x : ℤ) (hx : x%2 = a%2) (sm : |x| ≤ 3*|b|) : f.symm x < f.symm b :=
     (order q (by omega) (by omega) x hx (by omega)).trans qb
   refine ⟨?_,fill⟩
@@ -30,6 +29,18 @@ theorem full_reflection {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : �
   apply fill _ (by omega)
   simp only [abs_eq_max_neg] at far ⊢
   omega
+
+/-- At the late end of a factor-four inversion in the trailing parity,
+the leading prefix is fully symmetric. The earlier outer point supplies
+all nearby leading values, while the AP law supplies distant reflections. -/
+theorem full_reflection {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ}
+    (miss : ¬ ∃ n, CrossGap f N K n) :
+    ∃ a T : ℤ, 0 ≤ T ∧ ∀ b q : ℤ, b%2 ≠ a%2 → q%2 = b%2 → T < |b| →
+      4*|b| ≤ |q| → f.symm q < f.symm b →
+      PrefixSymmetric f a b ∧ ∀ x : ℤ, x%2 = a%2 → |x| ≤ 3*|b| → f.symm x < f.symm b := by
+  obtain ⟨a,T,hT,order⟩ := parity_precedence hno miss
+  exact ⟨a,T,by omega,fun _ _ hb hq big wide qb =>
+    full_reflection_of_order hno hT order hb hq big wide qb⟩
 
 /-- The set of points in the earlier prefix in the indicated parity. -/
 def parityPrefix (f : ℕ ≃ ℤ) (a b : ℤ) : Finset ℤ :=

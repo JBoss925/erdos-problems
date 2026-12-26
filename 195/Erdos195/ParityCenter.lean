@@ -76,12 +76,12 @@ def CenteredPrefix (f : ℕ ≃ ℤ) (a b : ℤ) : Prop :=
     l+u = 2*b ∧ 3*|b| ≤ u-l ∧
     ∀ x : ℤ, x%2 = a%2 → f.symm x < f.symm b → l ≤ x ∧ x ≤ u
 
-theorem parity_centers {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ}
-    (miss : ¬ ∃ n, CrossGap f N K n) :
-    ∃ a T : ℤ, 0 ≤ T ∧ ∀ b : ℤ, b%2 ≠ a%2 → T < |b| → CenteredPrefix f a b := by
+theorem centers_of_order {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {K : ℕ} {a T : ℤ}
+    (hT : K ≤ T)
+    (order : ∀ b : ℤ, b%2 ≠ a%2 → T < |b| →
+      ∀ x : ℤ, x%2 = a%2 → 11*|x|+K < 10*|b| → f.symm x < f.symm b) :
+    ∀ b : ℤ, b%2 ≠ a%2 → 10*(T+10) < |b| → CenteredPrefix f a b := by
   classical
-  obtain ⟨a,T,hT,order⟩ := parity_precedence hno miss
-  refine ⟨a,10*(T+10),by omega,?_⟩
   intro b hb big
   let w := -(2*b)/3
   let z := w + (a-w)%2
@@ -117,5 +117,12 @@ theorem parity_centers {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ
     rw [abs_of_neg (by omega : f i-b < 0)] at hh
     rw [abs_eq_max_neg] at hh
     omega
+
+theorem parity_centers {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4) {N K : ℕ}
+    (miss : ¬ ∃ n, CrossGap f N K n) :
+    ∃ a T : ℤ, 0 ≤ T ∧ ∀ b : ℤ, b%2 ≠ a%2 → T < |b| → CenteredPrefix f a b := by
+  classical
+  obtain ⟨a,T,hT,order⟩ := parity_precedence hno miss
+  exact ⟨a,10*(T+10),by omega,centers_of_order hno hT order⟩
 
 end Erdos195

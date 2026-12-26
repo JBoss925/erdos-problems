@@ -2,6 +2,8 @@ module
 
 public import Erdos195.Obstructions
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Fintype.Prod
 
 @[expose] public section
 
@@ -17,6 +19,13 @@ def Crossings (p : ℕ → ℕ) (T a b r : ℕ) : Prop :=
 def AvoidsFour (p : ℕ → ℕ) : Prop :=
   ∀ a d : ℕ, 0 < d → ¬ ((∀ i : ℕ, i+1 < 4 → p (a+i*d) < p (a+(i+1)*d)) ∨
     (∀ i : ℕ, i+1 < 4 → p (a+(i+1)*d) < p (a+i*d)))
+
+/-- Within each color, the ranks avoid both orientations of every
+monochromatic four-term progression. -/
+def AvoidsMonoFourOn {C : ℕ} (p : ℕ → ℕ) (c : ℕ → Fin C) (B : ℕ) : Prop :=
+  ∀ a d : ℕ, 0 < d → a+3*d ≤ B → (∀ i : ℕ, i < 4 → c (a+i*d) = c a) →
+    ¬ ((∀ i : ℕ, i+1 < 4 → p (a+i*d) < p (a+(i+1)*d)) ∨
+       (∀ i : ℕ, i+1 < 4 → p (a+(i+1)*d) < p (a+i*d)))
 
 private def spans (a b u v : ℕ) : Prop :=
   (u ≤ a ∧ b ≤ v) ∨ (b ≤ u ∧ v ≤ a)
@@ -74,7 +83,9 @@ private theorem rank_slot (x p : ℕ → ℕ) (r n : ℕ) :
 /-- In a single time slot, an arithmetic grid of four points has
 a consecutive pair occurring in either prescribed direction. -/
 private theorem orient_pair {p : ℕ → ℕ} (inj : Function.Injective p)
-    (avoid : AvoidsFour p) (a d : ℕ) (hd : 0 < d) (up : Prop) :
+    {C B : ℕ} {c : ℕ → Fin C} (avoid : AvoidsMonoFourOn p c B) (a d : ℕ) (hd : 0 < d)
+    (inside : a+3*d ≤ B)
+    (same : ∀ i : ℕ, i < 4 → c (a+i*d) = c a) (up : Prop) :
     ∃ j : ℕ, j+1 < 4 ∧ (up → p (a+j*d) < p (a+(j+1)*d)) ∧
       (¬up → p (a+(j+1)*d) < p (a+j*d)) := by
   classical
@@ -83,7 +94,7 @@ private theorem orient_pair {p : ℕ → ℕ} (inj : Function.Injective p)
   by_contra h
   have h (j : ℕ) (hj : j+1 < 4) (u : up → p (a+j*d) < p (a+(j+1)*d))
       (v : ¬up → p (a+(j+1)*d) < p (a+j*d)) := h ⟨j,hj,u,v⟩
-  apply avoid a d hd
+  apply avoid a d hd inside same
   by_cases g : up
   · right
     intro j hj
@@ -94,11 +105,11 @@ private theorem orient_pair {p : ℕ → ℕ} (inj : Function.Injective p)
     exact lt_of_le_of_ne (le_of_not_gt fun hh => h j hj (fun hg => (g hg).elim) (fun _ => hh))
       (ne j)
 
-private theorem grid_pair (R W : ℕ)
-    (hw : ∀ c : ℕ → Fin (R+2), HasMonoAP c 4 W)
-    {p : ℕ → ℕ} (inj : Function.Injective p) (avoid : AvoidsFour p)
+private theorem grid_pair (R W : ℕ) {C B : ℕ}
+    (hw : ∀ c : ℕ → Fin (Fintype.card (Fin (R+2) × Fin C)), HasMonoAP c 4 W)
+    {p : ℕ → ℕ} {c : ℕ → Fin C} (inj : Function.Injective p) (avoid : AvoidsMonoFourOn p c B)
     {r : ℕ} (hr : r < R) (x : ℕ → ℕ) (a w : ℕ) (pos : 0 < w)
-    (dir : ℕ → Prop) :
+    (lim : a+(W+2)*w ≤ B) (dir : ℕ → Prop) :
     ∃ i k u v : ℕ, i < W+2 ∧ k ≤ r+1 ∧ p u < p v ∧
       a < u ∧ u < a+(W+2)*w ∧ a < v ∧ v < a+(W+2)*w ∧
       (0 < k → p (x (k-1)) ≤ p u) ∧ (k ≤ r → p v < p (x k)) ∧
@@ -108,13 +119,20 @@ private theorem grid_pair (R W : ℕ)
   choose slot bd left right using rank_slot x p r
   let grid (j : ℕ) := a+(j+1)*w
   let color (j : ℕ) : Fin (R+2) := ⟨slot (grid j),by have := bd (grid j); omega⟩
-  obtain ⟨s,d,hd,bound,same⟩ := hw color
+  let enc := Fintype.equivFin (Fin (R+2) × Fin C)
+  obtain ⟨s,d,hd,bound,eq⟩ := hw (fun j => enc (color j,c (grid j)))
+  have same (j : ℕ) (hj : j < 4) : (color (s+j*d),c (grid (s+j*d))) = (color s,c (grid s)) :=
+    enc.injective (eq j hj)
   let k := slot (grid s)
   have same' (j : ℕ) (hj : j < 4) : slot (grid (s+j*d)) = k :=
-    congrArg Fin.val (same j hj)
+    congrArg (fun e => e.1.val) (same j hj)
   have expand (j : ℕ) : grid (s+j*d) = grid s+j*(d*w) := by unfold grid; ring
-  obtain ⟨j,hj,up,down⟩ := orient_pair inj avoid (grid s) (d*w) (Nat.mul_pos hd pos)
-    (dir k)
+  have inside3 : grid s+3*(d*w) ≤ B := by
+    rw [← expand]
+    exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right w
+      (by omega : s+3*d+1 ≤ W+2)) a) lim
+  obtain ⟨j,hj,up,down⟩ := orient_pair inj avoid (grid s) (d*w) (Nat.mul_pos hd pos) inside3
+    (by intro i hi; rw [← expand]; exact congrArg Prod.snd (same i hi)) (dir k)
   rw [← expand j,← expand (j+1)] at up down
   have big : s+(j+1)*d < W := lt_of_le_of_lt
     (Nat.add_le_add_left (Nat.mul_le_mul_right d (by omega : j+1 ≤ 4)) _) bound
@@ -140,13 +158,16 @@ private theorem grid_pair (R W : ℕ)
 /-- Split into a uniform number of equal children. A monochromatic
 progression of interior grid points in one time slot supplies two
 additional visits across a child, hence at least one extra crossing. -/
-theorem crossing_gain (R : ℕ) :
-    ∃ m : ℕ, 1 < m ∧ ∀ {p : ℕ → ℕ}, Function.Injective p → AvoidsFour p →
-    ∀ {T a w r : ℕ}, r < R → 0 < w → (∀ x, a ≤ x → x ≤ a+m*w → p x < T) →
+theorem colored_crossing_gain (C R : ℕ) (hC : 0 < C) :
+    ∃ m : ℕ, 1 < m ∧ ∀ {p : ℕ → ℕ} {c : ℕ → Fin C} {B : ℕ},
+    Function.Injective p → AvoidsMonoFourOn p c B →
+    ∀ {T a w r : ℕ}, r < R → 0 < w → a+m*w ≤ B → (∀ x, a ≤ x → x ≤ a+m*w → p x < T) →
     Crossings p T a (a+m*w) r → ∃ i < m, Crossings p T (a+i*w) (a+(i+1)*w) (r+1) := by
-  obtain ⟨W,hw⟩ := van_der_waerden 4 (by omega) (R+2) (by omega)
+  have posC : Nonempty (Fin C) := ⟨⟨0,hC⟩⟩
+  obtain ⟨W,hw⟩ := van_der_waerden 4 (by omega)
+    (Fintype.card (Fin (R+2) × Fin C)) Fintype.card_pos
   refine ⟨W+2,by omega,?_⟩
-  intro p inj avoid T a w r hr pos all h
+  intro p c B inj avoid T a w r hr pos lim all h
   obtain ⟨x,time,inc,alt⟩ := h
   let b := a+(W+2)*w
   have ab : a < b := Nat.lt_add_of_pos_right (Nat.mul_pos (by omega) pos)
@@ -168,7 +189,7 @@ theorem crossing_gain (R : ℕ) :
       · intro j hj; simp [show j = 0 by omega,hi]
   let dir (k : ℕ) := if k = 0 then x 0 ≤ a else b ≤ x (k-1)
   obtain ⟨i,k,u,v,hi,hk,uv,lu,hu,lv,hv,pre,post,up,down⟩ :=
-    grid_pair R W hw inj avoid hr x a w pos dir
+    grid_pair R W hw inj avoid hr x a w pos lim dir
   have lo : a ≤ a+i*w := by omega
   have top : a+(i+1)*w ≤ b :=
     Nat.add_le_add_left (Nat.mul_le_mul_right w hi) _
@@ -215,5 +236,14 @@ theorem crossing_gain (R : ℕ) :
     by_cases h : dir k
     · exact .inr ⟨(up h).2,((next g).1 h).trans lo⟩
     · exact .inl ⟨(down h).1,top.trans ((next g).2 h)⟩
+
+theorem crossing_gain (R : ℕ) :
+    ∃ m : ℕ, 1 < m ∧ ∀ {p : ℕ → ℕ}, Function.Injective p → AvoidsFour p →
+    ∀ {T a w r : ℕ}, r < R → 0 < w → (∀ x, a ≤ x → x ≤ a+m*w → p x < T) →
+    Crossings p T a (a+m*w) r → ∃ i < m, Crossings p T (a+i*w) (a+(i+1)*w) (r+1) := by
+  obtain ⟨m,hm,gain⟩ := colored_crossing_gain 1 R Nat.one_pos
+  refine ⟨m,hm,?_⟩
+  intro p inj avoid T a w r hr pos all h
+  exact gain (c := fun _ => 0) (B := a+m*w) inj (fun x d hd _ _ => avoid x d hd) hr pos le_rfl all h
 
 end Erdos195
