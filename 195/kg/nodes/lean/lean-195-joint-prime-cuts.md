@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/LinearCoverCross.lean"
+  - "195/Erdos195/StrongSolidDouble.lean"
+  - "195/Erdos195/RootCrossGap.lean"
   - "195/Erdos195/SolidPrefix.lean"
   - "195/Erdos195/ExactDouble.lean"
   - "195/Erdos195/ReflectionPath.lean"
@@ -301,6 +304,39 @@ and exact reflection symmetry (`full_reflection_of_order`).
 
 Factors strictly larger than $2$, eliminating the exceptional midpoint
 configuration, and the unrestricted $k=3$ versus $k=4$ question remain open.
+
+## Root-two cross-parity threshold, multi-modulus exact two, and linear cover
+
+1. **Pushing cross-parity separation to every $P/Q<\sqrt{2}$ (`RootCrossGap.lean`).**
+   `weightedCrossGap_mono` reduces ratios below $4/3$ to $(4,3)$, and for
+   $4Q\le 3P$ with $P^2<2Q^2$ the optimized witnesses
+   $y\approx\frac{P^2+2Q^2}{8PQ}|p|$, $z\approx\frac{3P^2+2Q^2}{8PQ}|p|$,
+   threshold $\alpha=\frac{3P^2+2Q^2}{4P^2}$, and cutoff $\beta=2$ extend
+   `no_lead_switch` to `root_no_lead_switch`. This yields
+   `root_permanent_lead`, `root_parity_precedence`, `root_parity_reflection`,
+   `root_centers_of_order`, `root_parity_centers`,
+   `root_full_reflection_of_order`, and `root_cross_gap_of_recurring_pairs`.
+2. **Simultaneous separation across every even modulus $2m$ (`AnchorEscape.lean`, `StrongSolidDouble.lean`).**
+   Generalizing `fixed_hole` to `fixed_hole_mod` (with slack margin $8m+100$)
+   and `anchor_escape` to `anchor_escape_mod` upgrades the dichotomy to
+   `strong_parity_or_exact_double_mod`: for every $P/Q<\sqrt{2}$, either
+   `WeightedCrossGap P Q` holds for all prefixes and slacks, or one fixed
+   parity yields outer points in both mod-$4$ classes exceeding twice late
+   inner points in **every** residue class modulo $2m$ of that parity at one
+   cut. `strong_solid_prefix` likewise triggers whenever any $P/Q<\sqrt{2}$
+   cross-parity cut fails.
+3. **Eliminating the exceptional regime under linear cover time (`LinearCoverCross.lean`).**
+   Counting non-negative leading integers inside the solid interval from
+   `strong_solid_prefix` yields `superlinear_trailing_rank` and
+   `superlinear_cover_of_no_crossGap` ($\forall C,D,\exists r, Cr+D<\operatorname{rankGrowth} f\,r$).
+   Because linear cover time is hereditary on every affine coset
+   (`coset_linear_cover`), any linear cover-time bound forces joint
+   cross-child separation at every rational $P/Q<\sqrt{2}$ in every affine
+   coset $m\mathbb{Z}+r$ (`linear_cover_forces_coset_crossGap`).
+
+Cross-parity separation at or above $\sqrt{2}$, sibling separation strictly
+above $2$, eliminating the solid symmetric prefix regime without a linear
+cover-time bound, and the unrestricted $k=3$ versus $k=4$ question remain open.
 
 ## Remaining gap
 

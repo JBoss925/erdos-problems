@@ -1462,6 +1462,9 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/LinearCoverCross.lean",
+        "195/Erdos195/StrongSolidDouble.lean",
+        "195/Erdos195/RootCrossGap.lean",
         "195/Erdos195/SolidPrefix.lean",
         "195/Erdos195/ExactDouble.lean",
         "195/Erdos195/ReflectionPath.lean",
