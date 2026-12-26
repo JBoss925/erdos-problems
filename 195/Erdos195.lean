@@ -33,6 +33,7 @@ public import Erdos195.NearDouble
 public import Erdos195.ExactDouble
 public import Erdos195.SolidPrefix
 public import Erdos195.StrongSolidDouble
+public import Erdos195.LinearCoverCross
 public import Erdos195.FullReflection
 public import Erdos195.TrailingDistance
 public import Erdos195.LeadingBlocks
