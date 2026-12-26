@@ -1462,6 +1462,7 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/ExactSpacing.lean",
         "195/Erdos195/CommonScale.lean",
         "195/Erdos195/OddRefinement.lean",
         "195/Erdos195/ResidueConflict.lean",

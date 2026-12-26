@@ -8,6 +8,7 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/ExactSpacing.lean"
   - "195/Erdos195/CommonScale.lean"
   - "195/Erdos195/OddRefinement.lean"
   - "195/Erdos195/ResidueConflict.lean"
@@ -458,6 +459,34 @@ and puts all four witnesses in $r\pmod d$ for any odd $d$.
 This allows simultaneous compatible congruences by taking a common
 odd multiple. Different choices of $r$ may still require different cuts.
 Neither result forces the four witnesses to form an arithmetic progression.
+
+**Exact spacing and forced rank reversals.**
+Fix a modulus bound $B$ and an anchor count $W+1$. At every sufficiently
+late cut of a putative 4-AP-free listing, take any class modulo
+$1\le m\le B$. Let $z$ have largest seen magnitude in the class and
+$x$ have smallest unseen magnitude. For the witnesses chosen by
+`simultaneous_paired_progressions`, every anchor
+$p=(x\bmod 3m)+3mi$, $0\le i\le W$, gives two exact progressions
+in that class. Their relative ranks in the displayed order are
+
+| Progression | Relative ranks | Points seen |
+|---|---|---|
+| $p,z,2z-p,3z-2p$ | $1,2,4,3$ | First two |
+| $p,p+e,p+2e,x$ with $e=(x-p)/3$ | $1,3,2,4$ | First three |
+
+The outer progression extends beyond the largest seen magnitude.
+The two interior points of the inner progression lie below the smallest
+unseen magnitude. The anchors precede all these points for sufficiently
+late cuts, so avoiding a monotone 4-AP forces the two indicated reversals.
+When a joint gap occurs arbitrarily late with arbitrary slack,
+`paired_progressions_at_gap` retains its factor and requested slack
+using these extremal witnesses on both sides of the parity split.
+
+Under a failed gap below $\sqrt{2}$, `alternating_five_at_common_scale`
+instead realizes $b-d,b,b+d,b+2d,b+3d$ across one cut, with $b$ and
+$b+2d$ unseen and the other three seen. Every trailing class of $b$
+modulo $4m$ supports every odd step class modulo $2m$ at that cut.
+These rank patterns remain compatible with avoidance.
 
 ## Remaining gap
 

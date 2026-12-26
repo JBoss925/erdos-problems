@@ -9,7 +9,7 @@ import Mathlib.Tactic.Linarith
 
 namespace Erdos195
 
-private theorem escape_prefix (f : ℕ ≃ ℤ) (N : ℕ) :
+theorem escape_prefix (f : ℕ ≃ ℤ) (N : ℕ) :
     ∃ R : ℕ, ∀ x : ℤ, (R : ℤ) < |x| → N < f.symm x := by
   let R := (Finset.range (N+1)).sup (fun i => (f i).natAbs)
   refine ⟨R, fun x hx => ?_⟩
