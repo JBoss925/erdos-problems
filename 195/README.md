@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **147-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **111,824 LOC**, **1,014 theorems/lemmas** — 674 public, 340 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **150-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **112,160 LOC**, **1,023 theorems/lemmas** — 682 public, 341 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 147 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 150 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -217,9 +217,12 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`DyadicSharp.lean`](Erdos195/DyadicSharp.lean) | 52 | 3 | Kernel-checked two-scale witness on 37 positions |
 | [`ScaleRectangle.lean`](Erdos195/ScaleRectangle.lean) | 104 | 4 | Identical rank comparisons across anchors and geometric steps |
 | [`GridOffsets.lean`](Erdos195/GridOffsets.lean) | 81 | 2 | Finite Hales-Jewett parameter set and two-column interpolation |
-| [`OrderedGrid.lean`](Erdos195/OrderedGrid.lean) | 137 | 3 | Independent column comparisons and bilateral reversals on 73 ordered rows |
-| `Erdos195.lean` | 186 | 0 | Root umbrella module re-exporting all 147 verified submodules |
-| **Total** | **111,824** | **1,014** | **674 public / 340 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`OrderedGrid.lean`](Erdos195/OrderedGrid.lean) | 202 | 5 | Independent column comparisons and bilateral reversals on 73 ordered rows |
+| [`AllDrops.lean`](Erdos195/AllDrops.lean) | 77 | 2 | Finite simultaneous descending triples at indices 1,2,4 |
+| [`SharedTriples.lean`](Erdos195/SharedTriples.lean) | 82 | 1 | Finite 1243 opening with the same 4,6,9 descent at every signed scale |
+| [`RecordScales.lean`](Erdos195/RecordScales.lean) | 109 | 4 | Seven scales through a common record and failure of every fixed triple |
+| `Erdos195.lean` | 189 | 0 | Root umbrella module re-exporting all 150 verified submodules |
+| **Total** | **112,160** | **1,023** | **682 public / 341 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -686,6 +689,30 @@ The descending indices can differ between the two sides and need not
 form arithmetic progressions. The signed cycle rules out a pattern of
 failures. It does not rule out success at all three scales or force the
 six outside comparisons in `seven_cycle`.
+
+**Which triples can be shared?** The 73-row construction now also
+forces the order $0,1,3,2$ on rows numbered $0,1,2,3$
+(`bilateral_ordered_grid_1243`). A first completed progression supplies
+an early row before the Hales-Jewett parameter shifts. Every comparison
+between different rows holds independently of the columns.
+
+Finite windows still permit simultaneous success. On $[-R,R]$ a centered
+3-AP-free order with zero first has $p(4d)<p(2d)<p(d)$ at every available
+nonzero signed step. Putting 0 and 1 first and reversing the remaining
+order gives a 4-AP-free ranking with $p(0)<p(1)<p(3)<p(2)$ and
+$p(9d)<p(6d)<p(4d)$ for every $9|d|\le R$, $d\ne0$
+(`shared_469_model`). These are finite examples.
+
+An infinite listing has an extra constraint. Some fixed anchor
+$0\le a<420$ has arbitrarily distant outward records $x=a+420t$.
+On the seven grids of steps $d_i=420t/i$ for $1\le i\le7$, index $i$
+always represents $x$, which precedes every later index on that grid.
+Any descending triple among the first nine indices starts at some
+$i\le7$, so it fails on the corresponding grid. In an avoider the grids
+for $i=1,3,4,7$ must each have a descending triple nonetheless.
+In particular the 4,6,9 choice fails at a successful scale.
+The proof allows the successful indices to change with scale and does
+not exclude a listing making such changes.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

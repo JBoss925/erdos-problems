@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/AllDrops.lean"
+  - "195/Erdos195/SharedTriples.lean"
+  - "195/Erdos195/RecordScales.lean"
   - "195/Erdos195/ScaleCycle.lean"
   - "195/Erdos195/DyadicSharp.lean"
   - "195/Erdos195/ScaleRectangle.lean"
@@ -764,6 +767,30 @@ The descending indices can differ between the two sides and need not
 form arithmetic progressions. The signed cycle rules out a pattern of
 failures. It does not rule out success at all three scales or force the
 six outside comparisons in `seven_cycle`.
+
+**Which triples can be shared?** The 73-row construction now also
+forces the order $0,1,3,2$ on rows numbered $0,1,2,3$
+(`bilateral_ordered_grid_1243`). A first completed progression supplies
+an early row before the Hales-Jewett parameter shifts. Every comparison
+between different rows holds independently of the columns.
+
+Finite windows still permit simultaneous success. On $[-R,R]$ a centered
+3-AP-free order with zero first has $p(4d)<p(2d)<p(d)$ at every available
+nonzero signed step. Putting 0 and 1 first and reversing the remaining
+order gives a 4-AP-free ranking with $p(0)<p(1)<p(3)<p(2)$ and
+$p(9d)<p(6d)<p(4d)$ for every $9|d|\le R$, $d\ne0$
+(`shared_469_model`). These are finite examples.
+
+An infinite listing has an extra constraint. Some fixed anchor
+$0\le a<420$ has arbitrarily distant outward records $x=a+420t$.
+On the seven grids of steps $d_i=420t/i$ for $1\le i\le7$, index $i$
+always represents $x$, which precedes every later index on that grid.
+Any descending triple among the first nine indices starts at some
+$i\le7$, so it fails on the corresponding grid. In an avoider the grids
+for $i=1,3,4,7$ must each have a descending triple nonetheless.
+In particular the 4,6,9 choice fails at a successful scale.
+The proof allows the successful indices to change with scale and does
+not exclude a listing making such changes.
 
 ## Remaining gap
 
