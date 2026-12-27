@@ -57,6 +57,7 @@ public import Erdos195.PairFive
 public import Erdos195.FiveCost
 public import Erdos195.TwoBandsCost
 public import Erdos195.DeadlineCost
+public import Erdos195.RecordFan
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
