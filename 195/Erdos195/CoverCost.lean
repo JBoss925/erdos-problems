@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 @[expose] public section
 namespace Erdos195
 
-private theorem cover_extra (f : ℕ ≃ ℤ) (r : ℕ) (S : Finset ℕ) (u : ℕ → ℤ)
+theorem cover_extra {α : Type} (f : ℕ ≃ ℤ) (r : ℕ) (S : Finset α) (u : α → ℤ)
     (inj : Function.Injective u)
     (h : ∀ i ∈ S, r < (u i).natAbs ∧ f.symm (u i) ≤ rankGrowth f r) :
     2*r + S.card ≤ rankGrowth f r := by
