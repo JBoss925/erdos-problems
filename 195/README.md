@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **123-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **109,499 LOC**, **936 theorems/lemmas** — 608 public, 328 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **125-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **109,730 LOC**, **939 theorems/lemmas** — 610 public, 329 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 123 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 125 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -144,6 +144,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`StrongSolidDouble.lean`](Erdos195/StrongSolidDouble.lean) | 525 | 8 | Multi-modulus exact factor-two separation and solid symmetric prefixes below $\sqrt{2}$ |
 | [`LinearCoverCross.lean`](Erdos195/LinearCoverCross.lean) | 214 | 5 | Superlinear cover time under failed cross separation and coset cross separation under linear cover |
 | [`RootTrailingDistance.lean`](Erdos195/RootTrailingDistance.lean) | 376 | 9 | Lipschitz trailing rank-distance (constant 16) and syndetic leading blocks below every rational $P/Q<\sqrt{2}$ |
+| [`FirstAligned.lean`](Erdos195/FirstAligned.lean) | 99 | 1 | First completed run and two still unseen translated runs at a common stride |
+| [`ParallelFour.lean`](Erdos195/ParallelFour.lean) | 130 | 2 | Arbitrarily long parallel rows with equal start spacing and complete rank order 1243 |
 | [`DenseStride.lean`](Erdos195/DenseStride.lean) | 82 | 1 | Roth's theorem on a dense difference fiber yields a shared three-term stride |
 | [`MedianTriples.lean`](Erdos195/MedianTriples.lean) | 158 | 3 | Equally spaced parallel rows with two common cuts and forced fourth comparisons on every affine ray |
 | [`FanningRuns.lean`](Erdos195/FanningRuns.lean) | 124 | 1 | Arbitrarily long rows with varying strides and exact progression columns |
@@ -194,8 +196,8 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 162 | 0 | Root umbrella module re-exporting all 123 verified submodules |
-| **Total** | **109,499** | **936** | **608 public / 328 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `Erdos195.lean` | 164 | 0 | Root umbrella module re-exporting all 125 verified submodules |
+| **Total** | **109,730** | **939** | **610 public / 329 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -531,6 +533,27 @@ length given the corresponding finite density assertion. Independently,
 `fanning_runs` gives arbitrarily many columns with equally spaced
 starts and respective row steps $2-v,1,v,2v-1$ for $v\ge3$.
 The last comparison in each column still prevents monotonicity.
+
+**Four parallel rows of arbitrary length.**
+The length restriction in the preceding argument can be removed.
+For every $k>0$, prefix $N$, and ray $x\mapsto qx+r$ with $q\ne0$,
+`parallel_four_rows` gives four rows $a+jd+is$ in ray coordinates,
+$0\le j<4$, $0\le i<k$, with $a,s>0$ and $d>a+ks+N$.
+All entries come after $N$. Three cuts place the **entire rows** in
+rank order $1,2,4,3$, numbering rows from one.
+
+The first cut completing a distant run of length $3k$ with bounded
+stride gives the second row with padding on either side.
+If every shift of the next two rows hit this cut, coloring shifts by
+an offending row and index would give a monochromatic progression of
+shifts and a strictly earlier qualifying run (`first_run_blocks`).
+For a fourth-row index $i$ and third-row index $j$, reflect through
+the third entry to reach the padded second-row index $k+2j-i$.
+The backward extension is early, so avoiding a monotone 4-AP forces
+the fourth entry before the third. This covers all $k^2$ comparisons.
+
+This strengthens the earlier three-column and varying-stride results.
+The order $1,2,4,3$ itself still avoids monotonicity along each column.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

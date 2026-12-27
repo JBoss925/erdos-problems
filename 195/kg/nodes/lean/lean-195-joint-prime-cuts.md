@@ -8,6 +8,8 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/ParallelFour.lean"
+  - "195/Erdos195/FirstAligned.lean"
   - "195/Erdos195/DenseStride.lean"
   - "195/Erdos195/MedianTriples.lean"
   - "195/Erdos195/FanningRuns.lean"
@@ -609,6 +611,27 @@ length given the corresponding finite density assertion. Independently,
 `fanning_runs` gives arbitrarily many columns with equally spaced
 starts and respective row steps $2-v,1,v,2v-1$ for $v\ge3$.
 The last comparison in each column still prevents monotonicity.
+
+**Four parallel rows of arbitrary length.**
+The length restriction in the preceding argument can be removed.
+For every $k>0$, prefix $N$, and ray $x\mapsto qx+r$ with $q\ne0$,
+`parallel_four_rows` gives four rows $a+jd+is$ in ray coordinates,
+$0\le j<4$, $0\le i<k$, with $a,s>0$ and $d>a+ks+N$.
+All entries come after $N$. Three cuts place the **entire rows** in
+rank order $1,2,4,3$, numbering rows from one.
+
+The first cut completing a distant run of length $3k$ with bounded
+stride gives the second row with padding on either side.
+If every shift of the next two rows hit this cut, coloring shifts by
+an offending row and index would give a monochromatic progression of
+shifts and a strictly earlier qualifying run (`first_run_blocks`).
+For a fourth-row index $i$ and third-row index $j$, reflect through
+the third entry to reach the padded second-row index $k+2j-i$.
+The backward extension is early, so avoiding a monotone 4-AP forces
+the fourth entry before the third. This covers all $k^2$ comparisons.
+
+This strengthens the earlier three-column and varying-stride results.
+The order $1,2,4,3$ itself still avoids monotonicity along each column.
 
 ## Remaining gap
 
