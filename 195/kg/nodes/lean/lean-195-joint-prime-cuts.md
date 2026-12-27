@@ -8,6 +8,11 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/CosetSwitch.lean"
+  - "195/Erdos195/EdgeEscape.lean"
+  - "195/Erdos195/ShortThirteen.lean"
+  - "195/Erdos195/RecordEscape.lean"
+  - "195/Erdos195/PairReflection.lean"
   - "195/Erdos195/SwitchAnchors.lean"
   - "195/Erdos195/SparseSwitch.lean"
   - "195/Erdos195/RecordProfiles.lean"
@@ -842,6 +847,27 @@ shifts. If an uncovered window has no descending triple, each of nine
 reflected windows shares at least five positions with it and therefore has
 a descending triple. One of them escapes both A and B. Other triples remain
 available, so this excludes only this particular pair as a universal cover.
+
+**General pattern exclusions.** At width thirteen every pair of proposed
+triples misses a signed window in every 121 consecutive grid positions.
+That window has a descending triple with both gaps at most three. Reflection
+reverses an edge of the chosen triple and forces the other choice. Two
+rounds would force three consecutive copies of one comparison along an
+arithmetic progression.
+
+At width nine, any family sharing two offsets fails. A record also defeats
+the 43 triples starting at 1 or starting at 2 and ending before 9. Any
+two-pattern cover of all successful signed windows must have a failure
+within every 97 consecutive anchors, with nine consecutive successes in
+the opposite direction. Every nine consecutive anchors already contain
+three consecutive successes in each prescribed direction. These facts do
+not yet exclude a general pair at width nine.
+
+For every positive n and every offset b, some anchor among the 50400
+points b + r n! (0 ≤ r < 50400) forces different choices at arbitrarily
+late successful steps divisible by n!. This excludes selectors depending
+eventually on the step modulo a uniformly bounded period, even when
+the period depends on the anchor.
 
 ## Remaining gap
 

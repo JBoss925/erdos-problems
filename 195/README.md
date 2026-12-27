@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **157-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **113,147 LOC**, **1,045 theorems/lemmas** — 697 public, 348 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **162-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **113,566 LOC**, **1,060 theorems/lemmas** — 711 public, 349 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 157 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 162 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -157,7 +157,7 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`ColumnTriples.lean`](Erdos195/ColumnTriples.lean) | 64 | 1 | Decreasing triples in all residue classes inside one interval |
 | [`ManyInversions.lean`](Erdos195/ManyInversions.lean) | 158 | 3 | Progressions avoiding sparse forbidden pairs and many inversions separated in value and rank |
 | [`OverlapCount.lean`](Erdos195/OverlapCount.lean) | 96 | 1 | Rank-distance cost of all same-parity record extensions |
-| [`Thirteen.lean`](Erdos195/Thirteen.lean) | 155 | 5 | Sharp finite alternative between increasing four-term progressions and decreasing triples |
+| [`Thirteen.lean`](Erdos195/Thirteen.lean) | 166 | 6 | Sharp finite alternative between increasing four-term progressions and decreasing triples |
 | [`RecordOverlap.lean`](Erdos195/RecordOverlap.lean) | 101 | 4 | Cross-cut record exclusions and a point of neither record type on every thirteen-term ray progression |
 | [`ExactSpacing.lean`](Erdos195/ExactSpacing.lean) | 203 | 4 | Paired 1243 and 1324 progressions in every class at late cuts and alternating five-term progressions at a common scale |
 | [`CommonScale.lean`](Erdos195/CommonScale.lean) | 111 | 2 | One cut and magnitude scale across residue classes, plus compatible odd congruences in the all-gaps case |
@@ -228,8 +228,13 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `SparseSwitch.lean` | 214 | 8 | Repeated two-pattern tests on a sparse domain |
 | `RecordProfiles.lean` | 90 | 1 | Unbounded diversity of triple starts through a record |
 | `SwitchWord.lean` | 120 | 3 | Shifted windows exclude the sparse pair |
-| `Erdos195.lean` | 196 | 0 | Root umbrella module re-exporting all 157 verified submodules |
-| **Total** | **113,147** | **1,045** | **697 public / 348 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`CosetSwitch.lean`](Erdos195/CosetSwitch.lean) | 78 | 2 | Simultaneous period exclusion in arithmetic cosets |
+| [`EdgeEscape.lean`](Erdos195/EdgeEscape.lean) | 70 | 2 | Opposite overlaps and exclusion of shared edges |
+| [`ShortThirteen.lean`](Erdos195/ShortThirteen.lean) | 52 | 3 | Short gaps and runs of successful windows |
+| [`RecordEscape.lean`](Erdos195/RecordEscape.lean) | 71 | 2 | Exclusion of 43 triples at outward records |
+| [`PairReflection.lean`](Erdos195/PairReflection.lean) | 132 | 5 | Reflection cycles and forced failures under two-pattern coverage |
+| `Erdos195.lean` | 201 | 0 | Root umbrella module re-exporting all 162 verified submodules |
+| **Total** | **113,566** | **1,060** | **711 public / 349 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -764,6 +769,27 @@ shifts. If an uncovered window has no descending triple, each of nine
 reflected windows shares at least five positions with it and therefore has
 a descending triple. One of them escapes both A and B. Other triples remain
 available, so this excludes only this particular pair as a universal cover.
+
+**General pattern exclusions.** At width thirteen every pair of proposed
+triples misses a signed window in every 121 consecutive grid positions.
+That window has a descending triple with both gaps at most three. Reflection
+reverses an edge of the chosen triple and forces the other choice. Two
+rounds would force three consecutive copies of one comparison along an
+arithmetic progression.
+
+At width nine, any family sharing two offsets fails. A record also defeats
+the 43 triples starting at 1 or starting at 2 and ending before 9. Any
+two-pattern cover of all successful signed windows must have a failure
+within every 97 consecutive anchors, with nine consecutive successes in
+the opposite direction. Every nine consecutive anchors already contain
+three consecutive successes in each prescribed direction. These facts do
+not yet exclude a general pair at width nine.
+
+For every positive n and every offset b, some anchor among the 50400
+points b + r n! (0 ≤ r < 50400) forces different choices at arbitrarily
+late successful steps divisible by n!. This excludes selectors depending
+eventually on the step modulo a uniformly bounded period, even when
+the period depends on the anchor.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

@@ -1462,6 +1462,11 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/CosetSwitch.lean",
+        "195/Erdos195/EdgeEscape.lean",
+        "195/Erdos195/ShortThirteen.lean",
+        "195/Erdos195/RecordEscape.lean",
+        "195/Erdos195/PairReflection.lean",
         "195/Erdos195/SwitchAnchors.lean",
         "195/Erdos195/SparseSwitch.lean",
         "195/Erdos195/RecordProfiles.lean",

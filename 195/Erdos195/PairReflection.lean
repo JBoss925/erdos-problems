@@ -1,7 +1,7 @@
 module
 
 public import Erdos195.Bilateral
-public import Erdos195.ShortThirteen
+public import Erdos195.EdgeEscape
 import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -105,5 +105,28 @@ theorem third_thirteen_pattern {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
   change p (t+(k-1)*s) < p (t+(j-1)*s) ∧ p (t+(j-1)*s) < p (t+(i-1)*s)
   rw [eq,eq,eq]
   exact ⟨u,v⟩
+
+/-- Every two-pattern cover of successful width-nine tests must have
+a failure surrounded by nine opposite successes. Recenter the grid to
+force this configuration in each block of 97 possible failure anchors. -/
+theorem pair_forces_failure_run {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
+    (A B : DropOffsets)
+    (ha : 1 ≤ A.i ∧ A.i < A.j ∧ A.j < A.k ∧ A.k ≤ 9)
+    (hb : 1 ≤ B.i ∧ B.i < B.j ∧ B.j < B.k ∧ B.k ≤ 9)
+    (cover : ∀ t s : ℤ, s = 1 ∨ s = -1 → RayDrop (fun i => p (t+i*s)) 9 →
+      A.atRay p t s ∨ B.atRay p t s) :
+    ∃ t s : ℤ, -48 ≤ t ∧ t ≤ 48 ∧ (s = 1 ∨ s = -1) ∧
+      ¬ RayDrop (fun i => p (t+i*s)) 9 ∧
+      ∀ u : ℤ, 6 ≤ u → u ≤ 14 → RayDrop (fun i => p (t+u*s+i*(-s))) 9 := by
+  obtain ⟨t,s,l,r,hs,x,y⟩ := pair_reflection_escape free A B (by omega) (by omega)
+  have miss : ¬ RayDrop (fun i => p (t+i*s)) 9 :=
+    fun hit => (cover t s hs hit).elim x y
+  refine ⟨t,s,l,r,hs,miss,?_⟩
+  intro u lo hi
+  rcases hs with rfl|rfl
+  · simp only [mul_one, mul_neg_one, ← sub_eq_add_neg] at miss ⊢
+    exact (overlap_hit inj t (t+u) (by omega) (by omega)).resolve_left miss
+  · simp only [neg_neg, mul_one, mul_neg_one, ← sub_eq_add_neg] at miss ⊢
+    exact (overlap_hit inj (t-u) t (by omega) (by omega)).resolve_right miss
 
 end Erdos195
