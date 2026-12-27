@@ -94,6 +94,10 @@ public import Erdos195.VectorRoute
 public import Erdos195.BlockFlux
 public import Erdos195.OddInsertion
 public import Erdos195.Feedback
+public import Erdos195.ExtraPair
+public import Erdos195.DyadicShell
+public import Erdos195.ShellOrder
+public import Erdos195.StepSpectrum
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
