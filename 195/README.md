@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **153-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **112,569 LOC**, **1,031 theorems/lemmas** — 687 public, 344 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **157-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **113,147 LOC**, **1,045 theorems/lemmas** — 697 public, 348 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 153 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 157 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -224,8 +224,12 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`TwoPattern.lean`](Erdos195/TwoPattern.lean) | 146 | 1 | Two triples cover all seven record grids in arbitrary finite windows |
 | [`SuccessChanges.lean`](Erdos195/SuccessChanges.lean) | 127 | 4 | Half-step repair and four remaining common triples on successful grids |
 | [`TwoAnchors.lean`](Erdos195/TwoAnchors.lean) | 133 | 3 | Ten grids at two fixed anchors force a change even after discarding failed grids |
-| `Erdos195.lean` | 192 | 0 | Root umbrella module re-exporting all 153 verified submodules |
-| **Total** | **112,569** | **1,031** | **687 public / 344 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| `SwitchAnchors.lean` | 150 | 2 | Infinitely many switches on one residue class |
+| `SparseSwitch.lean` | 214 | 8 | Repeated two-pattern tests on a sparse domain |
+| `RecordProfiles.lean` | 90 | 1 | Unbounded diversity of triple starts through a record |
+| `SwitchWord.lean` | 120 | 3 | Shifted windows exclude the sparse pair |
+| `Erdos195.lean` | 196 | 0 | Root umbrella module re-exporting all 157 verified submodules |
+| **Total** | **113,147** | **1,045** | **697 public / 348 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -743,6 +747,23 @@ grids as follows.
 Consequently, even after removing all failed grids no single triple works
 on every remaining grid. This forces variation in the witnesses.
 It does not exclude using different witnesses on different grids.
+
+**Switching across records and shifts.** In a hypothetical avoiding listing,
+some residue class modulo 50400 consists entirely of anchors where any choice
+of descending triples must change infinitely often between consecutive
+successful positive steps. Across grids sharing an outward record, the sets
+of starting positions of descending triples take unboundedly many distinct
+values as the window size grows. This does not give unbounded diversity at
+fixed width nine.
+
+The sparse construction repeats A = (2,3,7) and B = (4,6,9) at infinitely
+many scales centered at zero, but omits 3781. On a full grid, AAA, B·B·B
+and BA·B force reverse progressions of steps one, two and three (each dot
+allows either letter). These exclusions rule out nine consecutive covered
+shifts. If an uncovered window has no descending triple, each of nine
+reflected windows shares at least five positions with it and therefore has
+a descending triple. One of them escapes both A and B. Other triples remain
+available, so this excludes only this particular pair as a universal cover.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

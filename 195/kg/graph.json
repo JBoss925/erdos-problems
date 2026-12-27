@@ -1462,6 +1462,10 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/SwitchAnchors.lean",
+        "195/Erdos195/SparseSwitch.lean",
+        "195/Erdos195/RecordProfiles.lean",
+        "195/Erdos195/SwitchWord.lean",
         "195/Erdos195/TwoPattern.lean",
         "195/Erdos195/SuccessChanges.lean",
         "195/Erdos195/TwoAnchors.lean",

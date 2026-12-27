@@ -8,6 +8,10 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/SwitchAnchors.lean"
+  - "195/Erdos195/SparseSwitch.lean"
+  - "195/Erdos195/RecordProfiles.lean"
+  - "195/Erdos195/SwitchWord.lean"
   - "195/Erdos195/TwoPattern.lean"
   - "195/Erdos195/SuccessChanges.lean"
   - "195/Erdos195/TwoAnchors.lean"
@@ -821,6 +825,23 @@ grids as follows.
 Consequently, even after removing all failed grids no single triple works
 on every remaining grid. This forces variation in the witnesses.
 It does not exclude using different witnesses on different grids.
+
+**Switching across records and shifts.** In a hypothetical avoiding listing,
+some residue class modulo 50400 consists entirely of anchors where any choice
+of descending triples must change infinitely often between consecutive
+successful positive steps. Across grids sharing an outward record, the sets
+of starting positions of descending triples take unboundedly many distinct
+values as the window size grows. This does not give unbounded diversity at
+fixed width nine.
+
+The sparse construction repeats A = (2,3,7) and B = (4,6,9) at infinitely
+many scales centered at zero, but omits 3781. On a full grid, AAA, B·B·B
+and BA·B force reverse progressions of steps one, two and three (each dot
+allows either letter). These exclusions rule out nine consecutive covered
+shifts. If an uncovered window has no descending triple, each of nine
+reflected windows shares at least five positions with it and therefore has
+a descending triple. One of them escapes both A and B. Other triples remain
+available, so this excludes only this particular pair as a universal cover.
 
 ## Remaining gap
 
