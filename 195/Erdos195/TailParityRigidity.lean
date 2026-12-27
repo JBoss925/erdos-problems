@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 namespace Erdos195
 
-private theorem threeAPFree_ray_either_parity {U : Set ℤ} {R : ℤ → ℤ → Prop}
+theorem threeAPFree_ray_either_parity {U : Set ℤ} {R : ℤ → ℤ → Prop}
     (hR : ThreeAPFreeOrderOn U R) {K : ℤ} (hray : ∀ z : ℤ, K ≤ z → z ∈ U) :
     (∀ e o : ℤ, K ≤ e → K ≤ o → K ≤ 2 * o - e → e % 2 = 0 → o % 2 ≠ 0 → R e o) ∨
     (∀ e o : ℤ, K ≤ e → K ≤ o → K ≤ 2 * e - o → e % 2 = 0 → o % 2 ≠ 0 → R o e) := by

@@ -85,6 +85,9 @@ public import Erdos195.EdgeEscape
 public import Erdos195.InfinitePred
 public import Erdos195.BitOrder
 public import Erdos195.InfiniteCut
+public import Erdos195.AdaptiveCut
+public import Erdos195.ThinRay
+public import Erdos195.Remainder
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
