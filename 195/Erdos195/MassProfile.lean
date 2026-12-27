@@ -35,11 +35,11 @@ theorem mass_listing {w : ℤ → ℝ} (pos : ∀ x, 0 < w x) (sum : Summable w)
   obtain ⟨f,iso⟩ := ord.listing fin
   exact ⟨f,fun x y h => ((iso x y).mp h).elim le_of_lt fun e => e.1.le⟩
 
-/-- If a listing counterexample exists, the failure can have any fixed
-multiplicative margin. Exponential weights make distinct ranks far apart. -/
-theorem geometric_mass_escape {f : ℕ ≃ ℤ} (avoid : ¬ HasMonotoneAP f 4)
-    {C : ℝ} (hc : 1 ≤ C) :
-    ∃ w : ℤ → ℝ, (∀ x, 0 < w x) ∧ Summable w ∧ ¬ MassChain C w := by
+/-- Encode a listing by positive summable weights with a prescribed
+multiplicative gap between distinct ranks. -/
+theorem geometric_mass_encoding (f : ℕ ≃ ℤ) {C : ℝ} (hc : 1 ≤ C) :
+    ∃ w : ℤ → ℝ, (∀ x, 0 < w x) ∧ Summable w ∧
+      ∀ x y : ℤ, x ≠ y → w y ≤ C*w x → f.symm x < f.symm y := by
   let q := (C+1)⁻¹
   have cp : 0 < C+1 := by linarith
   have qp : 0 < q := inv_pos.mpr cp
@@ -59,6 +59,15 @@ theorem geometric_mass_escape {f : ℕ ≃ ℤ} (avoid : ¬ HasMonotoneAP f 4)
     rw [← mul_left_comm, e, mul_one] at u
     have : 0 < w x := pow_pos qp _
     linarith
+  exact rise
+
+/-- If a listing counterexample exists, the failure can have any fixed
+multiplicative margin. Exponential weights make distinct ranks far apart. -/
+theorem geometric_mass_escape {f : ℕ ≃ ℤ} (avoid : ¬ HasMonotoneAP f 4)
+    {C : ℝ} (hc : 1 ≤ C) :
+    ∃ w : ℤ → ℝ, (∀ x, 0 < w x) ∧ Summable w ∧ ¬ MassChain C w := by
+  obtain ⟨w,pos,sum,rise⟩ := geometric_mass_encoding f hc
+  refine ⟨w,pos,sum,?_⟩
   rintro ⟨a,d,hd,h,k,l⟩
   exact avoid ((hasMonotoneAP_four_iff f).mpr
     ⟨a,d,hd,rise _ _ (by omega) h,rise _ _ (by omega) k,rise _ _ (by omega) l⟩)

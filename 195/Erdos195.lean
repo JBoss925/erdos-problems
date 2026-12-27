@@ -98,6 +98,10 @@ public import Erdos195.ExtraPair
 public import Erdos195.DyadicShell
 public import Erdos195.ShellOrder
 public import Erdos195.StepSpectrum
+public import Erdos195.ShellAnnulus
+public import Erdos195.ReflectionCost
+public import Erdos195.RouteComparison
+public import Erdos195.DisjointSteps
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
