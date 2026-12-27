@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/TwoPattern.lean"
+  - "195/Erdos195/SuccessChanges.lean"
+  - "195/Erdos195/TwoAnchors.lean"
   - "195/Erdos195/AllDrops.lean"
   - "195/Erdos195/SharedTriples.lean"
   - "195/Erdos195/RecordScales.lean"
@@ -791,6 +794,33 @@ for $i=1,3,4,7$ must each have a descending triple nonetheless.
 In particular the 4,6,9 choice fails at a successful scale.
 The proof allows the successful indices to change with scale and does
 not exclude a listing making such changes.
+
+**Changes among successful grids.** A successful grid has some triple
+$1\le i<j<k\le9$ with $p(k)<p(j)<p(i)$ in its own coordinates.
+The seven original grids alone are compatible. For every $R\ge3780$,
+`two_pattern_model` gives a 4-AP-free ranking on $[-R,R]$ with 0 first
+and 420 second. At signed steps with $9|d|\le R$ and $d\ne0$ it uses
+$(4,6,9)$ except at $d=70,105$, where $(2,3,7)$ works. Thus two
+patterns suffice for these seven grids, and the shared record rules out one.
+
+For an infinite avoider, `two_anchor_changes` gives two fixed anchors
+$a,b$ with $|a-b|\le15$. For any lower bound on steps we obtain ten
+grids as follows.
+
+* At $a$ take steps $mt$ for $m\in\{1680,840,560,420,280,240,210,140\}$
+  sharing an outward record $a+1680t$. A failed test forces a success
+  at half the step with indices 2, 6 and 8 in increasing rank order.
+  Using this implication on the relevant pairs, `four_candidates` leaves
+  just $(2,5,7),(2,5,9),(5,6,7),(5,6,9)$ as possibilities for a triple
+  common to every successful grid.
+* At $b$ take steps $6u$ and $5u$, sharing a point $b+30u$ that occurs
+  after all smaller positive integers. These two grids must succeed,
+  but the shared point rules out middle index 5 on the first and 6 on
+  the second.
+
+Consequently, even after removing all failed grids no single triple works
+on every remaining grid. This forces variation in the witnesses.
+It does not exclude using different witnesses on different grids.
 
 ## Remaining gap
 

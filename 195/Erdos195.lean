@@ -73,6 +73,7 @@ public import Erdos195.SharedTriples
 public import Erdos195.RecordScales
 public import Erdos195.TwoPattern
 public import Erdos195.SuccessChanges
+public import Erdos195.TwoAnchors
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight

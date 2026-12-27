@@ -1462,6 +1462,9 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/TwoPattern.lean",
+        "195/Erdos195/SuccessChanges.lean",
+        "195/Erdos195/TwoAnchors.lean",
         "195/Erdos195/AllDrops.lean",
         "195/Erdos195/SharedTriples.lean",
         "195/Erdos195/RecordScales.lean",

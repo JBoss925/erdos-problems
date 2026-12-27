@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **150-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **112,160 LOC**, **1,023 theorems/lemmas** — 682 public, 341 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **153-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **112,569 LOC**, **1,031 theorems/lemmas** — 687 public, 344 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 150 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 153 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -221,8 +221,11 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`AllDrops.lean`](Erdos195/AllDrops.lean) | 77 | 2 | Finite simultaneous descending triples at indices 1,2,4 |
 | [`SharedTriples.lean`](Erdos195/SharedTriples.lean) | 82 | 1 | Finite 1243 opening with the same 4,6,9 descent at every signed scale |
 | [`RecordScales.lean`](Erdos195/RecordScales.lean) | 109 | 4 | Seven scales through a common record and failure of every fixed triple |
-| `Erdos195.lean` | 189 | 0 | Root umbrella module re-exporting all 150 verified submodules |
-| **Total** | **112,160** | **1,023** | **682 public / 341 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`TwoPattern.lean`](Erdos195/TwoPattern.lean) | 146 | 1 | Two triples cover all seven record grids in arbitrary finite windows |
+| [`SuccessChanges.lean`](Erdos195/SuccessChanges.lean) | 127 | 4 | Half-step repair and four remaining common triples on successful grids |
+| [`TwoAnchors.lean`](Erdos195/TwoAnchors.lean) | 133 | 3 | Ten grids at two fixed anchors force a change even after discarding failed grids |
+| `Erdos195.lean` | 192 | 0 | Root umbrella module re-exporting all 153 verified submodules |
+| **Total** | **112,569** | **1,031** | **687 public / 344 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -713,6 +716,33 @@ for $i=1,3,4,7$ must each have a descending triple nonetheless.
 In particular the 4,6,9 choice fails at a successful scale.
 The proof allows the successful indices to change with scale and does
 not exclude a listing making such changes.
+
+**Changes among successful grids.** A successful grid has some triple
+$1\le i<j<k\le9$ with $p(k)<p(j)<p(i)$ in its own coordinates.
+The seven original grids alone are compatible. For every $R\ge3780$,
+`two_pattern_model` gives a 4-AP-free ranking on $[-R,R]$ with 0 first
+and 420 second. At signed steps with $9|d|\le R$ and $d\ne0$ it uses
+$(4,6,9)$ except at $d=70,105$, where $(2,3,7)$ works. Thus two
+patterns suffice for these seven grids, and the shared record rules out one.
+
+For an infinite avoider, `two_anchor_changes` gives two fixed anchors
+$a,b$ with $|a-b|\le15$. For any lower bound on steps we obtain ten
+grids as follows.
+
+* At $a$ take steps $mt$ for $m\in\{1680,840,560,420,280,240,210,140\}$
+  sharing an outward record $a+1680t$. A failed test forces a success
+  at half the step with indices 2, 6 and 8 in increasing rank order.
+  Using this implication on the relevant pairs, `four_candidates` leaves
+  just $(2,5,7),(2,5,9),(5,6,7),(5,6,9)$ as possibilities for a triple
+  common to every successful grid.
+* At $b$ take steps $6u$ and $5u$, sharing a point $b+30u$ that occurs
+  after all smaller positive integers. These two grids must succeed,
+  but the shared point rules out middle index 5 on the first and 6 on
+  the second.
+
+Consequently, even after removing all failed grids no single triple works
+on every remaining grid. This forces variation in the witnesses.
+It does not exclude using different witnesses on different grids.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),
