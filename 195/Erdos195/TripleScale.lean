@@ -11,7 +11,7 @@ namespace Erdos195
 def farCover (f : ℕ ≃ ℤ) (k : ℕ) : Finset ℤ :=
   ((Finset.range (rankGrowth f k + 1)).image f).filter (fun x => 5*k < 3*x.natAbs)
 
-private theorem far_mem (f : ℕ ≃ ℤ) (k : ℕ) (x : ℤ) :
+theorem far_mem (f : ℕ ≃ ℤ) (k : ℕ) (x : ℤ) :
     x ∈ farCover f k ↔ f.symm x ≤ rankGrowth f k ∧ 5*k < 3*x.natAbs := by
   simp [farCover, Finset.mem_image, ← Equiv.eq_symm_apply]
 

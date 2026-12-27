@@ -53,6 +53,8 @@ public import Erdos195.BlockWindows
 public import Erdos195.NineTurns
 public import Erdos195.PairFamily
 public import Erdos195.TripleScale
+public import Erdos195.PairFive
+public import Erdos195.FiveCost
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
