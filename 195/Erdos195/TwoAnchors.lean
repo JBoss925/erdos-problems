@@ -11,7 +11,7 @@ namespace Erdos195
 def PositiveLast (f : ℕ ≃ ℤ) (x : ℤ) : Prop :=
   ∀ y : ℤ, 0 < y → y < x → f.symm y < f.symm x
 
-private theorem frequent_last (f : ℕ ≃ ℤ) :
+theorem frequent_last (f : ℕ ≃ ℤ) :
     ∃ r : Fin 30, ∀ L : ℤ, ∃ x : ℤ, L < x ∧ PositiveLast f x ∧ x%30 = r.val := by
   classical
   by_contra! bad
@@ -41,7 +41,7 @@ private theorem frequent_last (f : ℕ ≃ ℤ) :
 
 /-- At an inward record, indices 5 and 6 must succeed. A failure would
 place that index before 4. -/
-private theorem inner_hit {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
+theorem inner_hit {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
     (first : ∀ i : ℤ, i ≠ 0 → p 0 < p i)
     {j : ℤ} (idx : j = 5 ∨ j = 6) (lt : p 4 < p j) : RayDrop p 9 := by
   by_contra no
