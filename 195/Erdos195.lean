@@ -89,6 +89,8 @@ public import Erdos195.AdaptiveCut
 public import Erdos195.ThinRay
 public import Erdos195.Remainder
 public import Erdos195.NestedCuts
+public import Erdos195.MassProfile
+public import Erdos195.VectorRoute
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
