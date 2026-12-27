@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **142-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **111,293 LOC**, **992 theorems/lemmas** — 658 public, 334 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **147-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **111,824 LOC**, **1,014 theorems/lemmas** — 674 public, 340 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 142 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 147 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -213,8 +213,13 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`NineSharp.lean`](Erdos195/NineSharp.lean) | 52 | 2 | Finite sharpness witness on the grid from −8 to 8 |
 | [`MiddleCycle.lean`](Erdos195/MiddleCycle.lean) | 78 | 4 | Reversed middle comparisons and cycles of doubling steps |
 | [`NineRefined.lean`](Erdos195/NineRefined.lean) | 33 | 1 | Ten oriented alternatives in the nine-point middle interval |
-| `Erdos195.lean` | 181 | 0 | Root umbrella module re-exporting all 142 verified submodules |
-| **Total** | **111,293** | **992** | **658 public / 334 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`ScaleCycle.lean`](Erdos195/ScaleCycle.lean) | 152 | 10 | Three dyadic scales force a bilateral drop and an exact signed cycle exclusion |
+| [`DyadicSharp.lean`](Erdos195/DyadicSharp.lean) | 52 | 3 | Kernel-checked two-scale witness on 37 positions |
+| [`ScaleRectangle.lean`](Erdos195/ScaleRectangle.lean) | 104 | 4 | Identical rank comparisons across anchors and geometric steps |
+| [`GridOffsets.lean`](Erdos195/GridOffsets.lean) | 81 | 2 | Finite Hales-Jewett parameter set and two-column interpolation |
+| [`OrderedGrid.lean`](Erdos195/OrderedGrid.lean) | 137 | 3 | Independent column comparisons and bilateral reversals on 73 ordered rows |
+| `Erdos195.lean` | 186 | 0 | Root umbrella module re-exporting all 147 verified submodules |
+| **Total** | **111,824** | **1,014** | **674 public / 340 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -651,6 +656,36 @@ $p(k)<p(j)<p(i)$ with $1\le i<j<k$. The indices need not be equally spaced.
 
 The ray results force rank comparisons but do not place them at the
 specific arithmetic indices needed to complete a cycle.
+
+**Synchronization across scales and columns.** Write $D(d)$ for a descending
+rank triple within nine steps of a given anchor in direction $d$. On a
+center-first grid of radius 36, one of $m=1,2,4$ satisfies both $D(md)$
+and $D(-md)$ (`dyadic_bilateral_local`). Indeed, failures on successive
+scales must alternate signs. With $p(j)$ the rank at offset $jd$,
+failures at $d,-2d,4d$ would imply $p(2)<p(8)<p(-4)<p(2)$.
+Two scales alone can fail on a finite grid of radius 18
+(`two_scale_countermodel`). Also, failures at $2d,-4d$ force
+$p(28)<p(16)<p(14)$ by the progression $(-8,4,16,28)$ and the
+order at scale $2d$. This excludes failure at $7d$.
+
+Two related synchronizations are proved separately.
+
+* `scale_rectangle` gives arbitrarily large square arrays of grids after
+  any prefix. The anchors form an arithmetic progression and the steps
+  form a geometric progression of powers of two. The entire relative
+  order of positions $-36$ through $36$ is shared across the array.
+* `ordered_grid` works for every listing and every finite row radius.
+  Color anchor and step jointly by the order of the row representatives.
+  A finite Hales-Jewett argument and integer interpolation make every
+  comparison between distinct rows independent of the two chosen columns.
+  For an avoider, `bilateral_ordered_grid` applies this at radius 36.
+  Among $d,2d,4d$ one spacing gives descending triples of whole rows on
+  both sides, with arbitrarily many entries per row.
+
+The descending indices can differ between the two sides and need not
+form arithmetic progressions. The signed cycle rules out a pattern of
+failures. It does not rule out success at all three scales or force the
+six outside comparisons in `seven_cycle`.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

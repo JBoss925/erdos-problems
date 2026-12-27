@@ -8,6 +8,11 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/ScaleCycle.lean"
+  - "195/Erdos195/DyadicSharp.lean"
+  - "195/Erdos195/ScaleRectangle.lean"
+  - "195/Erdos195/GridOffsets.lean"
+  - "195/Erdos195/OrderedGrid.lean"
   - "195/Erdos195/RecordFan.lean"
   - "195/Erdos195/Bilateral.lean"
   - "195/Erdos195/NineRays.lean"
@@ -729,6 +734,36 @@ $p(k)<p(j)<p(i)$ with $1\le i<j<k$. The indices need not be equally spaced.
 
 The ray results force rank comparisons but do not place them at the
 specific arithmetic indices needed to complete a cycle.
+
+**Synchronization across scales and columns.** Write $D(d)$ for a descending
+rank triple within nine steps of a given anchor in direction $d$. On a
+center-first grid of radius 36, one of $m=1,2,4$ satisfies both $D(md)$
+and $D(-md)$ (`dyadic_bilateral_local`). Indeed, failures on successive
+scales must alternate signs. With $p(j)$ the rank at offset $jd$,
+failures at $d,-2d,4d$ would imply $p(2)<p(8)<p(-4)<p(2)$.
+Two scales alone can fail on a finite grid of radius 18
+(`two_scale_countermodel`). Also, failures at $2d,-4d$ force
+$p(28)<p(16)<p(14)$ by the progression $(-8,4,16,28)$ and the
+order at scale $2d$. This excludes failure at $7d$.
+
+Two related synchronizations are proved separately.
+
+* `scale_rectangle` gives arbitrarily large square arrays of grids after
+  any prefix. The anchors form an arithmetic progression and the steps
+  form a geometric progression of powers of two. The entire relative
+  order of positions $-36$ through $36$ is shared across the array.
+* `ordered_grid` works for every listing and every finite row radius.
+  Color anchor and step jointly by the order of the row representatives.
+  A finite Hales-Jewett argument and integer interpolation make every
+  comparison between distinct rows independent of the two chosen columns.
+  For an avoider, `bilateral_ordered_grid` applies this at radius 36.
+  Among $d,2d,4d$ one spacing gives descending triples of whole rows on
+  both sides, with arbitrarily many entries per row.
+
+The descending indices can differ between the two sides and need not
+form arithmetic progressions. The signed cycle rules out a pattern of
+failures. It does not rule out success at all three scales or force the
+six outside comparisons in `seven_cycle`.
 
 ## Remaining gap
 
