@@ -5,9 +5,9 @@
 > **Status:** Open — formally bracketed to **$k \in \{3, 4\}$** (and rigorously proven in `Erdos195/UpperBound.lean` matching DeepMind's `FormalConjectures/ErdosProblems/195.lean` `rfl`-identically).
 
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
-1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
+1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **104 nodes**, **500 resolved edges**, **76.40% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **169-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **114,545 LOC**, **1,101 theorems/lemmas** — 740 public, 361 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **174-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **115,288 LOC**, **1,140 theorems/lemmas** — 752 public, 388 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -17,9 +17,9 @@ The Knowledge Graph connects primary 1975–2026 literature, cross-domain Langla
 
 | Metric | Value |
 |---|---|
-| Total Nodes | **103** (`additive-combinatorics`: 20, `computation`: 13, `dynamics`: 13, `lean`: 12, `spectral-fourier`: 10, `order-theory`: 7, `p-adic`: 7, `automata-logic`: 6, `game-theory`: 5, `probability`: 5, `geometry`: 4, `topology`: 1) |
-| Total Edges | **495** (495 resolved, 0 dangling; 378 cross-domain = **76.36%**) |
-| Node Types | `experiment` (26), `bridge` (23), `theorem` (16), `lean-module` (12), `hypothesis` (8), `obstruction` (6), `concept` (4), `paper` (4), `construction` (3), `problem` (1) |
+| Total Nodes | **104** (`additive-combinatorics`: 20, `computation`: 13, `dynamics`: 13, `lean`: 13, `spectral-fourier`: 10, `order-theory`: 7, `p-adic`: 7, `automata-logic`: 6, `game-theory`: 5, `probability`: 5, `geometry`: 4, `topology`: 1) |
+| Total Edges | **500** (500 resolved, 0 dangling; 382 cross-domain = **76.40%**) |
+| Node Types | `experiment` (26), `bridge` (23), `theorem` (16), `lean-module` (13), `hypothesis` (8), `obstruction` (6), `concept` (4), `paper` (4), `construction` (3), `problem` (1) |
 | Key Maps | [`kg/MOC.md`](kg/MOC.md) (auto-generated Obsidian Map of Content), [`kg/LANGLANDS_MAP.md`](kg/LANGLANDS_MAP.md) (cross-domain strategic synthesis), [`kg/SCHEMA.md`](kg/SCHEMA.md) |
 
 ### Quick CLI Commands (Zero External Python Dependencies)
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 169 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 174 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -240,8 +240,21 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`ThinRay.lean`](Erdos195/ThinRay.lean) | 123 | 4 | Full parity separation and uniqueness of a finite predecessor set on a 3-free ray |
 | [`Remainder.lean`](Erdos195/Remainder.lean) | 173 | 3 | Forced comparisons obstruct 3-free exterior completions |
 | [`NestedCuts.lean`](Erdos195/NestedCuts.lean) | 134 | 11 | Coherent exhaustion with infinite predecessor sets in the limit |
-| `Erdos195.lean` | 208 | 0 | Root umbrella module re-exporting all 169 verified submodules |
-| **Total** | **114,545** | **1,101** | **740 public / 361 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`MassProfile.lean`](Erdos195/MassProfile.lean) | 83 | 3 | Positive summable weights with an arbitrary fixed factor |
+| [`BlockFlux.lean`](Erdos195/BlockFlux.lean) | 63 | 4 | Equivalent common-sign problem on adjacent blocks |
+| [`VectorRoute.lean`](Erdos195/VectorRoute.lean) | 158 | 7 | Avoidance in the direct sum over the five-element field and transfer obstruction |
+| [`OddInsertion.lean`](Erdos195/OddInsertion.lean) | 126 | 4 | Arbitrary prescribed odd order and odd-step avoidance |
+| [`Feedback.lean`](Erdos195/Feedback.lean) | 308 | 21 | Doubling-invariant queue and its signed step-four failure |
+| `Erdos195.lean` | 213 | 0 | Root umbrella module re-exporting all 174 verified submodules |
+| **Total** | **115,288** | **1,140** | **752 public / 388 private; zero `sorry`, zero warnings, strictly standard axioms** |
+
+### Alternative approaches
+
+[Three changes of setting](kg/nodes/lean/lean-195-alternative-routes.md)
+compares the finite-field construction, a summable-mass reformulation
+and a doubling-invariant queue. The queue lists every integer and blocks
+all progressions crossing 2-adic valuation classes. It admits a signed
+copy of $(1,5,9,13)$, so it does not settle the problem.
 
 ### What unrestricted avoidance would force
 

@@ -4,9 +4,9 @@
 
 ## Graph Overview
 
-- **Nodes:** 103
-- **Edges:** 495 (495 resolved, 0 dangling)
-- **Cross-Domain Bridges:** 378 (bridge ratio: 76.36%)
+- **Nodes:** 104
+- **Edges:** 500 (500 resolved, 0 dangling)
+- **Cross-Domain Bridges:** 382 (bridge ratio: 76.40%)
 
 ### Domain Distribution
 
@@ -23,7 +23,7 @@
 | `topology` | 1 |
 | `probability` | 5 |
 | `computation` | 13 |
-| `lean` | 12 |
+| `lean` | 13 |
 
 ## Nodes by Domain
 
@@ -34,7 +34,7 @@
 - [[chaotic-orders-abj-hirose-saito-karolyi-komjath]] — Chaotic Orderings and Well-Orderings: Ardal–Brown–Jungić (2011), Károlyi–Komjáth (2017), and Hirose–Saito (2025) (`theorem`, *proven*, in:6 out:4)
 - [[degs-1977-classical-foundations]] — Odda (1975) and Davis–Entringer–Graham–Simmons (1977): Foundations of Monotone AP Avoidance (`paper`, *proven*, in:4 out:4)
 - [[erdos-195-bottleneck-synthesis]] — Synthesis: The Exact Mathematical Bottlenecks Separating k = 3 from k = 4 on Z (Dec 2026) (`hypothesis`, *open*, in:0 out:7)
-- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:63 out:0)
+- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:64 out:0)
 - [[erdos-195-status-and-formalization]] — Erdős Problem #195: Live Open Status, Formal Conjectures Lean 4 Specification, and Companion #196 (`paper`, *open*, in:3 out:5)
 - [[feingold-2026-automatic-orders-and-ho-obstructions]] — Feingold (Dec 2026): All-Stages Ho Non-Extendability, Two-Level Parity-Trie Dichotomy, DRAT Automatic Order Exclusions, and P_109 (`obstruction`, *proven*, in:6 out:4)
 - [[flag-sign-pincer-fork3-exact-rational-34708]] — Outward Sign-Pincer 6-AP, Union-Tail Fork-3, and Exact Rational Q-Certificate (3.4708) (`experiment`, *proven*, in:2 out:5)
@@ -47,7 +47,7 @@
 - [[rainbow-ordered-4ap-block-dichotomy]] — Block-Partition Dichotomy: Kelley–Meka / Green–Tao Internal Bounds vs. Ordered Rainbow 4-APs (`hypothesis`, *open*, in:4 out:3)
 - [[roma-shem-2026-balanced-sign-shape-reduction]] — Roma-Shem (Late 2026, Lean 4): Elimination of All Non-Balanced 4-AP Shapes (Theorems A', A'') and Lag Ratio 2 Impossibility (Theorem C) (`theorem`, *formalized*, in:12 out:5)
 - [[rosales-2026-safe-completion-obstructions]] — Rosales (Dec 2026): Extremum Trap, Alternating 2-Adic Orders, and Parity-Block Reflection Obstruction on Z (`obstruction`, *proven*, in:11 out:4)
-- [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`hypothesis`, *conjectured*, in:6 out:4)
+- [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`hypothesis`, *conjectured*, in:7 out:4)
 - [[thompson-2026-finitely-many-starts]] — Thompson (Sep 2026, arXiv:2609.13350): Avoiding 4-APs on Z from Any Finite Set of Starts via Finite Prerequisite Closure (`theorem`, *proven*, in:4 out:4)
 
 ### `automata-logic` (6)
@@ -86,7 +86,7 @@
 - [[geom-continuous-erdos195-exact-adenwalla-bracket-4]] — Continuous Erdos #195 Exact Adenwalla Counterpart: Staggered Polarity Shells (R=4, s=2) Prove 3 <= k_cont^ae <= 4 and k_cont^everywhere <= 14 (`theorem`, *proven*, in:3 out:5)
 - [[geom-continuous-erdos195-sharp-bound-5]] — Continuous Erdos #195 Sharpened: Polarity-Matched Shells and Midpoint Crossing Wall Prove 3 <= k_cont^ae <= 5 and k_cont^everywhere <= 17 (`theorem`, *proven*, in:3 out:3)
 - [[geom-continuous-universal-mixed-radix-and-tree-4ap-theorem]] — Exact Resolution k_cont = 4 for All Mixed-Radix Digit Maps and All Tree Automorphisms Aut(T_(B_k)) on [0, 1) (`theorem`, *proven*, in:1 out:4)
-- [[negabinary-balanced-ternary-numeration]] — Negabinary (Base -2) and Balanced Ternary Numeration Bijections N -> Z (`bridge`, *experimental*, in:4 out:5)
+- [[negabinary-balanced-ternary-numeration]] — Negabinary (Base -2) and Balanced Ternary Numeration Bijections N -> Z (`bridge`, *experimental*, in:5 out:5)
 - [[schreier-graph-automata-group-traversals]] — Schreier Graphs of Self-Similar Automata Groups and Hamiltonian-Ray Traversals of Z (`bridge`, *open*, in:3 out:4)
 - [[stone-space-orbit-closure-obstruction]] — Sikora Stone Space LO(Z), Translation-Invariance No-Go, and Orbit-Closure Compactification (`obstruction`, *proven*, in:5 out:6)
 - [[sturmian-ostrowski-toeplitz-bijections]] — Sturmian / Beatty Interleavings, Ostrowski Numeration, and Toeplitz Bijections (`bridge`, *open*, in:2 out:4)
@@ -106,13 +106,14 @@
 - [[geom-balanced-22-shear-ho-deadlock-and-lopez-seams]] — Balanced (2+2) Crossing-Rectangle Deadlock of Twin Ho Rays, Bounded-Horizon Lopez Seam Obstruction, and 2D Mirsky/Zarankiewicz Diagnostics (`experiment`, *proven*, in:1 out:9)
 - [[geom-grid-class-obstruction]] — Geometric Grid Classes & Monotone Curve Decompositions of 4-AP-Free Bijections (`bridge`, *open*, in:3 out:4)
 
-### `lean` (12)
+### `lean` (13)
 
+- [[lean-195-alternative-routes]] — Three changes of setting for Erdős 195 (`lean-module`, *formalized*, in:0 out:5)
 - [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean-module`, *formalized*, in:2 out:5)
 - [[lean-195-continuous]] — Lean 4 Formalization: Continuous Erdős #195 — Bit-Flip Involution (0 monotone 5-APs), Staggered (4,2) Polarity Shells (k_cont^ae <= 4) & Universal Mixed-Radix 4-AP Theorem (k_cont^mixed-radix = 4) (`lean-module`, *formalized*, in:0 out:6)
 - [[lean-195-flag-barriers]] — Lean 4 Formalization: Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP (3/2), Finitary Atom-Annihilation & 5-Line 3-Band Twin-Ray No-Go (`lean-module`, *formalized*, in:0 out:5)
 - [[lean-195-forced-digraph]] — Lean 4 Formalization: Forced-Precedence Digraph D(P_n), Acyclicity, Pincer 2-Cycle & Ancestor-Cone Bound (`lean-module`, *formalized*, in:5 out:4)
-- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean-module`, *formalized*, in:0 out:4)
+- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean-module`, *formalized*, in:1 out:4)
 - [[lean-195-joint23-sharp-ratio]] — Lean 4 Formalization: Branch-Free C < 15/7 Bounded-Ratio Proof, Joint (2,3)-Scale Rigidity (x < -4x), 2/3-Contraction & Halo Reach (`lean-module`, *formalized*, in:0 out:3)
 - [[lean-195-langlands-bridges]] — Lean 4 Formalization: Coset-Bias Contraction, Mirsky Layers, 2-adic/3-adic Triangles & Scale-Invariant 3x<2x Rigidity (`lean-module`, *formalized*, in:5 out:5)
 - [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean-module`, *formalized*, in:2 out:6)
@@ -128,7 +129,7 @@
 - [[geom-wsw-tail-escape-nogo-and-annulus-condensation]] — Doubly-Infinite (omega*+omega) Tail-Escape No-Go, Two-Sided Completion Trap, and Spontaneous Alternating-Annulus Condensation (`experiment`, *proven*, in:0 out:5)
 - [[kpt-fraisse-ordered-additive-ramsey]] — Fraisse Limits, KPT Correspondence, and Omitting-Types Model Theory for 4-AP-Free Orders (`bridge`, *open*, in:5 out:4)
 - [[order-type-hierarchy-hirose-saito]] — Order-Type Hierarchy for AP-Free Linear Orders on Z (Hirose-Saito & Hausdorff Rank Ladder) (`bridge`, *proven*, in:7 out:6)
-- [[order-type-omega-compactness-gap]] — Compactness vs. Order-Type ω Separation and the Sign-Crossing Obstruction on Z (`obstruction`, *proven*, in:4 out:5)
+- [[order-type-omega-compactness-gap]] — Compactness vs. Order-Type ω Separation and the Sign-Crossing Obstruction on Z (`obstruction`, *proven*, in:5 out:5)
 - [[poset-dimension-erdos-szekeres-4ap]] — 2-Dimensional Permutation Posets, Mirsky-Dilworth Rank Layers, and Additive Erdos-Szekeres (`bridge`, *open*, in:4 out:4)
 
 ### `p-adic` (7)
@@ -286,8 +287,9 @@
 - [[sat-smt-transducer-and-window-synthesis]] — Dual SAT/SMT/CP-SAT Architecture: Precedence-Encoded Rank Refutation & Transducer Synthesis (`computation`, *experimental*)
 - [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`additive-combinatorics`, *conjectured*)
 
-### `lean-module` (12)
+### `lean-module` (13)
 
+- [[lean-195-alternative-routes]] — Three changes of setting for Erdős 195 (`lean`, *formalized*)
 - [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean`, *formalized*)
 - [[lean-195-continuous]] — Lean 4 Formalization: Continuous Erdős #195 — Bit-Flip Involution (0 monotone 5-APs), Staggered (4,2) Polarity Shells (k_cont^ae <= 4) & Universal Mixed-Radix 4-AP Theorem (k_cont^mixed-radix = 4) (`lean`, *formalized*)
 - [[lean-195-flag-barriers]] — Lean 4 Formalization: Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP (3/2), Finitary Atom-Annihilation & 5-Line 3-Band Twin-Ray No-Go (`lean`, *formalized*)
@@ -485,6 +487,10 @@
 | [[kpt-fraisse-ordered-additive-ramsey]] | `bridges` | [[erdos-195-problem]] | `order-theory` → `additive-combinatorics` | Translates Erdős #195 into an Omitting-Types problem over the first-order theory of 4-AP-free linear orders on Z and studies the KPT age of finite 4-AP-free ordered subsets |
 | [[kpt-fraisse-ordered-additive-ramsey]] | `bridges` | [[stone-space-orbit-closure-obstruction]] | `order-theory` → `dynamics` | The universal minimal flow M(G) of an automorphism group parallels minimal Z-subsystems inside the Stone space Omega_4 |
 | [[kpt-fraisse-ordered-additive-ramsey]] | `analogous_to` | [[ultrametric-ramsey-profinite-obstruction]] | `order-theory` → `topology` | KPT extreme amenability of Aut(Flim(K)) parallels finite big Ramsey degrees on ultrametric spaces |
+| [[lean-195-alternative-routes]] | `bridges` | [[erdos-195-problem]] | `lean` → `additive-combinatorics` | Equivalent positive mass and block sum problems |
+| [[lean-195-alternative-routes]] | `analogous_to` | [[negabinary-balanced-ternary-numeration]] | `lean` → `dynamics` | Leading coordinate obstruction for arbitrary integer encodings |
+| [[lean-195-alternative-routes]] | `bridges` | [[order-type-omega-compactness-gap]] | `lean` → `order-theory` | Summability encodes finite predecessor sets |
+| [[lean-195-alternative-routes]] | `bridges` | [[scale-invariant-affine-semigroup-orders]] | `lean` → `additive-combinatorics` | Concrete doubling invariant order and a surviving odd progression |
 | [[lean-195-bounded-ratio-base3]] | `formalizes` | [[fourier-base3-cantor-trap-and-barrier-nogo]] | `lean` → `p-adic` | Formalizes base3_cantor_trap, base3_safe_prefix_misses_residue, and base3_coset_barrier_nogo in Lean 4 |
 | [[lean-195-bounded-ratio-base3]] | `formalizes` | [[padic-3adic-selective-kill-schreier-and-tail-obstruction]] | `lean` → `p-adic` | Formalizes base3_safe_prefix_misses_residue in Lean 4 |
 | [[lean-195-bounded-ratio-base3]] | `formalizes` | [[padic-bounded-ratio-extinction-and-automatic-pumping]] | `lean` → `automata-logic` | Formalizes boundedRatio_homogeneous_reduction, boundedRatio_lt_five_thirds_int_impossible, and boundedRatio_lt_two_nat_impossible in Lean 4 |

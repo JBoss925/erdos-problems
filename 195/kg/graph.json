@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "stats": {
-    "node_count": 103,
-    "edge_count": 495,
-    "resolved_edge_count": 495,
+    "node_count": 104,
+    "edge_count": 500,
+    "resolved_edge_count": 500,
     "dangling_edge_count": 0,
-    "cross_domain_edge_count": 378,
-    "cross_domain_bridge_ratio": 0.7636,
+    "cross_domain_edge_count": 382,
+    "cross_domain_bridge_ratio": 0.764,
     "by_type": {
       "bridge": 23,
       "concept": 4,
       "construction": 3,
       "experiment": 26,
       "hypothesis": 8,
-      "lean-module": 12,
+      "lean-module": 13,
       "obstruction": 6,
       "paper": 4,
       "problem": 1,
@@ -26,7 +26,7 @@
       "dynamics": 13,
       "game-theory": 5,
       "geometry": 4,
-      "lean": 12,
+      "lean": 13,
       "order-theory": 7,
       "p-adic": 7,
       "probability": 5,
@@ -36,15 +36,15 @@
     "by_status": {
       "conjectured": 2,
       "experimental": 16,
-      "formalized": 17,
+      "formalized": 18,
       "open": 28,
       "proven": 40
     },
     "by_rel": {
-      "analogous_to": 75,
-      "bridges": 163,
+      "analogous_to": 76,
+      "bridges": 166,
       "contradicts": 5,
-      "depends_on": 73,
+      "depends_on": 74,
       "formalizes": 55,
       "implies": 33,
       "inspired_by": 22,
@@ -568,7 +568,7 @@
         "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean"
       ],
       "out_degree": 0,
-      "in_degree": 63
+      "in_degree": 64
     },
     {
       "id": "erdos-195-status-and-formalization",
@@ -1342,6 +1342,35 @@
       "in_degree": 5
     },
     {
+      "id": "lean-195-alternative-routes",
+      "title": "Three changes of setting for Erdős 195",
+      "type": "lean-module",
+      "domain": "lean",
+      "status": "formalized",
+      "confidence": "high",
+      "author": "Codex",
+      "created": "2026-12-27",
+      "rel_path": "lean/lean-195-alternative-routes.md",
+      "tags": [
+        "erdos-195",
+        "construction",
+        "valuation",
+        "summability",
+        "finite-fields"
+      ],
+      "sources": [
+        "195/Erdos195/VectorRoute.lean",
+        "195/Erdos195/MassProfile.lean",
+        "195/Erdos195/BlockFlux.lean",
+        "195/Erdos195/OddInsertion.lean",
+        "195/Erdos195/Feedback.lean",
+        "https://www.sciencedirect.com/science/article/pii/S0012365X10003936",
+        "https://arxiv.org/abs/2608.12604"
+      ],
+      "out_degree": 5,
+      "in_degree": 0
+    },
+    {
       "id": "lean-195-bounded-ratio-base3",
       "title": "Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go",
       "type": "lean-module",
@@ -1588,7 +1617,7 @@
         "195/Erdos195/Annulus.lean"
       ],
       "out_degree": 4,
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "lean-195-joint23-sharp-ratio",
@@ -1933,7 +1962,7 @@
         "https://oeis.org/A317050"
       ],
       "out_degree": 5,
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "order-type-hierarchy-hirose-saito",
@@ -1992,7 +2021,7 @@
         "Boon Suan Ho, 'A 4AP-free permutation of the positive integers', arXiv:2609.12780 (Sep 2026)"
       ],
       "out_degree": 5,
-      "in_degree": 4
+      "in_degree": 5
     },
     {
       "id": "padic-3adic-selective-kill-schreier-and-tail-obstruction",
@@ -2583,7 +2612,7 @@
         "https://arxiv.org/abs/2211.04451"
       ],
       "out_degree": 4,
-      "in_degree": 6
+      "in_degree": 7
     },
     {
       "id": "schreier-graph-automata-group-traversals",
@@ -4546,6 +4575,41 @@
       "dst": "ultrametric-ramsey-profinite-obstruction",
       "rel": "analogous_to",
       "note": "KPT extreme amenability of Aut(Flim(K)) parallels finite big Ramsey degrees on ultrametric spaces",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-alternative-routes",
+      "dst": "erdos-195-problem",
+      "rel": "bridges",
+      "note": "Equivalent positive mass and block sum problems",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-alternative-routes",
+      "dst": "lean-195-joint-prime-cuts",
+      "rel": "depends_on",
+      "note": "Uses the strict order listing theorem from InfinitePred",
+      "cross_domain": false
+    },
+    {
+      "src": "lean-195-alternative-routes",
+      "dst": "negabinary-balanced-ternary-numeration",
+      "rel": "analogous_to",
+      "note": "Leading coordinate obstruction for arbitrary integer encodings",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-alternative-routes",
+      "dst": "order-type-omega-compactness-gap",
+      "rel": "bridges",
+      "note": "Summability encodes finite predecessor sets",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-alternative-routes",
+      "dst": "scale-invariant-affine-semigroup-orders",
+      "rel": "bridges",
+      "note": "Concrete doubling invariant order and a surviving odd progression",
       "cross_domain": true
     },
     {
