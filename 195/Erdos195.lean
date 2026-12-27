@@ -61,6 +61,8 @@ public import Erdos195.RecordFan
 public import Erdos195.Bilateral
 public import Erdos195.NineRays
 public import Erdos195.NineSharp
+public import Erdos195.MiddleCycle
+public import Erdos195.NineRefined
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight

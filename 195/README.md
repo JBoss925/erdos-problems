@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **136-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **110,796 LOC**, **972 theorems/lemmas** — 639 public, 333 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **142-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **111,293 LOC**, **992 theorems/lemmas** — 658 public, 334 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 136 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 142 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -207,8 +207,14 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`FiveCost.lean`](Erdos195/FiveCost.lean) | 96 | 3 | Normalized costs and weighted three-radius inequality |
 | [`TwoBandsCost.lean`](Erdos195/TwoBandsCost.lean) | 110 | 2 | Two disjoint bands of exterior fourth terms |
 | [`DeadlineCost.lean`](Erdos195/DeadlineCost.lean) | 43 | 3 | Cover slopes below 424/157 and isolated pairs of deadlines |
-| `Erdos195.lean` | 175 | 0 | Root umbrella module re-exporting all 136 verified submodules |
-| **Total** | **110,796** | **972** | **639 public / 333 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`RecordFan.lean`](Erdos195/RecordFan.lean) | 103 | 3 | Five descending triple patterns shared across progressions of anchors |
+| [`Bilateral.lean`](Erdos195/Bilateral.lean) | 137 | 6 | Drops on both sides of a common anchor and the one-sided eleven bound |
+| [`NineRays.lean`](Erdos195/NineRays.lean) | 88 | 4 | Reflection and doubling at all sufficiently large steps |
+| [`NineSharp.lean`](Erdos195/NineSharp.lean) | 52 | 2 | Finite sharpness witness on the grid from −8 to 8 |
+| [`MiddleCycle.lean`](Erdos195/MiddleCycle.lean) | 78 | 4 | Reversed middle comparisons and cycles of doubling steps |
+| [`NineRefined.lean`](Erdos195/NineRefined.lean) | 33 | 1 | Ten oriented alternatives in the nine-point middle interval |
+| `Erdos195.lean` | 181 | 0 | Root umbrella module re-exporting all 142 verified submodules |
+| **Total** | **111,293** | **992** | **658 public / 334 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -617,6 +623,34 @@ arbitrarily large $m$ have a violation at one of $75m,90m,108m$
 (`three_radius_violation`). This Lean proof is independent of the stronger
 computational certificate reported in `lab/flag_sdp/`. Faster schedules
 remain possible under these inequalities alone.
+
+**Overlapping grids without a deadline hypothesis.** Write $p(j)$ for
+the position of $a+jd$. A descending triple on the ray means
+$p(k)<p(j)<p(i)$ with $1\le i<j<k$. The indices need not be equally spaced.
+
+* If the center precedes the first three points on both rays, a descending
+  triple occurs on at least one side within nine steps. The proof uses only
+  the finite grid. The order
+  $0,1,3,-3,4,6,-6,7,8,-1,2,-8,-2,-4,-5,5,-7$ on $[-8,8]$
+  avoids both a monotone 4-AP and any such triple (`eight_countermodel`).
+* For any bounded set of anchors and every sufficiently large $|d|$, a
+  failure at $d$ forces success at **both** $-d$ and $2d$
+  (`nine_all_large_steps`). On a single ray eleven points suffice when
+  the center precedes the first three. At arbitrarily distant first exits
+  $x$ from centered intervals, both rays succeed for every bounded anchor
+  $a$ with respective steps $x-a$ and $a-x$ (`bilateral_fans`).
+  At each sufficiently distant outward record, a progression of anchors
+  shares one of five descending patterns (`synchronized_record_fan`).
+* In the earlier nine-point middle interval, only ten oriented arithmetic
+  triples need be tested. All nonconsecutive options have signed step
+  $-2$ or $-3$ (`nine_oriented`). A separate seven-step obstruction comes
+  from the overlapping progressions $(0,1,2,3),(0,2,4,6),(7,4,1,-2)$.
+  If each first term precedes its second and each third precedes its fourth,
+  avoidance would force $p(2)<p(1)$, $p(4)<p(2)$ and $p(1)<p(4)$.
+  The same argument extends to cycles of doubling steps (`doubling_cycle`).
+
+The ray results force rank comparisons but do not place them at the
+specific arithmetic indices needed to complete a cycle.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

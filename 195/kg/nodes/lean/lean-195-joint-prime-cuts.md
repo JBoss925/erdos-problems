@@ -8,6 +8,12 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/RecordFan.lean"
+  - "195/Erdos195/Bilateral.lean"
+  - "195/Erdos195/NineRays.lean"
+  - "195/Erdos195/NineSharp.lean"
+  - "195/Erdos195/MiddleCycle.lean"
+  - "195/Erdos195/NineRefined.lean"
   - "195/Erdos195/BlockWindows.lean"
   - "195/Erdos195/NineTurns.lean"
   - "195/Erdos195/PairFamily.lean"
@@ -695,6 +701,34 @@ arbitrarily large $m$ have a violation at one of $75m,90m,108m$
 (`three_radius_violation`). This Lean proof is independent of the stronger
 computational certificate reported in `lab/flag_sdp/`. Faster schedules
 remain possible under these inequalities alone.
+
+**Overlapping grids without a deadline hypothesis.** Write $p(j)$ for
+the position of $a+jd$. A descending triple on the ray means
+$p(k)<p(j)<p(i)$ with $1\le i<j<k$. The indices need not be equally spaced.
+
+* If the center precedes the first three points on both rays, a descending
+  triple occurs on at least one side within nine steps. The proof uses only
+  the finite grid. The order
+  $0,1,3,-3,4,6,-6,7,8,-1,2,-8,-2,-4,-5,5,-7$ on $[-8,8]$
+  avoids both a monotone 4-AP and any such triple (`eight_countermodel`).
+* For any bounded set of anchors and every sufficiently large $|d|$, a
+  failure at $d$ forces success at **both** $-d$ and $2d$
+  (`nine_all_large_steps`). On a single ray eleven points suffice when
+  the center precedes the first three. At arbitrarily distant first exits
+  $x$ from centered intervals, both rays succeed for every bounded anchor
+  $a$ with respective steps $x-a$ and $a-x$ (`bilateral_fans`).
+  At each sufficiently distant outward record, a progression of anchors
+  shares one of five descending patterns (`synchronized_record_fan`).
+* In the earlier nine-point middle interval, only ten oriented arithmetic
+  triples need be tested. All nonconsecutive options have signed step
+  $-2$ or $-3$ (`nine_oriented`). A separate seven-step obstruction comes
+  from the overlapping progressions $(0,1,2,3),(0,2,4,6),(7,4,1,-2)$.
+  If each first term precedes its second and each third precedes its fourth,
+  avoidance would force $p(2)<p(1)$, $p(4)<p(2)$ and $p(1)<p(4)$.
+  The same argument extends to cycles of doubling steps (`doubling_cycle`).
+
+The ray results force rank comparisons but do not place them at the
+specific arithmetic indices needed to complete a cycle.
 
 ## Remaining gap
 

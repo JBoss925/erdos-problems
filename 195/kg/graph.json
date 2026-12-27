@@ -1462,6 +1462,12 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/RecordFan.lean",
+        "195/Erdos195/Bilateral.lean",
+        "195/Erdos195/NineRays.lean",
+        "195/Erdos195/NineSharp.lean",
+        "195/Erdos195/MiddleCycle.lean",
+        "195/Erdos195/NineRefined.lean",
         "195/Erdos195/BlockWindows.lean",
         "195/Erdos195/NineTurns.lean",
         "195/Erdos195/PairFamily.lean",
