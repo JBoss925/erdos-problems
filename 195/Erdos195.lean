@@ -91,6 +91,8 @@ public import Erdos195.Remainder
 public import Erdos195.NestedCuts
 public import Erdos195.MassProfile
 public import Erdos195.VectorRoute
+public import Erdos195.BlockFlux
+public import Erdos195.OddInsertion
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
