@@ -78,6 +78,8 @@ public import Erdos195.SwitchAnchors
 public import Erdos195.SparseSwitch
 public import Erdos195.RecordProfiles
 public import Erdos195.SwitchWord
+public import Erdos195.CosetSwitch
+public import Erdos195.PairReflection
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
