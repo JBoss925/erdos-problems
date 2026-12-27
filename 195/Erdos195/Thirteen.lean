@@ -22,7 +22,7 @@ private def suffix (b0 b1 b2 b3 b4 b5 b6 : Bool) : Prop :=
     ∀ b11 : Bool,
     (drops b8 b9 b10 b11 && drops b5 b7 b9 b11 && drops b2 b5 b8 b11) = true →
     ∀ b12 : Bool,
-    (drops b9 b10 b11 b12 && drops b6 b8 b10 b12 && drops b3 b6 b9 b12 && drops b0 b4 b8 b12) = true →
+    (drops b9 b10 b11 b12 && drops b6 b8 b10 b12 && drops b3 b6 b9 b12) = true →
     False
 
 private local instance (b0 b1 b2 b3 b4 b5 b6 : Bool) :
@@ -48,33 +48,66 @@ private theorem binary_bound :
     suffix b0 b1 b2 b3 b4 b5 b6 := by decide +kernel
 
 private theorem no_binary_thirteen (c : ℕ → Bool)
-    (avoid : ∀ a d : ℕ, 0 < d → a+3*d ≤ 12 →
+    (avoid : ∀ a d : ℕ, 0 < d → a+3*d ≤ 12 → d ≤ 3 →
       drops (c a) (c (a+d)) (c (a+2*d)) (c (a+3*d)) = true) : False := by
   refine binary_bound (c 0) (c 1) (c 2) (c 3) ?_ (c 4) ?_ (c 5) ?_ (c 6) ?_ (c 7) ?_ (c 8) ?_ (c 9) ?_ (c 10) ?_ (c 11) ?_ (c 12) ?_
   all_goals try simp only [Bool.and_eq_true]
   all_goals repeat' apply And.intro
-  · exact avoid 0 1 (by decide) (by decide)
-  · exact avoid 1 1 (by decide) (by decide)
-  · exact avoid 2 1 (by decide) (by decide)
-  · exact avoid 3 1 (by decide) (by decide)
-  · exact avoid 0 2 (by decide) (by decide)
-  · exact avoid 4 1 (by decide) (by decide)
-  · exact avoid 1 2 (by decide) (by decide)
-  · exact avoid 5 1 (by decide) (by decide)
-  · exact avoid 2 2 (by decide) (by decide)
-  · exact avoid 6 1 (by decide) (by decide)
-  · exact avoid 3 2 (by decide) (by decide)
-  · exact avoid 0 3 (by decide) (by decide)
-  · exact avoid 7 1 (by decide) (by decide)
-  · exact avoid 4 2 (by decide) (by decide)
-  · exact avoid 1 3 (by decide) (by decide)
-  · exact avoid 8 1 (by decide) (by decide)
-  · exact avoid 5 2 (by decide) (by decide)
-  · exact avoid 2 3 (by decide) (by decide)
-  · exact avoid 9 1 (by decide) (by decide)
-  · exact avoid 6 2 (by decide) (by decide)
-  · exact avoid 3 3 (by decide) (by decide)
-  · exact avoid 0 4 (by decide) (by decide)
+  · exact avoid 0 1 (by decide) (by decide) (by decide)
+  · exact avoid 1 1 (by decide) (by decide) (by decide)
+  · exact avoid 2 1 (by decide) (by decide) (by decide)
+  · exact avoid 3 1 (by decide) (by decide) (by decide)
+  · exact avoid 0 2 (by decide) (by decide) (by decide)
+  · exact avoid 4 1 (by decide) (by decide) (by decide)
+  · exact avoid 1 2 (by decide) (by decide) (by decide)
+  · exact avoid 5 1 (by decide) (by decide) (by decide)
+  · exact avoid 2 2 (by decide) (by decide) (by decide)
+  · exact avoid 6 1 (by decide) (by decide) (by decide)
+  · exact avoid 3 2 (by decide) (by decide) (by decide)
+  · exact avoid 0 3 (by decide) (by decide) (by decide)
+  · exact avoid 7 1 (by decide) (by decide) (by decide)
+  · exact avoid 4 2 (by decide) (by decide) (by decide)
+  · exact avoid 1 3 (by decide) (by decide) (by decide)
+  · exact avoid 8 1 (by decide) (by decide) (by decide)
+  · exact avoid 5 2 (by decide) (by decide) (by decide)
+  · exact avoid 2 3 (by decide) (by decide) (by decide)
+  · exact avoid 9 1 (by decide) (by decide) (by decide)
+  · exact avoid 6 2 (by decide) (by decide) (by decide)
+  · exact avoid 3 3 (by decide) (by decide) (by decide)
+
+/-- Short steps suffice for the sharp finite alternative. In any ordering of thirteen positions,
+either four equally spaced positions have increasing ranks or three
+positions have decreasing ranks. Only the first thirteen values matter. -/
+theorem thirteen_short_alternative (p : ℕ → ℕ)
+    (inj : ∀ i j : ℕ, i < j → j ≤ 12 → p i ≠ p j) :
+    (∃ i s : ℕ, 0 < s ∧ s ≤ 3 ∧ i+3*s ≤ 12 ∧ p i < p (i+s) ∧
+      p (i+s) < p (i+2*s) ∧ p (i+2*s) < p (i+3*s)) ∨
+    ∃ i j k : ℕ, i < j ∧ j < k ∧ k ≤ 12 ∧ j ≤ i+3 ∧ k ≤ j+3 ∧ p k < p j ∧ p j < p i := by
+  classical
+  by_cases inc : ∃ i s : ℕ, 0 < s ∧ s ≤ 3 ∧ i+3*s ≤ 12 ∧ p i < p (i+s) ∧
+      p (i+s) < p (i+2*s) ∧ p (i+2*s) < p (i+3*s)
+  · exact Or.inl inc
+  right
+  let c := fun i : ℕ => decide (∃ k : ℕ, i < k ∧ k ≤ 12 ∧ k ≤ i+3 ∧ p k < p i)
+  by_contra none
+  have down (i j : ℕ) (ij : i < j) (hj : j ≤ 12) (gap : j ≤ i+3) (h : ¬ p i < p j) :
+      c i = true ∧ c j = false := by
+    have lt := lt_of_le_of_ne (le_of_not_gt h) (inj i j ij hj).symm
+    refine ⟨decide_eq_true ⟨j,ij,hj,gap,lt⟩,decide_eq_false ?_⟩
+    rintro ⟨k,jk,hk,g,rev⟩
+    exact none ⟨i,j,k,ij,jk,hk,gap,g,rev,lt⟩
+  apply no_binary_thirteen c
+  intro i s hs bound small
+  by_cases h1 : p i < p (i+s)
+  · by_cases h2 : p (i+s) < p (i+2*s)
+    · by_cases h3 : p (i+2*s) < p (i+3*s)
+      · exact (inc ⟨i,s,hs,small,bound,h1,h2,h3⟩).elim
+      obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) (by omega) h3
+      simp [drops,u,v]
+    obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) (by omega) h2
+    simp [drops,u,v]
+  obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) (by omega) h1
+  simp [drops,u,v]
 
 /-- Sharp finite alternative. In any ordering of thirteen positions,
 either four equally spaced positions have increasing ranks or three
@@ -84,31 +117,9 @@ theorem thirteen_alternative (p : ℕ → ℕ)
     (∃ i s : ℕ, 0 < s ∧ i+3*s ≤ 12 ∧ p i < p (i+s) ∧
       p (i+s) < p (i+2*s) ∧ p (i+2*s) < p (i+3*s)) ∨
     ∃ i j k : ℕ, i < j ∧ j < k ∧ k ≤ 12 ∧ p k < p j ∧ p j < p i := by
-  classical
-  by_cases inc : ∃ i s : ℕ, 0 < s ∧ i+3*s ≤ 12 ∧ p i < p (i+s) ∧
-      p (i+s) < p (i+2*s) ∧ p (i+2*s) < p (i+3*s)
-  · exact Or.inl inc
-  right
-  let c := fun i : ℕ => decide (∃ k : ℕ, i < k ∧ k ≤ 12 ∧ p k < p i)
-  by_contra none
-  have down (i j : ℕ) (ij : i < j) (hj : j ≤ 12) (h : ¬ p i < p j) :
-      c i = true ∧ c j = false := by
-    have lt := lt_of_le_of_ne (le_of_not_gt h) (inj i j ij hj).symm
-    refine ⟨decide_eq_true ⟨j,ij,hj,lt⟩,decide_eq_false ?_⟩
-    rintro ⟨k,jk,hk,rev⟩
-    exact none ⟨i,j,k,ij,jk,hk,rev,lt⟩
-  apply no_binary_thirteen c
-  intro i s hs bound
-  by_cases h1 : p i < p (i+s)
-  · by_cases h2 : p (i+s) < p (i+2*s)
-    · by_cases h3 : p (i+2*s) < p (i+3*s)
-      · exact (inc ⟨i,s,hs,bound,h1,h2,h3⟩).elim
-      obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) h3
-      simp [drops,u,v]
-    obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) h2
-    simp [drops,u,v]
-  obtain ⟨u,v⟩ := down _ _ (by omega) (by omega) h1
-  simp [drops,u,v]
+  rcases thirteen_short_alternative p inj with ⟨i,s,hs,_,h⟩ | ⟨i,j,k,ij,jk,hk,_,_,h⟩
+  · exact Or.inl ⟨i,s,hs,h⟩
+  · exact Or.inr ⟨i,j,k,ij,jk,hk,h⟩
 
 /-- Every thirteen-term progression has a decreasing subsequence of
 length three in its rank sequence. The three indices need not be

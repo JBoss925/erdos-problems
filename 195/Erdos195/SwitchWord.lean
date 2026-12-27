@@ -53,7 +53,7 @@ theorem nine_word_escape {p : ℤ → ℕ} (free : FourFree p) :
   clear h free
   grind only
 
-private theorem five_chain (r : ℤ → ℕ) (inj : Function.Injective r) :
+theorem five_chain (r : ℤ → ℕ) (inj : Function.Injective r) :
     ∃ i j k : ℤ, 0 ≤ i ∧ i < j ∧ j < k ∧ k ≤ 4 ∧
       ((r i < r j ∧ r j < r k) ∨ (r k < r j ∧ r j < r i)) := by
   by_contra! h

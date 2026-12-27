@@ -1,7 +1,7 @@
 module
 
 public import Erdos195.Bilateral
-public import Erdos195.Thirteen
+public import Erdos195.ShortThirteen
 import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -85,7 +85,7 @@ theorem pair_reflection_escape {p : ℤ → ℕ} (free : FourFree p) (A B : Drop
   · exact pair_cycle free (fun t l r s hs => (cover t l r s hs).symm) hb ha b
 
 /-- Every 121 consecutive grid positions (−60 through 60
-inclusive) force a third choice at width thirteen. -/
+inclusive) force a third choice with both gaps at most three at width thirteen. -/
 theorem third_thirteen_pattern {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     (a d : ℤ) (hd : d ≠ 0) (A B : DropOffsets)
     (ha : 0 ≤ A.i ∧ A.i < A.j ∧ A.j < A.k ∧ A.k ≤ 12)
@@ -93,14 +93,16 @@ theorem third_thirteen_pattern {f : ℕ ≃ ℤ} (hno : ¬ HasMonotoneAP f 4)
     let p := fun i : ℤ => f.symm (a+i*d)
     ∃ t s : ℤ, -48 ≤ t ∧ t ≤ 48 ∧ (s = 1 ∨ s = -1) ∧
       ¬ A.atRay p t s ∧ ¬ B.atRay p t s ∧
-      ∃ C : DropOffsets, 0 ≤ C.i ∧ C.i < C.j ∧ C.j < C.k ∧ C.k ≤ 12 ∧ C.atRay p t s := by
+      ∃ C : DropOffsets, 0 ≤ C.i ∧ C.i < C.j ∧ C.j < C.k ∧ C.k ≤ 12 ∧
+        C.j ≤ C.i+3 ∧ C.k ≤ C.j+3 ∧ C.atRay p t s := by
   intro p
   obtain ⟨t,s,l,r,hs,x,y⟩ := pair_reflection_escape (grid_free hno a d hd).2 A B ha hb
-  obtain ⟨i,j,k,ij,jk,hk,u,v⟩ := decreasing_triple_on_thirteen hno (a+t*d) (s*d)
-    (mul_ne_zero (by omega) hd)
-  refine ⟨t,s,l,r,hs,x,y,⟨i,j,k⟩,by simp,by simpa using ij,by simpa using jk,by simpa using hk,?_⟩
-  have eq (z : ℤ) : p (t+z*s) = f.symm (a+t*d+z*(s*d)) := by unfold p; ring_nf
-  change p (t+k*s) < p (t+j*s) ∧ p (t+j*s) < p (t+i*s)
+  obtain ⟨inj,free⟩ := grid_free hno (a+t*d-s*d) (s*d) (mul_ne_zero (by omega) hd)
+  obtain ⟨i,j,k,lo,ij,jk,hk,g,h,u,v⟩ := short_triple_thirteen inj free
+  refine ⟨t,s,l,r,hs,x,y,⟨i-1,j-1,k-1⟩,?_,?_,?_,?_,?_,?_,?_⟩
+  all_goals try dsimp only; omega
+  have eq (z : ℤ) : p (t+(z-1)*s) = f.symm (a+t*d-s*d+z*(s*d)) := by unfold p; ring_nf
+  change p (t+(k-1)*s) < p (t+(j-1)*s) ∧ p (t+(j-1)*s) < p (t+(i-1)*s)
   rw [eq,eq,eq]
   exact ⟨u,v⟩
 
