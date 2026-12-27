@@ -50,6 +50,7 @@ public import Erdos195.FourBands
 public import Erdos195.Windows
 public import Erdos195.CoverCost
 public import Erdos195.BlockWindows
+public import Erdos195.NineTurns
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
