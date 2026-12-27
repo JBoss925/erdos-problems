@@ -180,18 +180,92 @@ private theorem reflection (b x : ℤ) (odd : x%2 = 1) :
   rw [mark z,← mem_front,← mem_front,in_front odd,in_front (by omega),spec,
     show 4*b-x-2*b = 2*b-x by omega,abs_sub_comm]
 
+private theorem first_stages :
+    queue 2 = [0,0,1,-1,0] ∨ queue 2 = [0,0,-1,1,0] := by
+  have b0 : batch (queue 0) 0 = [] := by
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    intro x
+    simp [batch,queue,center,radius]
+  have q1 : queue 1 = [0,0] := by rw [queue,b0]; rfl
+  have h (x : ℤ) : x ∈ batch (queue 1) 1 ↔ x = 1 ∨ x = -1 := by
+    simp [batch,q1,radius,center]
+    omega
+  have nd : (batch (queue 1) 1).Nodup := List.Nodup.filter _ (Finset.nodup_toList _)
+  have pm := (List.perm_ext_iff_of_nodup nd (show ([1,-1] : List ℤ).Nodup by decide)).mpr
+    (fun x => by simpa using h x)
+  obtain ⟨a,b,ab⟩ := List.length_eq_two.mp pm.length_eq
+  have u := h 1
+  have w := h (-1)
+  rw [ab] at u w
+  simp at u w
+  rw [queue,ab,q1]
+  rcases show (a = 1 ∧ b = -1) ∨ (a = -1 ∧ b = 1) by omega with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  · left; rfl
+  · right; rfl
+
+private theorem loss : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧
+    p s < p (5*s) ∧ p (5*s) < p (9*s) ∧ p (9*s) < p (13*s) := by
+  obtain ⟨s,hs,q⟩ : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ queue 2 = [0,0,s,-s,0] := by
+    rcases first_stages with h|h
+    · exact ⟨1,.inl rfl,h⟩
+    · exact ⟨-1,.inr rfl,by simpa using h⟩
+  have v2 : v 2 = s := by
+    rw [read_at (n := 2) (by simp [q])]
+    simp [q]
+  have v3 : v 3 = -s := by
+    rw [read_at (n := 2) (by simp [q])]
+    simp [q]
+  have r2 : radius (queue 2) 2 = 5 := by
+    rw [radius,entry,v2,q]
+    rcases hs with rfl|rfl <;> decide +kernel
+  have max3 : (queue 3).toFinset.sup Int.natAbs = 7 := by
+    apply le_antisymm
+    · apply Finset.sup_le
+      intro z hz
+      rw [List.mem_toFinset,cut,front,List.mem_append,List.mem_append,in_batch,r2,v2,q] at hz
+      simp only [List.mem_cons,List.mem_nil_iff,or_false] at hz
+      have := le_abs_self (z-2*s)
+      have := neg_le_abs (z-2*s)
+      have bound : -7 ≤ z ∧ z ≤ 7 := by omega
+      omega
+    · have h : 7*s ∈ (queue 3).toFinset := by
+        rw [List.mem_toFinset,cut,List.mem_append]
+        left
+        rw [front,List.mem_append,in_batch,r2,v2]
+        right
+        rcases hs with rfl|rfl <;> decide
+      have := Finset.le_sup (f := Int.natAbs) h
+      omega
+  have r3 : radius (queue 3) 3 = 12 := by
+    rw [radius,entry,v3,max3]
+    rcases hs with rfl|rfl <;> decide
+  have sep (i : ℕ) (x y : ℤ) (h : x ∈ front i) (g : y ∉ front i) : p x < p y :=
+    lt_of_lt_of_le ((mem_front _ _).mp h) (le_of_not_gt fun e => g ((mem_front _ _).mpr e))
+  refine ⟨s,hs,?_,sep 2 _ _ ?_ ?_,sep 3 _ _ ?_ ?_⟩
+  · have u : s ∈ queue 2 := by simp [q]
+    have w : 5*s ∉ queue 2 := by rw [q]; simp; omega
+    rw [mem_queue] at u w
+    omega
+  all_goals
+    rw [in_front (by omega)]
+    first | rw [r2,v2] | rw [r3,v3]
+    rcases hs with rfl|rfl <;> decide
+
 end Feedback
 
 open Feedback
 
 /-- A single listing, invariant under doubling, blocks every progression
 with common difference 2^k times an odd integer and start divisible by 2^k.
-Equivalently, any surviving progression lies in a single valuation class. -/
+Any surviving progression lies in a single valuation class. This queue
+actually admits a signed copy of (1,5,9,13) inside the odd class. -/
 theorem feedback_listing :
     ∃ f : ℕ ≃ ℤ,
       (∀ x y : ℤ, f.symm (2*x) < f.symm (2*y) ↔ f.symm x < f.symm y) ∧
       (∀ b x : ℤ, x%2 = 1 →
         (f.symm x < f.symm (2*b) ↔ f.symm (4*b-x) < f.symm (2*b))) ∧
+      (∃ s : ℤ, (s = 1 ∨ s = -1) ∧ f.symm s < f.symm (5*s) ∧
+        f.symm (5*s) < f.symm (9*s) ∧ f.symm (9*s) < f.symm (13*s)) ∧
       ∀ (k : ℕ) (a d : ℤ), d%2 = 1 →
         ¬ (f.symm (2^k*a) < f.symm (2^k*(a+d)) ∧
            f.symm (2^k*(a+d)) < f.symm (2^k*(a+2*d)) ∧
@@ -210,7 +284,8 @@ theorem feedback_listing :
   have symm (b x : ℤ) (h : x%2 = 1) :
       f.symm x < f.symm (2*b) ↔ f.symm (4*b-x) < f.symm (2*b) := by
     rw [iso,iso,reflection b x h]
-  refine ⟨f,dbl,symm,?_⟩
+  refine ⟨f,dbl,symm,?_,?_⟩
+  · simpa only [iso] using loss
   have scale (k : ℕ) (x y : ℤ) :
       f.symm (2^k*x) < f.symm (2^k*y) ↔ f.symm x < f.symm y := by
     induction k with
