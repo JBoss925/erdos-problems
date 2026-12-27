@@ -8,6 +8,8 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/Windows.lean"
+  - "195/Erdos195/CoverCost.lean"
   - "195/Erdos195/FourBands.lean"
   - "195/Erdos195/ParallelFour.lean"
   - "195/Erdos195/FirstAligned.lean"
@@ -646,6 +648,21 @@ row indices of any progression themselves form a progression, and
 the row priority prevents monotonicity across four distinct rows.
 This model gives no order of the remaining integers. An obstruction
 must use more than these finite row comparisons.
+
+**Finite windows and cover time.** Let $T(r)$ be the last zero-based position
+of an integer in $[-r,r]$. For a fixed nondecreasing budget $B$, `fits_all_iff`
+equates existence of a 4-AP-free listing with $T\le B$ to feasibility on every
+finite window $[-R,R]$ under the same individual deadlines $p(x)\le B(|x|)$.
+Compactness supplies a single ranking even when the finite witnesses disagree.
+Allowing a fresh budget for each window always succeeds by `each_window_fits`.
+
+For arbitrarily large $r$, writing $s=\lfloor r/3\rfloor$, `cover_pair_cost` gives
+$T(r)+T(s)\ge 2r+3s-1$. Take a last entry $x$ with $|x|=r$ and choose
+same-sign $u$ with $s<|u|<2s$. In $(2u-x,u,x,2x-u)$, either $u$ appears
+by $T(s)$ or the exterior endpoint must appear by $T(r)$. Counting distinct
+extras excludes every uniform cover bound $T(r)\le Cr+K$ with rational
+$C<9/4$. The endpoint and faster budgets remain open. This concerns the
+time to cover an interval, a different quantity from the magnitude ratio.
 
 ## Remaining gap
 

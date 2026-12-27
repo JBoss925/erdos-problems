@@ -1462,6 +1462,8 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/Windows.lean",
+        "195/Erdos195/CoverCost.lean",
         "195/Erdos195/FourBands.lean",
         "195/Erdos195/ParallelFour.lean",
         "195/Erdos195/FirstAligned.lean",

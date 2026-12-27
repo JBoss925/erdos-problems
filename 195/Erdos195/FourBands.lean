@@ -9,7 +9,7 @@ namespace Erdos195
 
 /-- Recursively put even offsets before odd ones, dividing by two
 inside each part. Only a finite interval is being ordered. -/
-private theorem band_order (n : ℕ) :
+theorem band_order (n : ℕ) :
     ∃ (B : ℤ) (p : ℤ → ℤ), 0 < B ∧
       (∀ x, 0 ≤ x → x ≤ (n : ℤ) → 0 ≤ p x ∧ p x < B) ∧
       (∀ x y, 0 ≤ x → x ≤ (n : ℤ) → 0 ≤ y → y ≤ (n : ℤ) → p x = p y → x = y) ∧

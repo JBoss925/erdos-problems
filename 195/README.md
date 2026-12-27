@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **126-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **109,859 LOC**, **943 theorems/lemmas** — 612 public, 331 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **128-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **110,096 LOC**, **952 theorems/lemmas** — 620 public, 332 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 126 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 128 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -197,8 +197,10 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/Continuous.lean` | 4,394 | 117 | Continuous $h(x) = x \oplus \frac{1}{3}$ involution & measure-preservation, `continuous_bitflip_five_ap_free`, `sharp_half_length_wall`, polarity shells ($\le 5$), and Staggered Polarity Shells proving **$k_{\mathrm{cont}}^{\mathrm{a.e.}}([0,\infty) \to \mathbb{R}) \le 4$** (`continuous_staggered_shells_five_ap_free`) |
 | `Erdos195/MixedRadix.lean` | 1,178 | 34 | Universal Mixed-Radix 4-AP Theorem (`universal_mixedRadix_four_ap_pos_measure`, `universal_mixedRadix_four_ap`), establishing **$k_{\mathrm{cont}}^{\mathrm{mixed\text{-}radix}}([0,1)) = 4$** |
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
-| `Erdos195.lean` | 165 | 0 | Root umbrella module re-exporting all 126 verified submodules |
-| **Total** | **109,859** | **943** | **612 public / 331 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`Windows.lean`](Erdos195/Windows.lean) | 119 | 5 | Exact finite feasibility criterion under fixed deadlines |
+| [`CoverCost.lean`](Erdos195/CoverCost.lean) | 116 | 4 | Two-radius cover inequality and slope obstruction below 9/4 |
+| `Erdos195.lean` | 167 | 0 | Root umbrella module re-exporting all 128 verified submodules |
+| **Total** | **110,096** | **952** | **620 public / 332 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -568,6 +570,21 @@ row indices of any progression themselves form a progression, and
 the row priority prevents monotonicity across four distinct rows.
 This model gives no order of the remaining integers. An obstruction
 must use more than these finite row comparisons.
+
+**Finite windows and cover time.** Let $T(r)$ be the last zero-based position
+of an integer in $[-r,r]$. For a fixed nondecreasing budget $B$, `fits_all_iff`
+equates existence of a 4-AP-free listing with $T\le B$ to feasibility on every
+finite window $[-R,R]$ under the same individual deadlines $p(x)\le B(|x|)$.
+Compactness supplies a single ranking even when the finite witnesses disagree.
+Allowing a fresh budget for each window always succeeds by `each_window_fits`.
+
+For arbitrarily large $r$, writing $s=\lfloor r/3\rfloor$, `cover_pair_cost` gives
+$T(r)+T(s)\ge 2r+3s-1$. Take a last entry $x$ with $|x|=r$ and choose
+same-sign $u$ with $s<|u|<2s$. In $(2u-x,u,x,2x-u)$, either $u$ appears
+by $T(s)$ or the exterior endpoint must appear by $T(r)$. Counting distinct
+extras excludes every uniform cover bound $T(r)\le Cr+K$ with rational
+$C<9/4$. The endpoint and faster budgets remain open. This concerns the
+time to cover an interval, a different quantity from the magnitude ratio.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),
