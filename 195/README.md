@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **128-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **110,096 LOC**, **952 theorems/lemmas** — 620 public, 332 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **136-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **110,796 LOC**, **972 theorems/lemmas** — 639 public, 333 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 128 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 136 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -199,8 +199,16 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | `Erdos195/WaveTheorems.lean` | 1,604 | 40 | Gabor Sideband-to-Local-Coset Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, `ForcedInf`, Sharp Aspect-Ratio $\rho^* = 2$ universal continuous 3-AP theorem, piecewise-continuous permuton bound, and Connected-Torus 2-Slice Crossover Obstruction |
 | [`Windows.lean`](Erdos195/Windows.lean) | 119 | 5 | Exact finite feasibility criterion under fixed deadlines |
 | [`CoverCost.lean`](Erdos195/CoverCost.lean) | 116 | 4 | Two-radius cover inequality and slope obstruction below 9/4 |
-| `Erdos195.lean` | 167 | 0 | Root umbrella module re-exporting all 128 verified submodules |
-| **Total** | **110,096** | **952** | **620 public / 332 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`BlockWindows.lean`](Erdos195/BlockWindows.lean) | 132 | 2 | Arbitrary first subset and one sharp deadline in every finite window |
+| [`NineTurns.lean`](Erdos195/NineTurns.lean) | 55 | 2 | Nine middle points force a monotone triple under separated ranks |
+| [`PairFamily.lean`](Erdos195/PairFamily.lean) | 78 | 1 | Three offsets with distinct third and fourth terms |
+| [`TripleScale.lean`](Erdos195/TripleScale.lean) | 96 | 6 | Disjoint counts at successive scales and the 12/5 bound |
+| [`PairFive.lean`](Erdos195/PairFive.lean) | 82 | 1 | Five offsets with third-term multiplicity at most two |
+| [`FiveCost.lean`](Erdos195/FiveCost.lean) | 96 | 3 | Normalized costs and weighted three-radius inequality |
+| [`TwoBandsCost.lean`](Erdos195/TwoBandsCost.lean) | 110 | 2 | Two disjoint bands of exterior fourth terms |
+| [`DeadlineCost.lean`](Erdos195/DeadlineCost.lean) | 43 | 3 | Cover slopes below 424/157 and isolated pairs of deadlines |
+| `Erdos195.lean` | 175 | 0 | Root umbrella module re-exporting all 136 verified submodules |
+| **Total** | **110,796** | **972** | **639 public / 333 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -583,8 +591,32 @@ $T(r)+T(s)\ge 2r+3s-1$. Take a last entry $x$ with $|x|=r$ and choose
 same-sign $u$ with $s<|u|<2s$. In $(2u-x,u,x,2x-u)$, either $u$ appears
 by $T(s)$ or the exterior endpoint must appear by $T(r)$. Counting distinct
 extras excludes every uniform cover bound $T(r)\le Cr+K$ with rational
-$C<9/4$. The endpoint and faster budgets remain open. This concerns the
+$C<9/4$. This concerns the
 time to cover an interval, a different quantity from the magnitude ratio.
+
+**One deadline versus a shared schedule.** In any finite window we can put
+any designated subset first. Use a 3-AP-free order on the window, retaining
+its order on the subset and reversing it on the complement. Along a 4-AP
+the three comparison signs originally alternate, so even a two-and-two
+split cannot be monotone. Consequently for any fixed $k$ every window
+of radius $R\ge k$ admits $B(k)=2k$ with the other outer deadlines set to
+$2R$. Repeating the construction with a 3-AP-free middle block has a
+limitation. On the integer grid, if $[-2,1]$ precedes $[3,6]$ and
+$[8,11]$ precedes $[13,17]$, some triple in $[3,11]$ is monotone
+(`nine_middle_triple`).
+
+**Combined deadlines.** Every feasible nondecreasing schedule must satisfy
+$B(k)+B(3k)\ge8k+3\max(0,k-2-\lfloor3k/5\rfloor)$ at every $k$, regardless
+of later growth. For example, the sharp deadlines at 10 and 30 conflict.
+Counting entries of magnitude above $5k/3$ already present by $T(k)$
+also lets us combine scales without counting the same exterior contribution
+twice. Three offsets yield a $12/5$ lower bound on the limsup. Five offsets,
+a multiplicity bound of two, and two disjoint bands improve this to
+$424/157$. For every rational slope below it and any additive slack,
+arbitrarily large $m$ have a violation at one of $75m,90m,108m$
+(`three_radius_violation`). This Lean proof is independent of the stronger
+computational certificate reported in `lab/flag_sdp/`. Faster schedules
+remain possible under these inequalities alone.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

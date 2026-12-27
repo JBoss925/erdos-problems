@@ -8,6 +8,14 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/BlockWindows.lean"
+  - "195/Erdos195/NineTurns.lean"
+  - "195/Erdos195/PairFamily.lean"
+  - "195/Erdos195/TripleScale.lean"
+  - "195/Erdos195/PairFive.lean"
+  - "195/Erdos195/FiveCost.lean"
+  - "195/Erdos195/TwoBandsCost.lean"
+  - "195/Erdos195/DeadlineCost.lean"
   - "195/Erdos195/Windows.lean"
   - "195/Erdos195/CoverCost.lean"
   - "195/Erdos195/FourBands.lean"
@@ -661,8 +669,32 @@ $T(r)+T(s)\ge 2r+3s-1$. Take a last entry $x$ with $|x|=r$ and choose
 same-sign $u$ with $s<|u|<2s$. In $(2u-x,u,x,2x-u)$, either $u$ appears
 by $T(s)$ or the exterior endpoint must appear by $T(r)$. Counting distinct
 extras excludes every uniform cover bound $T(r)\le Cr+K$ with rational
-$C<9/4$. The endpoint and faster budgets remain open. This concerns the
+$C<9/4$. This concerns the
 time to cover an interval, a different quantity from the magnitude ratio.
+
+**One deadline versus a shared schedule.** In any finite window we can put
+any designated subset first. Use a 3-AP-free order on the window, retaining
+its order on the subset and reversing it on the complement. Along a 4-AP
+the three comparison signs originally alternate, so even a two-and-two
+split cannot be monotone. Consequently for any fixed $k$ every window
+of radius $R\ge k$ admits $B(k)=2k$ with the other outer deadlines set to
+$2R$. Repeating the construction with a 3-AP-free middle block has a
+limitation. On the integer grid, if $[-2,1]$ precedes $[3,6]$ and
+$[8,11]$ precedes $[13,17]$, some triple in $[3,11]$ is monotone
+(`nine_middle_triple`).
+
+**Combined deadlines.** Every feasible nondecreasing schedule must satisfy
+$B(k)+B(3k)\ge8k+3\max(0,k-2-\lfloor3k/5\rfloor)$ at every $k$, regardless
+of later growth. For example, the sharp deadlines at 10 and 30 conflict.
+Counting entries of magnitude above $5k/3$ already present by $T(k)$
+also lets us combine scales without counting the same exterior contribution
+twice. Three offsets yield a $12/5$ lower bound on the limsup. Five offsets,
+a multiplicity bound of two, and two disjoint bands improve this to
+$424/157$. For every rational slope below it and any additive slack,
+arbitrarily large $m$ have a violation at one of $75m,90m,108m$
+(`three_radius_violation`). This Lean proof is independent of the stronger
+computational certificate reported in `lab/flag_sdp/`. Faster schedules
+remain possible under these inequalities alone.
 
 ## Remaining gap
 
