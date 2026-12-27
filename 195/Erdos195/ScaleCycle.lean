@@ -21,9 +21,33 @@ structure MissOrder (p : ℤ → ℕ) (d : ℤ) : Prop where
   six : p (6*d) < p (3*d)
   seven : p (8*d) < p (7*d)
 
-theorem missing_order {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
-    (early : ∀ i : ℤ, i ≠ 0 → p 0 < p i) {d : ℤ} (hd : d ≠ 0)
+/-- Only a finite nine-position check is needed for each failed scale. -/
+def GridSafe (p : ℤ → ℕ) (d : ℤ) : Prop :=
+  let q := fun j : ℤ => p (j*d)
+  NineDistinct q ∧ NineFree q ∧ ∀ i : ℤ, 1 ≤ i → i ≤ 3 → q 0 < q i
+
+theorem missing_order_local {p : ℤ → ℕ} {d : ℤ} (safe : GridSafe p d)
     (no : ¬ ScaleDrop p d) : MissOrder p d := by
+  let q := fun j : ℤ => p (j*d)
+  obtain ⟨iq,fq,first⟩ := safe
+  have h1 := first 1 (by decide) (by decide)
+  have h2 := first 2 (by decide) (by decide)
+  have h3 := first 3 (by decide) (by decide)
+  obtain ⟨h21,hm,h54,h64⟩ := nine_missing_local iq fq h1 h2 h3 no
+  obtain ⟨_,hb,h24⟩ := nine_cross_local (p := q) iq fq h1 h2 h3 no
+  have up := ray_drop_step (n := 9) (p := q) (fun i j _ lt _ =>
+    iq i j (by rw [abs_eq_max_neg]; omega) (by rw [abs_eq_max_neg]; omega) lt.ne) no
+  have h63 : q 6 < q 3 := lt_of_le_of_ne
+    (le_of_not_gt fun e => fq 0 3 (by decide) (by decide) h3 e (up 4 6 9 (by decide) h64)) (iq _ _ (by decide) (by decide) (by decide))
+  have h87 : q 8 < q 7 := lt_of_le_of_ne
+    (le_of_not_gt (fq 5 6 (by decide) (by decide) (up 4 5 6 (by decide) h54) (up 4 6 7 (by decide) h64)))
+    (iq _ _ (by decide) (by decide) (by decide))
+  exact ⟨by simpa [q] using h21, by simpa [q] using hm, by simpa [q] using hb,
+    h24,up 1 2 8 (by decide) h21,h63,h87⟩
+
+theorem grid_safe {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
+    (early : ∀ i : ℤ, i ≠ 0 → p 0 < p i) {d : ℤ} (hd : d ≠ 0)
+    : GridSafe p d := by
   let q := fun j : ℤ => p (j*d)
   have iq : Function.Injective q := fun _ _ e => mul_right_cancel₀ hd (inj e)
   have fq : FourFree q := by
@@ -34,20 +58,12 @@ theorem missing_order {p : ℤ → ℕ} (inj : Function.Injective p) (free : Fou
         show 3*(j*d)-2*(i*d) = (3*j-2*i)*d by ring]
   have first (i : ℤ) (hi : i ≠ 0) : q 0 < q i := by
     simpa only [q,zero_mul] using early _ (mul_ne_zero hi hd)
-  have h1 := first 1 (by decide)
-  have h2 := first 2 (by decide)
-  have h3 := first 3 (by decide)
-  obtain ⟨h21,hm,h54,h64⟩ := nine_missing iq fq h1 h2 h3 no
-  obtain ⟨_,hb,h24⟩ := nine_cross_local (p := q) (fun _ _ _ _ => iq.ne)
-    (fun i j _ _ => fq i j) h1 h2 h3 no
-  have up := ray_drop_step (n := 9) (p := q) (fun _ _ _ lt _ => iq.ne lt.ne) no
-  have h63 : q 6 < q 3 := lt_of_le_of_ne
-    (le_of_not_gt fun e => fq 0 3 h3 e (up 4 6 9 (by decide) h64)) (iq.ne (by decide))
-  have h87 : q 8 < q 7 := lt_of_le_of_ne
-    (le_of_not_gt (fq 5 6 (up 4 5 6 (by decide) h54) (up 4 6 7 (by decide) h64)))
-    (iq.ne (by decide))
-  exact ⟨by simpa [q] using h21, by simpa [q] using hm, by simpa [q] using hb,
-    h24,up 1 2 8 (by decide) h21,h63,h87⟩
+  exact ⟨fun _ _ _ _ => iq.ne,fun i j _ _ => fq i j,fun i hi _ => first i (by omega)⟩
+
+theorem missing_order {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
+    (early : ∀ i : ℤ, i ≠ 0 → p 0 < p i) {d : ℤ} (hd : d ≠ 0)
+    (no : ¬ ScaleDrop p d) : MissOrder p d := by
+  exact missing_order_local (grid_safe inj free early hd) no
 
 /-- The failures force a strict cycle through 2d, 8d and -4d. -/
 theorem alternating_cycle {p : ℤ → ℕ} {d : ℤ}
@@ -92,35 +108,45 @@ theorem two_four_seven_drop {p : ℤ → ℕ} (inj : Function.Injective p) (free
   rw [show 2*(7*d) = 7*(2*d) by omega,show 4*(7*d) = 14*(2*d) by omega] at t
   exact t.asymm (l.trans r)
 
-private theorem following_sign {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
-    (early : ∀ i : ℤ, i ≠ 0 → p 0 < p i) {d : ℤ} (hd : d ≠ 0)
+private theorem following_sign {p : ℤ → ℕ} {d : ℤ}
+    (pos : GridSafe p (2*d)) (neg : GridSafe p (-(2*d)))
     (a : MissOrder p d) (bad : ¬ BothDrop p (2*d)) : MissOrder p (-(2*d)) := by
-  apply missing_order inj free early (by omega)
+  apply missing_order_local neg
   intro e
-  have j := (missing_order inj free early (show 2*d ≠ 0 by omega)
-    (fun h => bad ⟨h,e⟩)).near
+  have j := (missing_order_local pos (fun h => bad ⟨h,e⟩)).near
   rw [show 2*(2*d) = 4*d by omega] at j
   exact a.four.asymm j
 
-/-- In every three consecutive dyadic scales one scale works on both sides. -/
+/-- Only the six signed grids are tested. -/
+theorem dyadic_bilateral_local {p : ℤ → ℕ}
+    (safe : ∀ t : ℤ, |t| = 1 ∨ |t| = 2 ∨ |t| = 4 → GridSafe p t) :
+    BothDrop p 1 ∨ BothDrop p 2 ∨ BothDrop p 4 := by
+  by_contra! h
+  have run (t : ℤ) (ht : |t| = 1) (fail : ¬ ScaleDrop p t) : False := by
+    have alt (s : ℤ) (hs : |s| = 2 ∨ |s| = 4) : ¬ BothDrop p s := by
+      intro e
+      have cases : s = 2 ∨ s = -2 ∨ s = 4 ∨ s = -4 := by rw [abs_eq_max_neg] at hs; omega
+      rcases cases with rfl|rfl|rfl|rfl
+      · exact h.2.1 e
+      · exact h.2.1 ⟨by simpa using e.2,e.1⟩
+      · exact h.2.2 e
+      · exact h.2.2 ⟨by simpa using e.2,e.1⟩
+    have a := missing_order_local (safe t (.inl ht)) fail
+    have m := following_sign (safe _ (by simp [abs_mul,ht]))
+      (safe _ (by simp [abs_mul,ht])) a (alt _ (by simp [abs_mul,ht]))
+    have z := following_sign (safe _ (by simp [abs_mul,ht]))
+      (safe _ (by simp [abs_mul,ht])) m (alt _ (by simp [abs_mul,ht]))
+    rw [show -(2* -(2*t)) = 4*t by omega] at z
+    exact alternating_cycle a m z
+  exact h.1 ⟨Classical.byContradiction fun e => run 1 (by decide) e,Classical.byContradiction fun e => run (-1) (by decide) e⟩
+
 theorem dyadic_bilateral {p : ℤ → ℕ} (inj : Function.Injective p) (free : FourFree p)
     (early : ∀ i : ℤ, i ≠ 0 → p 0 < p i) {d : ℤ} (hd : d ≠ 0) :
     BothDrop p d ∨ BothDrop p (2*d) ∨ BothDrop p (4*d) := by
-  by_contra! h
-  have run (t : ℤ) (ht : t ≠ 0) (fail : ¬ ScaleDrop p t)
-      (b : ¬ BothDrop p (2*t)) (c : ¬ BothDrop p (4*t)) : False := by
-    have a := missing_order inj free early ht fail
-    have m := following_sign inj free early ht a b
-    have z := following_sign inj free early (by omega) m
-      (by rw [show 2* -(2*t) = -(4*t) by omega]; intro e; exact c ⟨by simpa using e.2,e.1⟩)
-    rw [show -(2* -(2*t)) = 4*t by omega] at z
-    exact alternating_cycle a m z
-  by_cases pos : ScaleDrop p d
-  · refine run (-d) (by omega) (fun neg => h.1 ⟨pos,neg⟩) ?_ ?_
-    · rw [show 2* -d = -(2*d) by omega]
-      exact fun e => h.2.1 ⟨by simpa using e.2,e.1⟩
-    · rw [show 4* -d = -(4*d) by omega]
-      exact fun e => h.2.2 ⟨by simpa using e.2,e.1⟩
-  exact run d hd pos h.2.1 h.2.2
+  let q := fun j : ℤ => p (j*d)
+  have safe (t : ℤ) (ht : |t| = 1 ∨ |t| = 2 ∨ |t| = 4) : GridSafe q t := by
+    have nz : t ≠ 0 := by intro e; simp [e] at ht
+    simpa only [GridSafe,q,mul_assoc] using grid_safe inj free early (mul_ne_zero nz hd)
+  simpa only [BothDrop,ScaleDrop,q,mul_assoc,neg_mul,one_mul] using dyadic_bilateral_local safe
 
 end Erdos195

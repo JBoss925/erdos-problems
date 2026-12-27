@@ -65,6 +65,7 @@ public import Erdos195.MiddleCycle
 public import Erdos195.NineRefined
 public import Erdos195.ScaleCycle
 public import Erdos195.DyadicSharp
+public import Erdos195.ScaleRectangle
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
