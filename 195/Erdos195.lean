@@ -46,6 +46,7 @@ public import Erdos195.MedianTriples
 public import Erdos195.FanningRuns
 public import Erdos195.FirstAligned
 public import Erdos195.ParallelFour
+public import Erdos195.FourBands
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight

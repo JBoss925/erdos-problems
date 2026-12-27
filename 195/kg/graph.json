@@ -1462,6 +1462,7 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/FourBands.lean",
         "195/Erdos195/ParallelFour.lean",
         "195/Erdos195/FirstAligned.lean",
         "195/Erdos195/DenseStride.lean",

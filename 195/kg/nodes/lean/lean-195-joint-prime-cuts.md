@@ -8,6 +8,7 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/FourBands.lean"
   - "195/Erdos195/ParallelFour.lean"
   - "195/Erdos195/FirstAligned.lean"
   - "195/Erdos195/DenseStride.lean"
@@ -632,6 +633,19 @@ the fourth entry before the third. This covers all $k^2$ comparisons.
 
 This strengthens the earlier three-column and varying-stride results.
 The order $1,2,4,3$ itself still avoids monotonicity along each column.
+
+**A finite limit on the four-row argument.**
+For any $n\ge0$ and $L>2n$, the four intervals $jL+[0,n]$,
+$j=0,1,2,3$, have a finite ordering in which the complete rows
+occur in order $1,2,4,3$ and no monotone four-term progression occurs
+(`four_band_model`). This covers all overlaps inside their union,
+including off-diagonal comparisons. Within each row, order even offsets
+before odd ones and recurse after dividing by two. This prevents
+increasing three-term progressions within a row. Since $L>2n$, the
+row indices of any progression themselves form a progression, and
+the row priority prevents monotonicity across four distinct rows.
+This model gives no order of the remaining integers. An obstruction
+must use more than these finite row comparisons.
 
 ## Remaining gap
 
