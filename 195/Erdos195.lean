@@ -69,6 +69,7 @@ public import Erdos195.ScaleRectangle
 public import Erdos195.GridOffsets
 public import Erdos195.OrderedGrid
 public import Erdos195.AllDrops
+public import Erdos195.SharedTriples
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
 public import Erdos195.Eight
