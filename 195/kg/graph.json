@@ -1462,6 +1462,13 @@
         "ultrafilters"
       ],
       "sources": [
+        "195/Erdos195/InfinitePred.lean",
+        "195/Erdos195/BitOrder.lean",
+        "195/Erdos195/InfiniteCut.lean",
+        "195/Erdos195/AdaptiveCut.lean",
+        "195/Erdos195/ThinRay.lean",
+        "195/Erdos195/Remainder.lean",
+        "195/Erdos195/NestedCuts.lean",
         "195/Erdos195/CosetSwitch.lean",
         "195/Erdos195/EdgeEscape.lean",
         "195/Erdos195/ShortThirteen.lean",

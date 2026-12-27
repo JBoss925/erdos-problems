@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **103 nodes**, **495 resolved edges**, **76.36% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **162-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **113,566 LOC**, **1,060 theorems/lemmas** — 711 public, 349 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **169-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **114,545 LOC**, **1,101 theorems/lemmas** — 740 public, 361 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 162 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 169 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -233,8 +233,15 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`ShortThirteen.lean`](Erdos195/ShortThirteen.lean) | 52 | 3 | Short gaps and runs of successful windows |
 | [`RecordEscape.lean`](Erdos195/RecordEscape.lean) | 71 | 2 | Exclusion of 43 triples at outward records |
 | [`PairReflection.lean`](Erdos195/PairReflection.lean) | 132 | 5 | Reflection cycles and forced failures under two-pattern coverage |
-| `Erdos195.lean` | 201 | 0 | Root umbrella module re-exporting all 162 verified submodules |
-| **Total** | **113,566** | **1,060** | **711 public / 349 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`InfinitePred.lean`](Erdos195/InfinitePred.lean) | 124 | 6 | Order-type and within-coset equivalences |
+| [`BitOrder.lean`](Erdos195/BitOrder.lean) | 109 | 5 | Strict binary order and valuation comparisons |
+| [`InfiniteCut.lean`](Erdos195/InfiniteCut.lean) | 118 | 4 | Infinite initial segments with prescribed finite additions |
+| [`AdaptiveCut.lean`](Erdos195/AdaptiveCut.lean) | 191 | 8 | Obstruction to changing the global 3-free order at each cut |
+| [`ThinRay.lean`](Erdos195/ThinRay.lean) | 123 | 4 | Full parity separation and uniqueness of a finite predecessor set on a 3-free ray |
+| [`Remainder.lean`](Erdos195/Remainder.lean) | 173 | 3 | Forced comparisons obstruct 3-free exterior completions |
+| [`NestedCuts.lean`](Erdos195/NestedCuts.lean) | 134 | 11 | Coherent exhaustion with infinite predecessor sets in the limit |
+| `Erdos195.lean` | 208 | 0 | Root umbrella module re-exporting all 169 verified submodules |
+| **Total** | **114,545** | **1,101** | **740 public / 361 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### What unrestricted avoidance would force
 
@@ -790,6 +797,33 @@ points b + r n! (0 ≤ r < 50400) forces different choices at arbitrarily
 late successful steps divisible by n!. This excludes selectors depending
 eventually on the step modulo a uniformly bounded period, even when
 the period depends on the anchor.
+
+**Infinite initial segments and the obstruction to taking limits.**
+The answer is four if and only if every avoiding strict total order on
+the integers has a point with infinitely many predecessors. Equivalently,
+in every two-sided arithmetic progression there must be infinitely many
+such points even when only predecessors in that progression count.
+Both statements are reformulations. Neither is established unconditionally.
+
+There are avoiding orders whose points with finitely many predecessors
+form exactly the set
+$S_n=[-n,n]\cup\{(4^j-1)/3:j\ge 0\}$. Compare the integers $1+3x$
+by their lowest differing bit, putting $S_n$ first with bit 1 preferred
+and its complement second with bit 0 preferred. The sets increase to all
+integers. The orders agree on every earlier $S_n$, yet every point in
+the limiting order has infinitely many predecessors. New points can
+enter before old ones indefinitely. This rules out inferring a listing
+from coherent relative order and exhaustion alone.
+
+**A restriction on completing prefixes.** Every listing has arbitrarily
+late prefixes for which no order on the two exterior rays together
+can both respect the forced comparisons and avoid all monotone triples.
+The exterior rays comprise the integers strictly outside the minimum
+and maximum values already listed. A forced comparison puts $3b-2a$
+before $2b-a$ when $a$ precedes $b$ in the prefix and both later terms
+are unplaced. The result allows a different completion at each cut and
+uses no interior unplaced points. A completion allowing monotone triples
+could still avoid four-term progressions.
 
 For the earlier $11/10$ threshold, the repository also keeps
 [rank-distance](Erdos195/TrailingDistance.lean),

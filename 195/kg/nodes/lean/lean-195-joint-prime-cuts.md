@@ -8,6 +8,13 @@ confidence: high
 author: Codex
 created: 2026-12-23
 sources:
+  - "195/Erdos195/InfinitePred.lean"
+  - "195/Erdos195/BitOrder.lean"
+  - "195/Erdos195/InfiniteCut.lean"
+  - "195/Erdos195/AdaptiveCut.lean"
+  - "195/Erdos195/ThinRay.lean"
+  - "195/Erdos195/Remainder.lean"
+  - "195/Erdos195/NestedCuts.lean"
   - "195/Erdos195/CosetSwitch.lean"
   - "195/Erdos195/EdgeEscape.lean"
   - "195/Erdos195/ShortThirteen.lean"
@@ -868,6 +875,33 @@ points b + r n! (0 ≤ r < 50400) forces different choices at arbitrarily
 late successful steps divisible by n!. This excludes selectors depending
 eventually on the step modulo a uniformly bounded period, even when
 the period depends on the anchor.
+
+**Infinite initial segments and the obstruction to taking limits.**
+The answer is four if and only if every avoiding strict total order on
+the integers has a point with infinitely many predecessors. Equivalently,
+in every two-sided arithmetic progression there must be infinitely many
+such points even when only predecessors in that progression count.
+Both statements are reformulations. Neither is established unconditionally.
+
+There are avoiding orders whose points with finitely many predecessors
+form exactly the set
+$S_n=[-n,n]\cup\{(4^j-1)/3:j\ge 0\}$. Compare the integers $1+3x$
+by their lowest differing bit, putting $S_n$ first with bit 1 preferred
+and its complement second with bit 0 preferred. The sets increase to all
+integers. The orders agree on every earlier $S_n$, yet every point in
+the limiting order has infinitely many predecessors. New points can
+enter before old ones indefinitely. This rules out inferring a listing
+from coherent relative order and exhaustion alone.
+
+**A restriction on completing prefixes.** Every listing has arbitrarily
+late prefixes for which no order on the two exterior rays together
+can both respect the forced comparisons and avoid all monotone triples.
+The exterior rays comprise the integers strictly outside the minimum
+and maximum values already listed. A forced comparison puts $3b-2a$
+before $2b-a$ when $a$ precedes $b$ in the prefix and both later terms
+are unplaced. The result allows a different completion at each cut and
+uses no interior unplaced points. A completion allowing monotone triples
+could still avoid four-term progressions.
 
 ## Remaining gap
 

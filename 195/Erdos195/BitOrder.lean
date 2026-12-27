@@ -82,4 +82,28 @@ theorem lt2IntColex_of_dvd {x y : ℤ} (hx : x ≠ 0)
   rw [Int.zero_ediv] at ne ⊢
   omega
 
+/-- Moving closer to −1 in the binary tree moves earlier in colex order. -/
+theorem lt2IntColex_toward_neg_one {x y : ℤ} (hx : x+1 ≠ 0)
+    (hy : (2:ℤ)^(padicValInt 2 (x+1) + 1) ∣ y+1) : lt2IntColex y x := by
+  let n := padicValInt 2 (x+1)
+  have dx : (2 : ℤ)^n ∣ x+1 := padicValInt_dvd (p := 2) _
+  have dy : (2 : ℤ)^n ∣ y+1 := (pow_dvd_pow (2 : ℤ) (Nat.le_succ n)).trans hy
+  apply dual_of_digit (n := n) (by simpa using dvd_sub dy dx)
+  have eq : digit (-1) n = digit y n :=
+    (digit_eq (by simpa using dy)).mpr (by simpa using hy)
+  have ne : digit (-1) n ≠ digit x n := by
+    intro e
+    have bad : (2 : ℤ)^(n+1) ∣ x+1 := by simpa using (digit_eq (by simpa using dx)).mp e
+    have := (padicValInt_dvd_iff (p := 2) (n+1) (x+1)).mp bad
+    unfold n at this
+    omega
+  have one : digit (-1) n = 1 := by
+    have pos : 0 < (2 : ℤ)^n := by positivity
+    unfold digit
+    rw [show (-1 : ℤ)/2^n = -1 from (Int.ediv_eq_iff_of_pos pos).mpr (by constructor <;> omega)]
+    decide
+  rw [one] at eq ne
+  unfold digit at eq ne ⊢
+  omega
+
 end Erdos195
