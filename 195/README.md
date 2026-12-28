@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **105 nodes**, **505 resolved edges**, **76.24% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **195-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **117,753 LOC**, **1,214 theorems/lemmas** — 807 public, 407 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **199-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **118,089 LOC**, **1,223 theorems/lemmas** — 816 public, 407 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 195 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 199 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -263,11 +263,15 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`ExactVote.lean`](Erdos195/ExactVote.lean) | 168 | 6 | Exact progression voting and an obstruction for mixed electorates with translated shell tails |
 | [`ReverseChild.lean`](Erdos195/ReverseChild.lean) | 156 | 6 | Unrestricted missing odd blocks and jumps between consecutive even markers |
 | [`BeyondShell.lean`](Erdos195/BeyondShell.lean) | 144 | 6 | Uniqueness of parity symmetry and complementary voters agreeing on any finite window |
-| [`RadialPair.lean`](Erdos195/RadialPair.lean) | 182 | 5 | Two listings with identical radial cuts and opposite directions of every bad middle step |
+| [`RadialPair.lean`](Erdos195/RadialPair.lean) | 216 | 6 | Two listings with identical radial cuts and opposite directions of every bad middle step |
 | [`BlockCross.lean`](Erdos195/BlockCross.lean) | 86 | 3 | Overlapping odd records force a common crossing beyond four times the initial record |
 | [`BlockOverlap.lean`](Erdos195/BlockOverlap.lean) | 66 | 2 | One crossing delays all missing blocks along a finite chain |
-| `Erdos195.lean` | 234 | 0 | Root umbrella module re-exporting all 195 verified submodules |
-| **Total** | **117,753** | **1,214** | **807 public / 407 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`BandForce.lean`](Erdos195/BandForce.lean) | 87 | 3 | A single positive cut forces linearly many disagreement gaps |
+| [`BandTriple.lean`](Erdos195/BandTriple.lean) | 75 | 2 | Eight-point grids force monotone triples inside a band |
+| [`BandInteraction.lean`](Erdos195/BandInteraction.lean) | 65 | 2 | Two inward progressions and one outward progression force dissent for either digit priority |
+| [`NoRadialMerge.lean`](Erdos195/NoRadialMerge.lean) | 71 | 1 | Arbitrarily distant unanimous comparisons must be reversed |
+| `Erdos195.lean` | 238 | 0 | Root umbrella module re-exporting all 199 verified submodules |
+| **Total** | **118,089** | **1,223** | **816 public / 407 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### Alternative approaches
 
@@ -300,6 +304,11 @@ copy of $(1,5,9,13)$, so it does not settle the problem.
 sets of integers at each positive power of five. In the first, every
 monotone 4-AP moves inward in absolute value at its middle step. In the
 second every such step moves outward. Each listing contains a 4-AP.
+[The merge obstruction](Erdos195/NoRadialMerge.lean) shows that every
+avoiding listing must reverse unanimous comparisons arbitrarily far
+out on the positive ray. Its proof combines two inward progressions
+with an outward one. Even a merge that keeps only the common cuts
+must allow internal monotone triples on prescribed eight-point grids.
 
 ### What unrestricted avoidance would force
 

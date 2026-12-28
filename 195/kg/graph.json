@@ -1767,6 +1767,10 @@
         "reflection"
       ],
       "sources": [
+        "195/Erdos195/BandForce.lean",
+        "195/Erdos195/BandTriple.lean",
+        "195/Erdos195/BandInteraction.lean",
+        "195/Erdos195/NoRadialMerge.lean",
         "195/Erdos195/RadialPair.lean",
         "195/Erdos195/BlockCross.lean",
         "195/Erdos195/BlockOverlap.lean",

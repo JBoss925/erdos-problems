@@ -8,6 +8,10 @@ confidence: high
 author: Codex
 created: 2026-12-27
 sources:
+  - "195/Erdos195/BandForce.lean"
+  - "195/Erdos195/BandTriple.lean"
+  - "195/Erdos195/BandInteraction.lean"
+  - "195/Erdos195/NoRadialMerge.lean"
   - "195/Erdos195/RadialPair.lean"
   - "195/Erdos195/BlockCross.lean"
   - "195/Erdos195/BlockOverlap.lean"
@@ -225,10 +229,33 @@ step increases magnitude. One example is 0,4,8,12. Thus the two
 listings share every complete band prefix and no exact signed 4-AP.
 This supplies two voters only and gives no near-unanimous vote.
 
+## Mixing directions at a boundary
+
+**Proved.** For the radial pair above, any listing preserving all
+unanimous comparisons beyond some positive threshold has a monotone
+4-AP. The proof only needs comparisons among positive values.
+
+Write i for t+i·d on a grid with positive odd stride d. Suppose 0
+precedes 3 and 6 precedes 9 by the cuts. If the four inward comparisons
+7 before 6, 5 before 4, 7 before 5 and 3 before 1 all hold, avoiding
+7654 requires 5 before 6 and avoiding 7531 requires 3 before 5.
+This completes 0369. In a band [B,C), choose 7d ≤ C−B ≤ 9d−4
+and d ≥ 4. One of the four starts B−4 through B−1 realizes both
+prescribed low digit preferences at index 7. Each of the four inward
+comparisons then agrees with both voters, regardless of those preferences.
+The proof works with just the relevant parts of the two cuts.
+
+A separate twelve-point argument forces at least floor(B/35) distinct
+disagreement gaps at a single positive cut B congruent to 1 modulo 4
+for the zero priorities. Also, complete cuts at B/5 and B force a
+monotone triple among 6h through 13h in steps of h whenever
+5|h| < B ≤ 6|h|. These triple and disagreement requirements have
+not been shown incompatible.
+
 ## Open branches
 
-Can inward comparisons force a forbidden crossing in an outward chain?
-The countermodel shows why record propagation by itself does not suffice.
+Can a listing keep the common radial cuts while reversing infinitely
+many unanimous comparisons and allowing the required internal triples?
 
 1. Can the shell order be replaced by one that allows many short changes
    of parity preference while still confining every bad length to assigned
