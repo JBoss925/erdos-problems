@@ -104,6 +104,10 @@ public import Erdos195.RouteComparison
 public import Erdos195.DisjointSteps
 public import Erdos195.Fusion
 public import Erdos195.ShellFusion
+public import Erdos195.Consensus
+public import Erdos195.ShellVote
+public import Erdos195.ChildReflection
+public import Erdos195.TripleBudget
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
