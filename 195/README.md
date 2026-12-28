@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **105 nodes**, **505 resolved edges**, **76.24% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **189-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **116,945 LOC**, **1,186 theorems/lemmas** — 783 public, 403 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **192-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **117,416 LOC**, **1,204 theorems/lemmas** — 798 public, 406 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 189 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 192 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -260,8 +260,11 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`TripleBudget.lean`](Erdos195/TripleBudget.lean) | 171 | 5 | Arbitrary deadlines force triples in disjoint intervals |
 | [`ChildReflection.lean`](Erdos195/ChildReflection.lean) | 156 | 5 | Reflection bounds child symmetry and forces triples of step 2 modulo 4 |
 | [`ReflectionVote.lean`](Erdos195/ReflectionVote.lean) | 56 | 2 | Transfer reflection and synchronize triple centers across voters |
-| `Erdos195.lean` | 228 | 0 | Root umbrella module re-exporting all 189 verified submodules |
-| **Total** | **116,945** | **1,186** | **783 public / 403 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`ExactVote.lean`](Erdos195/ExactVote.lean) | 168 | 6 | Exact progression voting and an obstruction for mixed electorates with translated shell tails |
+| [`ReverseChild.lean`](Erdos195/ReverseChild.lean) | 156 | 6 | Unrestricted missing odd blocks and jumps between consecutive even markers |
+| [`BeyondShell.lean`](Erdos195/BeyondShell.lean) | 144 | 6 | Uniqueness of parity symmetry and complementary voters agreeing on any finite window |
+| `Erdos195.lean` | 231 | 0 | Root umbrella module re-exporting all 192 verified submodules |
+| **Total** | **117,416** | **1,204** | **798 public / 406 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### Alternative approaches
 
@@ -278,6 +281,12 @@ The shell family cannot supply these voters. In a general vote with three
 reflecting voters, at least three voters must share a triple with a center
 arbitrarily late in every listing. The fourth comparison remains open.
 
+It suffices to separate exact signed progressions. Complementary voters
+can agree unanimously on any one prescribed finite window, with ranks
+of zero growing without bound. Four translated shell tails among five
+voters already force a monotone 4-AP in any four-of-five consensus,
+regardless of complementarity.
+
 [Three changes of setting](kg/nodes/lean/lean-195-alternative-routes.md)
 compares the finite-field construction, a summable-mass reformulation
 and a doubling-invariant queue. The queue lists every integer and blocks
@@ -285,6 +294,12 @@ all progressions crossing 2-adic valuation classes. It admits a signed
 copy of $(1,5,9,13)$, so it does not settle the problem.
 
 ### What unrestricted avoidance would force
+
+**Missing blocks or jumps.** [The odd block theorem](Erdos195/ReverseChild.lean)
+applies without reflection. At arbitrarily late consecutive even entries,
+a long block of odds is still missing at the first entry. Either the block
+lies deep inside the span of earlier odds or a new odd value extends the
+right edge by an arbitrarily large amount before the second even entry.
 
 **One cut and stride across multiple prime moduli.** Assume a listing
 $f$ avoids monotone 4-APs. [`joint_prime_cuts`](Erdos195/JointPrimeCuts.lean)

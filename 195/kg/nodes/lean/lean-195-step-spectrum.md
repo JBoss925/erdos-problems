@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-27
 sources:
+  - "195/Erdos195/ExactVote.lean"
+  - "195/Erdos195/ReverseChild.lean"
+  - "195/Erdos195/BeyondShell.lean"
   - "195/Erdos195/Consensus.lean"
   - "195/Erdos195/ShellVote.lean"
   - "195/Erdos195/TripleBudget.lean"
@@ -157,7 +160,42 @@ meet every triple span, even when marks may lie between terms. This
 rules out the fusion threshold for families admitting that bound when
 short bad lengths are absent. Compactness gives no explicit interval sizes.
 
+## Exact votes and unrestricted reversal consequences
+
+**Finite construction.** For each finite W, infinitely many distinct
+listings with disjoint bad lengths agree on all comparisons in W.
+Translate the listings to remove parity symmetry about zero, then
+select a common restriction by the infinite pigeonhole principle.
+The ranks of zero strictly increase. The family depends on W.
+
+**Global obstruction.** It suffices for no two voters to share the
+same start and signed step of a monotone 4-AP. Even this weaker
+separation fails for four translated shell tails among five voters
+agreeing four to one on every pair. A far bracket y, x, y+2 fixes the
+order in the next band. With a = 1−(y mod 2), each supporting shell
+tail orders a, y, 2y−a, 3y−2a identically. Of s such tails at least
+s−2k support this progression when each comparison has at most k
+dissenters. If s > 3k the vote contains the progression regardless
+of complementarity. Only eventual comparisons on the positive ray
+are required.
+
+**Removing reflection.** At a reflected even cut with odd extremes
+b±d oriented in rank order, avoidance forces b+5d before b+3d.
+The unrestricted proof replaces those extremes with a large odd
+record v and all odd anchors u in [−N,N]. Each 3v−2u precedes 2v−u.
+Immediately before the first odd value exceeding 3v−2N−1, the whole
+odd block [2v−N,2v+N] is still missing. At the preceding even marker
+either an earlier odd has reached 5v/2 or that first crossing extends
+the previous right edge by at least v/3 before the next even marker.
+Here v > 12N+12 and the preceding marker can be arbitrarily late.
+
 ## Open branches
+
+Can these missing blocks be nested across successive records so that
+a forced crossing lands inside a still missing block? The current
+proof allows both deep holes and large jumps indefinitely.
+
+
 
 1. Can the shell order be replaced by one that allows many short changes
    of parity preference while still confining every bad length to assigned
