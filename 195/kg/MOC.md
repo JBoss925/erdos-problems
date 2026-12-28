@@ -4,9 +4,9 @@
 
 ## Graph Overview
 
-- **Nodes:** 104
-- **Edges:** 500 (500 resolved, 0 dangling)
-- **Cross-Domain Bridges:** 382 (bridge ratio: 76.40%)
+- **Nodes:** 105
+- **Edges:** 505 (505 resolved, 0 dangling)
+- **Cross-Domain Bridges:** 385 (bridge ratio: 76.24%)
 
 ### Domain Distribution
 
@@ -23,7 +23,7 @@
 | `topology` | 1 |
 | `probability` | 5 |
 | `computation` | 13 |
-| `lean` | 13 |
+| `lean` | 14 |
 
 ## Nodes by Domain
 
@@ -34,7 +34,7 @@
 - [[chaotic-orders-abj-hirose-saito-karolyi-komjath]] — Chaotic Orderings and Well-Orderings: Ardal–Brown–Jungić (2011), Károlyi–Komjáth (2017), and Hirose–Saito (2025) (`theorem`, *proven*, in:6 out:4)
 - [[degs-1977-classical-foundations]] — Odda (1975) and Davis–Entringer–Graham–Simmons (1977): Foundations of Monotone AP Avoidance (`paper`, *proven*, in:4 out:4)
 - [[erdos-195-bottleneck-synthesis]] — Synthesis: The Exact Mathematical Bottlenecks Separating k = 3 from k = 4 on Z (Dec 2026) (`hypothesis`, *open*, in:0 out:7)
-- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:64 out:0)
+- [[erdos-195-problem]] — Erdős Problem #195: Longest Guaranteed Monotone AP in Permutations of Z (`problem`, *open*, in:65 out:0)
 - [[erdos-195-status-and-formalization]] — Erdős Problem #195: Live Open Status, Formal Conjectures Lean 4 Specification, and Companion #196 (`paper`, *open*, in:3 out:5)
 - [[feingold-2026-automatic-orders-and-ho-obstructions]] — Feingold (Dec 2026): All-Stages Ho Non-Extendability, Two-Level Parity-Trie Dichotomy, DRAT Automatic Order Exclusions, and P_109 (`obstruction`, *proven*, in:6 out:4)
 - [[flag-sign-pincer-fork3-exact-rational-34708]] — Outward Sign-Pincer 6-AP, Union-Tail Fork-3, and Exact Rational Q-Certificate (3.4708) (`experiment`, *proven*, in:2 out:5)
@@ -47,7 +47,7 @@
 - [[rainbow-ordered-4ap-block-dichotomy]] — Block-Partition Dichotomy: Kelley–Meka / Green–Tao Internal Bounds vs. Ordered Rainbow 4-APs (`hypothesis`, *open*, in:4 out:3)
 - [[roma-shem-2026-balanced-sign-shape-reduction]] — Roma-Shem (Late 2026, Lean 4): Elimination of All Non-Balanced 4-AP Shapes (Theorems A', A'') and Lag Ratio 2 Impossibility (Theorem C) (`theorem`, *formalized*, in:12 out:5)
 - [[rosales-2026-safe-completion-obstructions]] — Rosales (Dec 2026): Extremum Trap, Alternating 2-Adic Orders, and Parity-Block Reflection Obstruction on Z (`obstruction`, *proven*, in:11 out:4)
-- [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`hypothesis`, *conjectured*, in:7 out:4)
+- [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`hypothesis`, *conjectured*, in:8 out:4)
 - [[thompson-2026-finitely-many-starts]] — Thompson (Sep 2026, arXiv:2609.13350): Avoiding 4-APs on Z from Any Finite Set of Starts via Finite Prerequisite Closure (`theorem`, *proven*, in:4 out:4)
 
 ### `automata-logic` (6)
@@ -106,19 +106,20 @@
 - [[geom-balanced-22-shear-ho-deadlock-and-lopez-seams]] — Balanced (2+2) Crossing-Rectangle Deadlock of Twin Ho Rays, Bounded-Horizon Lopez Seam Obstruction, and 2D Mirsky/Zarankiewicz Diagnostics (`experiment`, *proven*, in:1 out:9)
 - [[geom-grid-class-obstruction]] — Geometric Grid Classes & Monotone Curve Decompositions of 4-AP-Free Bijections (`bridge`, *open*, in:3 out:4)
 
-### `lean` (13)
+### `lean` (14)
 
-- [[lean-195-alternative-routes]] — Three changes of setting for Erdős 195 (`lean-module`, *formalized*, in:0 out:5)
+- [[lean-195-alternative-routes]] — Three changes of setting for Erdős 195 (`lean-module`, *formalized*, in:1 out:5)
 - [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean-module`, *formalized*, in:2 out:5)
 - [[lean-195-continuous]] — Lean 4 Formalization: Continuous Erdős #195 — Bit-Flip Involution (0 monotone 5-APs), Staggered (4,2) Polarity Shells (k_cont^ae <= 4) & Universal Mixed-Radix 4-AP Theorem (k_cont^mixed-radix = 4) (`lean-module`, *formalized*, in:0 out:6)
 - [[lean-195-flag-barriers]] — Lean 4 Formalization: Single-Cut 2-Adic Escape Barrier, Outward Sign-Pincer 6-AP (3/2), Finitary Atom-Annihilation & 5-Line 3-Band Twin-Ray No-Go (`lean-module`, *formalized*, in:0 out:5)
 - [[lean-195-forced-digraph]] — Lean 4 Formalization: Forced-Precedence Digraph D(P_n), Acyclicity, Pincer 2-Cycle & Ancestor-Cone Bound (`lean-module`, *formalized*, in:5 out:4)
-- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean-module`, *formalized*, in:1 out:4)
+- [[lean-195-joint-prime-cuts]] — Shared factor-four cuts for finite families of primes (`lean-module`, *formalized*, in:2 out:4)
 - [[lean-195-joint23-sharp-ratio]] — Lean 4 Formalization: Branch-Free C < 15/7 Bounded-Ratio Proof, Joint (2,3)-Scale Rigidity (x < -4x), 2/3-Contraction & Halo Reach (`lean-module`, *formalized*, in:0 out:3)
 - [[lean-195-langlands-bridges]] — Lean 4 Formalization: Coset-Bias Contraction, Mirsky Layers, 2-adic/3-adic Triangles & Scale-Invariant 3x<2x Rigidity (`lean-module`, *formalized*, in:5 out:5)
 - [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean-module`, *formalized*, in:2 out:6)
 - [[lean-195-phase2-discoveries]] — Lean 4 Formalization: Convex-Hull Localization, D^(∞) Closure, 2-Adic Twin Rays, Ho Deadlocks, Coset-Averaged limsup & Zero-Loss Fourier Contraction (`lean-module`, *formalized*, in:1 out:10)
 - [[lean-195-scaffold]] — Lean 4 Formalization Scaffold, Verbatim DeepMind Statement, and {3, 4} Bracket for Erdős #195 (`lean-module`, *formalized*, in:5 out:5)
+- [[lean-195-step-spectrum]] — Disjoint bad lengths, reflection costs and the failure of shell fusion (`lean-module`, *formalized*, in:0 out:5)
 - [[lean-195-two-ray]] — Lean 4 Formalization: Márquez Two-Ray Equivalence (three_iff_no_cross), Twin-Ray Sufficiency & Gap-Collapse (`lean-module`, *formalized*, in:2 out:4)
 - [[lean-195-wave-theorems]] — Lean 4 Formalization: Gabor Sideband Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, ForcedInf Horn Closure, Sharp rho* = 2 Continuous 3-AP Theorem, Permuton Bound & Connected-Torus Crossover (`lean-module`, *formalized*, in:0 out:10)
 
@@ -129,7 +130,7 @@
 - [[geom-wsw-tail-escape-nogo-and-annulus-condensation]] — Doubly-Infinite (omega*+omega) Tail-Escape No-Go, Two-Sided Completion Trap, and Spontaneous Alternating-Annulus Condensation (`experiment`, *proven*, in:0 out:5)
 - [[kpt-fraisse-ordered-additive-ramsey]] — Fraisse Limits, KPT Correspondence, and Omitting-Types Model Theory for 4-AP-Free Orders (`bridge`, *open*, in:5 out:4)
 - [[order-type-hierarchy-hirose-saito]] — Order-Type Hierarchy for AP-Free Linear Orders on Z (Hirose-Saito & Hausdorff Rank Ladder) (`bridge`, *proven*, in:7 out:6)
-- [[order-type-omega-compactness-gap]] — Compactness vs. Order-Type ω Separation and the Sign-Crossing Obstruction on Z (`obstruction`, *proven*, in:5 out:5)
+- [[order-type-omega-compactness-gap]] — Compactness vs. Order-Type ω Separation and the Sign-Crossing Obstruction on Z (`obstruction`, *proven*, in:6 out:5)
 - [[poset-dimension-erdos-szekeres-4ap]] — 2-Dimensional Permutation Posets, Mirsky-Dilworth Rank Layers, and Additive Erdos-Szekeres (`bridge`, *open*, in:4 out:4)
 
 ### `p-adic` (7)
@@ -287,7 +288,7 @@
 - [[sat-smt-transducer-and-window-synthesis]] — Dual SAT/SMT/CP-SAT Architecture: Precedence-Encoded Rank Refutation & Transducer Synthesis (`computation`, *experimental*)
 - [[scale-invariant-affine-semigroup-orders]] — Scale-Invariant and Self-Similar Omega-Orders under the Affine Semigroup Aff+(Z) (`additive-combinatorics`, *conjectured*)
 
-### `lean-module` (13)
+### `lean-module` (14)
 
 - [[lean-195-alternative-routes]] — Three changes of setting for Erdős 195 (`lean`, *formalized*)
 - [[lean-195-bounded-ratio-base3]] — Lean 4 Formalization: Bounded-Ratio Obstructions (C<2, C<5/3), 2-Scale Non-Automaticity, Base-3 Cantor Trap & Coset-Barrier No-Go (`lean`, *formalized*)
@@ -300,6 +301,7 @@
 - [[lean-195-obstructions]] — Lean 4 Formalization: Sikora Measure No-Go, Rosales Thms 1 & 3, 3-AP-Free Parity Separation, Van der Waerden & Automatic Pumping Bound (`lean`, *formalized*)
 - [[lean-195-phase2-discoveries]] — Lean 4 Formalization: Convex-Hull Localization, D^(∞) Closure, 2-Adic Twin Rays, Ho Deadlocks, Coset-Averaged limsup & Zero-Loss Fourier Contraction (`lean`, *formalized*)
 - [[lean-195-scaffold]] — Lean 4 Formalization Scaffold, Verbatim DeepMind Statement, and {3, 4} Bracket for Erdős #195 (`lean`, *formalized*)
+- [[lean-195-step-spectrum]] — Disjoint bad lengths, reflection costs and the failure of shell fusion (`lean`, *formalized*)
 - [[lean-195-two-ray]] — Lean 4 Formalization: Márquez Two-Ray Equivalence (three_iff_no_cross), Twin-Ray Sufficiency & Gap-Collapse (`lean`, *formalized*)
 - [[lean-195-wave-theorems]] — Lean 4 Formalization: Gabor Sideband Lifting, Domain-Wall Collision Dichotomy, 2-Adic Reverse-Monotonicity, ForcedInf Horn Closure, Sharp rho* = 2 Continuous 3-AP Theorem, Permuton Bound & Connected-Torus Crossover (`lean`, *formalized*)
 
@@ -532,6 +534,9 @@
 | [[lean-195-scaffold]] | `formalizes` | [[erdos-195-status-and-formalization]] | `lean` → `additive-combinatorics` | Reproduces DeepMind FormalConjectures List.IsAPOfLengthWith, List.IsAPOfLength, HasMonotoneAP, and sSup predicate rfl-identically in Lean v4.35.0 |
 | [[lean-195-scaffold]] | `formalizes` | [[marquez-2026-two-ray-no-cross]] | `lean` → `additive-combinatorics` | Formalizes FourFree, Nat.nth injective ranking compression (three_iff), and Márquez's Ray / Clean / Ahead / NoCross definitions with the necessity direction twoRay_of_fourFree |
 | [[lean-195-scaffold]] | `formalizes` | [[martini-2026-rank-growth-bounds]] | `lean` → `additive-combinatorics` | Formalizes Martini's rank-growth function rankGrowth f r = max_{x in [-r, r]} f.symm x together with monotonicity and the baseline pigeonhole bound 2*r <= rankGrowth f r |
+| [[lean-195-step-spectrum]] | `bridges` | [[erdos-195-problem]] | `lean` → `additive-combinatorics` | Local budget criterion for a counterexample |
+| [[lean-195-step-spectrum]] | `bridges` | [[order-type-omega-compactness-gap]] | `lean` → `order-theory` | Independent translations and compression still fail for shells |
+| [[lean-195-step-spectrum]] | `bridges` | [[scale-invariant-affine-semigroup-orders]] | `lean` → `additive-combinatorics` | Rank cost of reflection under doubling |
 | [[lean-195-two-ray]] | `formalizes` | [[erdos-195-problem]] | `lean` → `additive-combinatorics` | Machine-verifies exact two-ray and bounded-rank reformulations of Erdos195Answer 3 |
 | [[lean-195-two-ray]] | `formalizes` | [[marquez-2026-two-ray-no-cross]] | `lean` → `additive-combinatorics` | Completes sufficiency direction and full erdos195Answer_three_iff_noCross plus noCross_self_iff and twinRay_sufficiency in Lean 4 |
 | [[lean-195-two-ray]] | `formalizes` | [[skolemized-pi01-rank-trees]] | `lean` → `automata-logic` | Formalizes exists_equiv_order_iso_le_of_injective, gap_collapse_rankGrowth, and rankGrowth_le_iff_exists_injective_rank in Lean 4 |

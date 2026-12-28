@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "stats": {
-    "node_count": 104,
-    "edge_count": 500,
-    "resolved_edge_count": 500,
+    "node_count": 105,
+    "edge_count": 505,
+    "resolved_edge_count": 505,
     "dangling_edge_count": 0,
-    "cross_domain_edge_count": 382,
-    "cross_domain_bridge_ratio": 0.764,
+    "cross_domain_edge_count": 385,
+    "cross_domain_bridge_ratio": 0.7624,
     "by_type": {
       "bridge": 23,
       "concept": 4,
       "construction": 3,
       "experiment": 26,
       "hypothesis": 8,
-      "lean-module": 13,
+      "lean-module": 14,
       "obstruction": 6,
       "paper": 4,
       "problem": 1,
@@ -26,7 +26,7 @@
       "dynamics": 13,
       "game-theory": 5,
       "geometry": 4,
-      "lean": 13,
+      "lean": 14,
       "order-theory": 7,
       "p-adic": 7,
       "probability": 5,
@@ -36,15 +36,15 @@
     "by_status": {
       "conjectured": 2,
       "experimental": 16,
-      "formalized": 18,
+      "formalized": 19,
       "open": 28,
       "proven": 40
     },
     "by_rel": {
       "analogous_to": 76,
-      "bridges": 166,
+      "bridges": 169,
       "contradicts": 5,
-      "depends_on": 74,
+      "depends_on": 76,
       "formalizes": 55,
       "implies": 33,
       "inspired_by": 22,
@@ -568,7 +568,7 @@
         "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean"
       ],
       "out_degree": 0,
-      "in_degree": 64
+      "in_degree": 65
     },
     {
       "id": "erdos-195-status-and-formalization",
@@ -1368,7 +1368,7 @@
         "https://arxiv.org/abs/2608.12604"
       ],
       "out_degree": 5,
-      "in_degree": 0
+      "in_degree": 1
     },
     {
       "id": "lean-195-bounded-ratio-base3",
@@ -1617,7 +1617,7 @@
         "195/Erdos195/Annulus.lean"
       ],
       "out_degree": 4,
-      "in_degree": 1
+      "in_degree": 2
     },
     {
       "id": "lean-195-joint23-sharp-ratio",
@@ -1748,6 +1748,39 @@
       ],
       "out_degree": 5,
       "in_degree": 5
+    },
+    {
+      "id": "lean-195-step-spectrum",
+      "title": "Disjoint bad lengths, reflection costs and the failure of shell fusion",
+      "type": "lean-module",
+      "domain": "lean",
+      "status": "formalized",
+      "confidence": "high",
+      "author": "Codex",
+      "created": "2026-12-27",
+      "rel_path": "lean/lean-195-step-spectrum.md",
+      "tags": [
+        "erdos-195",
+        "construction",
+        "valuation",
+        "deadlines",
+        "reflection"
+      ],
+      "sources": [
+        "195/Erdos195/DyadicShell.lean",
+        "195/Erdos195/ShellOrder.lean",
+        "195/Erdos195/StepSpectrum.lean",
+        "195/Erdos195/ShellAnnulus.lean",
+        "195/Erdos195/DisjointSteps.lean",
+        "195/Erdos195/RouteComparison.lean",
+        "195/Erdos195/Fusion.lean",
+        "195/Erdos195/ShellFusion.lean",
+        "195/Erdos195/ExtraPair.lean",
+        "195/Erdos195/ReflectionCost.lean",
+        "195/lab/geom_order/variation.md"
+      ],
+      "out_degree": 5,
+      "in_degree": 0
     },
     {
       "id": "lean-195-two-ray",
@@ -2021,7 +2054,7 @@
         "Boon Suan Ho, 'A 4AP-free permutation of the positive integers', arXiv:2609.12780 (Sep 2026)"
       ],
       "out_degree": 5,
-      "in_degree": 5
+      "in_degree": 6
     },
     {
       "id": "padic-3adic-selective-kill-schreier-and-tail-obstruction",
@@ -2612,7 +2645,7 @@
         "https://arxiv.org/abs/2211.04451"
       ],
       "out_degree": 4,
-      "in_degree": 7
+      "in_degree": 8
     },
     {
       "id": "schreier-graph-automata-group-traversals",
@@ -4981,6 +5014,41 @@
       "dst": "martini-2026-rank-growth-bounds",
       "rel": "formalizes",
       "note": "Formalizes Martini's rank-growth function rankGrowth f r = max_{x in [-r, r]} f.symm x together with monotonicity and the baseline pigeonhole bound 2*r <= rankGrowth f r",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-step-spectrum",
+      "dst": "erdos-195-problem",
+      "rel": "bridges",
+      "note": "Local budget criterion for a counterexample",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-step-spectrum",
+      "dst": "lean-195-alternative-routes",
+      "rel": "depends_on",
+      "note": "Tests the mass, feedback and digit constructions together",
+      "cross_domain": false
+    },
+    {
+      "src": "lean-195-step-spectrum",
+      "dst": "lean-195-joint-prime-cuts",
+      "rel": "depends_on",
+      "note": "Uses the earlier finite-window theorem",
+      "cross_domain": false
+    },
+    {
+      "src": "lean-195-step-spectrum",
+      "dst": "order-type-omega-compactness-gap",
+      "rel": "bridges",
+      "note": "Independent translations and compression still fail for shells",
+      "cross_domain": true
+    },
+    {
+      "src": "lean-195-step-spectrum",
+      "dst": "scale-invariant-affine-semigroup-orders",
+      "rel": "bridges",
+      "note": "Rank cost of reflection under doubling",
       "cross_domain": true
     },
     {
