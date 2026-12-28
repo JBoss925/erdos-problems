@@ -8,6 +8,9 @@ confidence: high
 author: Codex
 created: 2026-12-27
 sources:
+  - "195/Erdos195/RadialPair.lean"
+  - "195/Erdos195/BlockCross.lean"
+  - "195/Erdos195/BlockOverlap.lean"
   - "195/Erdos195/ExactVote.lean"
   - "195/Erdos195/ReverseChild.lean"
   - "195/Erdos195/BeyondShell.lean"
@@ -189,13 +192,43 @@ either an earlier odd has reached 5v/2 or that first crossing extends
 the previous right edge by at least v/3 before the next even marker.
 Here v > 12N+12 and the preceding marker can be arbitrarily late.
 
+## Synchronization and its limit
+
+**Proved.** Write p for rank. Outward closure means that for |x| < |y|,
+if 2x−y precedes x and x precedes y, then 2y−x precedes y. Avoidance
+implies this condition. The following two results use only this condition.
+
+* At a sufficiently late positive odd record v among odds, one odd z
+  within 2N of 3v precedes the entire odd block within N of 2v. Every
+  odd record w with |2w−3v| ≤ N satisfies 4v < 2z−w and
+  p(w) < p(2z−w) < p(z). The set of such w may be empty.
+* Take positive outward records xᵢ with radii Dᵢ < xᵢ such that all
+  anchors of magnitude at most Dᵢ precede xᵢ. When
+  2Dᵢ + |3xᵢ−2xᵢ₊₁| ≤ Dᵢ₊₁, the map y ↦ 2y−xᵢ transfers the block
+  centered at 2xᵢ into the next one and decreases rank. At the first
+  crossing w of 3xₙ−2Dₙ every point y of block i satisfies
+  p(w) + (n−i) < p(y).
+
+**Countermodel to a proof using only outward closure.** Order the bands
+cut out by |x| < 5, 25, 125, … from small to large. Within each band
+visit larger magnitudes first, breaking ties by value. Every monotone
+4-AP stays in one band and its middle step decreases magnitude. Indeed,
+if the middle step enters a new band, the fourth term cannot escape
+that band by the factor-five bound and its magnitude would force it
+before the third. This listing satisfies outward closure, hence both
+synchronization results, yet contains 4,3,2,1 in order.
+
+The second listing uses the same bands and orders each by the first
+differing centered binary digit. A monotone triple cannot stay in a
+band. Every monotone 4-AP therefore crosses a boundary and its middle
+step increases magnitude. One example is 0,4,8,12. Thus the two
+listings share every complete band prefix and no exact signed 4-AP.
+This supplies two voters only and gives no near-unanimous vote.
+
 ## Open branches
 
-Can these missing blocks be nested across successive records so that
-a forced crossing lands inside a still missing block? The current
-proof allows both deep holes and large jumps indefinitely.
-
-
+Can inward comparisons force a forbidden crossing in an outward chain?
+The countermodel shows why record propagation by itself does not suffice.
 
 1. Can the shell order be replaced by one that allows many short changes
    of parity preference while still confining every bad length to assigned

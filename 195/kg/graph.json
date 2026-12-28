@@ -1767,6 +1767,9 @@
         "reflection"
       ],
       "sources": [
+        "195/Erdos195/RadialPair.lean",
+        "195/Erdos195/BlockCross.lean",
+        "195/Erdos195/BlockOverlap.lean",
         "195/Erdos195/ExactVote.lean",
         "195/Erdos195/ReverseChild.lean",
         "195/Erdos195/BeyondShell.lean",

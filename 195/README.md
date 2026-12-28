@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **105 nodes**, **505 resolved edges**, **76.24% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **192-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **117,416 LOC**, **1,204 theorems/lemmas** — 798 public, 406 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **195-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **117,753 LOC**, **1,214 theorems/lemmas** — 807 public, 407 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 192 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 195 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -263,8 +263,11 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`ExactVote.lean`](Erdos195/ExactVote.lean) | 168 | 6 | Exact progression voting and an obstruction for mixed electorates with translated shell tails |
 | [`ReverseChild.lean`](Erdos195/ReverseChild.lean) | 156 | 6 | Unrestricted missing odd blocks and jumps between consecutive even markers |
 | [`BeyondShell.lean`](Erdos195/BeyondShell.lean) | 144 | 6 | Uniqueness of parity symmetry and complementary voters agreeing on any finite window |
-| `Erdos195.lean` | 231 | 0 | Root umbrella module re-exporting all 192 verified submodules |
-| **Total** | **117,416** | **1,204** | **798 public / 406 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`RadialPair.lean`](Erdos195/RadialPair.lean) | 182 | 5 | Two listings with identical radial cuts and opposite directions of every bad middle step |
+| [`BlockCross.lean`](Erdos195/BlockCross.lean) | 86 | 3 | Overlapping odd records force a common crossing beyond four times the initial record |
+| [`BlockOverlap.lean`](Erdos195/BlockOverlap.lean) | 66 | 2 | One crossing delays all missing blocks along a finite chain |
+| `Erdos195.lean` | 234 | 0 | Root umbrella module re-exporting all 195 verified submodules |
+| **Total** | **117,753** | **1,214** | **807 public / 407 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### Alternative approaches
 
@@ -293,7 +296,19 @@ and a doubling-invariant queue. The queue lists every integer and blocks
 all progressions crossing 2-adic valuation classes. It admits a signed
 copy of $(1,5,9,13)$, so it does not settle the problem.
 
+[Two complementary listings](Erdos195/RadialPair.lean) finish exactly the same
+sets of integers at each positive power of five. In the first, every
+monotone 4-AP moves inward in absolute value at its middle step. In the
+second every such step moves outward. Each listing contains a 4-AP.
+
 ### What unrestricted avoidance would force
+
+**Synchronizing missing blocks.** [Finite chains](Erdos195/BlockOverlap.lean)
+near the ratio 3/2 delay entire intervals through one common crossing.
+[Odd records](Erdos195/BlockCross.lean) near that ratio force a reflected
+copy beyond four times the first record. Both proofs require only outward
+closure, which the first complementary listing satisfies. Ruling out
+every listing requires additional information.
 
 **Missing blocks or jumps.** [The odd block theorem](Erdos195/ReverseChild.lean)
 applies without reflection. At arbitrarily late consecutive even entries,
