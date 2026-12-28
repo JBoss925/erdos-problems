@@ -21,17 +21,13 @@ theorem three_grid_collision {p : ℤ → ℕ} (inj : Function.Injective p)
   have h := turn _ _ _ _ c e (by omega) (by omega) (by omega)
   exact (turn _ _ _ _ left right (by omega) (by omega) (by omega)).asymm (h.trans s)
 
-/-- A complete radial cut puts every point inside radius B before
-every point of magnitude at least B. -/
-def CompleteRadius (f : ℕ ≃ ℤ) (B : ℤ) : Prop :=
-  ∀ x y : ℤ, |x| < B → B ≤ |y| → f.symm x < f.symm y
-
 /-- Every sufficiently wide band between complete cuts has an outward
 comparison contradicting both descending magnitude and the prescribed
 centered digit priorities. Only the first two priorities are used.
 The stride may be chosen anywhere in the stated interval. -/
 theorem two_cut_dissent {f : ℕ ≃ ℤ} (avoid : ¬ HasMonotoneAP f 4)
-    {B C d : ℤ} (start : 4 ≤ B) (inner : CompleteRadius f B) (outer : CompleteRadius f C)
+    {B C d : ℤ} (inner : ∀ x y : ℤ, B-4 ≤ x → x < B → B ≤ y → f.symm x < f.symm y)
+    (outer : ∀ x y : ℤ, B ≤ x → x < C → C ≤ y → f.symm x < f.symm y)
     (odd : d%2 = 1) (wide : 7*d ≤ C-B) (reach : C-B+4 ≤ 9*d) (large : 4 ≤ d)
     (pref : ℕ → ℤ) (bits : ∀ n, pref n = 0 ∨ pref n = 1) :
     ∃ x y : ℤ, B ≤ y ∧ x < C ∧ f.symm y < f.symm x ∧
@@ -52,11 +48,8 @@ theorem two_cut_dissent {f : ℕ ≃ ℤ} (avoid : ¬ HasMonotoneAP f 4)
     norm_num
     unfold u at code
     omega
-  have left := inner t (t+3*d) (by rw [abs_of_nonneg (by omega : 0 ≤ t)]; omega)
-    (by rw [abs_of_nonneg (by omega : 0 ≤ t+3*d)]; omega)
-  have right := outer (t+6*d) (t+9*d)
-    (by rw [abs_of_nonneg (by omega : 0 ≤ t+6*d)]; omega)
-    (by rw [abs_of_nonneg (by omega : 0 ≤ t+9*d)]; omega)
+  have left := inner t (t+3*d) bounds.1 bounds.2 (by omega)
+  have right := outer (t+6*d) (t+9*d) (by omega) (by omega) (by omega)
   by_contra no
   have agree (x y : ℤ) (lo : B ≤ y) (hi : x < C)
       (h : (x-y = d ∧ centeredDigit 0 x = pref 0) ∨

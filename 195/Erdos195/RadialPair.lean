@@ -22,8 +22,13 @@ private theorem descending_bands (m : ℤ → ℕ) (fin : ∀ i, {x | m x ≤ i}
   exact ord.listing (fun x => (fin (m x)).subset (fun y h =>
     h.elim le_of_lt (fun e => e.1.le)))
 
+/-- The lower two priorities suffice to constrain a merge. -/
+def DigitPriority (g : ℕ ≃ ℤ) (m : ℤ → ℕ) : Prop :=
+  ∀ (x y : ℤ) (n : ℕ) (q : ℤ), m x = m y → q%2 = 1 → x-y = 2^n*q →
+    centeredDigit n x = 0 → g.symm x < g.symm y
+
 private theorem digit_bands (m : ℤ → ℕ) (fin : ∀ i, {x | m x ≤ i}.Finite) :
-    ∃ g : ℕ ≃ ℤ, RespectsBands g m ∧ (∀ a d, VotesAP g a d → m a < m (a+2*d)) ∧
+    ∃ g : ℕ ≃ ℤ, DigitPriority g m ∧ RespectsBands g m ∧ (∀ a d, VotesAP g a d → m a < m (a+2*d)) ∧
       (∀ x : ℤ, centeredDigit 2 x = 0 → m x ≤ m (x+4) → g.symm x < g.symm (x+4)) := by
   obtain ⟨g,ord⟩ := shell_listing m (fun _ _ => 0) (fun _ _ => Or.inl rfl) fin
   have respects : RespectsBands g m := by
@@ -32,7 +37,19 @@ private theorem digit_bands (m : ℤ → ℕ) (fin : ∀ i, {x | m x ≤ i}.Fini
       have := g.symm.injective.ne_iff.mp lt.ne
       omega)
     simpa using (ord n x (y-x) q odd h (by simpa using lt)).1
-  refine ⟨g,respects,?_,?_⟩
+  have priority : DigitPriority g m := by
+    intro x y n q same odd eq digit
+    have flip := centeredDigit_flip odd eq y
+    rw [show y+(x-y) = x by omega, digit] at flip
+    have ne : y ≠ x := by rintro rfl; omega
+    by_contra! bad
+    have u := ord n y (x-y) q odd eq (by
+      rw [show y+(x-y) = x by omega]
+      exact lt_of_le_of_ne bad (g.symm.injective.ne ne))
+    rw [show y+(x-y) = x by omega] at u
+    have := u.2 same.symm
+    omega
+  refine ⟨g,priority,respects,?_,?_⟩
   swap
   · intro x even le
     by_contra! rev
@@ -57,13 +74,15 @@ private theorem digit_bands (m : ℤ → ℕ) (fin : ∀ i, {x | m x ≤ i}.Fini
 of five. Every monotone four-term progression in the first moves inward
 at the middle step and lies in one band. In the second it moves outward
 and crosses a boundary. -/
-theorem radial_pair :
+theorem radial_pair_priorities :
     ∃ (f g : ℕ ≃ ℤ) (m : ℤ → ℕ),
       (∀ x i, m x ≤ i ↔ |x| < (5:ℤ)^(i+1)) ∧
       RespectsBands f m ∧ RespectsBands g m ∧
       (∀ a d, VotesAP f a d → |a+2*d| < |a+d| ∧ m a = m (a+3*d)) ∧
       (∀ a d, VotesAP g a d → |a+d| < |a+2*d| ∧ m a < m (a+2*d)) ∧
-      VotesAP f 4 (-1) ∧ VotesAP g 0 4 := by
+      VotesAP f 4 (-1) ∧ VotesAP g 0 4 ∧
+      DigitPriority g m ∧
+      ∀ x y, m x = m y → |y| < |x| → f.symm x < f.symm y := by
   let B := fun i : ℕ => (5:ℤ)^(i+1)
   have step (i : ℕ) : B (i+1) = 5*B i := by unfold B; rw [pow_succ,mul_comm]
   have pos (i : ℕ) : (i : ℤ) < B i := by
@@ -85,10 +104,11 @@ theorem radial_pair :
   have mag {x y : ℤ} (lt : m x < m y) : |x| < |y| :=
     (up x).trans_le (le_of_not_gt fun e => lt.not_ge ((cut y _).mpr e))
   obtain ⟨f,iso⟩ := descending_bands m fin
-  obtain ⟨g,rg,span,even⟩ := digit_bands m fin
+  obtain ⟨g,priority,rg,span,even⟩ := digit_bands m fin
   have rf : RespectsBands f m := fun x y h =>
     ((iso x y).mp h).elim le_of_lt (fun e => e.1.le)
-  refine ⟨f,g,m,cut,rf,rg,?_,?_,?_,?_⟩
+  refine ⟨f,g,m,cut,rf,rg,?_,?_,?_,?_,priority,
+    fun x y same lt => (iso x y).mpr (.inr ⟨same,.inl lt⟩)⟩
   · rintro a d ⟨p,q,r⟩
     have ab := rf _ _ p
     have bc := rf _ _ q
@@ -151,6 +171,20 @@ theorem radial_pair :
       have := rg _ _ (lt_of_le_of_ne rev (g.symm.injective.ne (by decide)))
       omega
     exact ⟨even 0 (by decide) (by norm_num; omega),mid,even 8 (by decide) (by norm_num; omega)⟩
+
+/-- Complementary listings with identical complete prefixes at all powers
+of five. Every monotone four-term progression in the first moves inward
+at the middle step and lies in one band. In the second it moves outward
+and crosses a boundary. -/
+theorem radial_pair :
+    ∃ (f g : ℕ ≃ ℤ) (m : ℤ → ℕ),
+      (∀ x i, m x ≤ i ↔ |x| < (5:ℤ)^(i+1)) ∧
+      RespectsBands f m ∧ RespectsBands g m ∧
+      (∀ a d, VotesAP f a d → |a+2*d| < |a+d| ∧ m a = m (a+3*d)) ∧
+      (∀ a d, VotesAP g a d → |a+d| < |a+2*d| ∧ m a < m (a+2*d)) ∧
+      VotesAP f 4 (-1) ∧ VotesAP g 0 4 := by
+  obtain ⟨f,g,m,cut,rf,rg,h,k,a,b,_⟩ := radial_pair_priorities
+  exact ⟨f,g,m,cut,rf,rg,h,k,a,b⟩
 
 /-- The part of the closure law needed for outward block propagation. -/
 def OutwardClosure (f : ℕ ≃ ℤ) : Prop :=
