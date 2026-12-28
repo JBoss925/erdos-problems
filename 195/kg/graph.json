@@ -1767,6 +1767,11 @@
         "reflection"
       ],
       "sources": [
+        "195/Erdos195/Consensus.lean",
+        "195/Erdos195/ShellVote.lean",
+        "195/Erdos195/TripleBudget.lean",
+        "195/Erdos195/ChildReflection.lean",
+        "195/Erdos195/ReflectionVote.lean",
         "195/Erdos195/DyadicShell.lean",
         "195/Erdos195/ShellOrder.lean",
         "195/Erdos195/StepSpectrum.lean",

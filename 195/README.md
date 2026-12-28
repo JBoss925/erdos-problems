@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **105 nodes**, **505 resolved edges**, **76.24% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **184-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **116,325 LOC**, **1,166 theorems/lemmas** — 768 public, 398 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **189-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **116,945 LOC**, **1,186 theorems/lemmas** — 783 public, 403 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,7 +65,7 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 184 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 189 Modules)
 
 Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
@@ -255,8 +255,13 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`DisjointSteps.lean`](Erdos195/DisjointSteps.lean) | 84 | 3 | Countably many listings with disjoint bad lengths |
 | [`Fusion.lean`](Erdos195/Fusion.lean) | 73 | 2 | Equivalent translated window criterion |
 | [`ShellFusion.lean`](Erdos195/ShellFusion.lean) | 167 | 3 | Obstruction to combining shell listings |
-| `Erdos195.lean` | 223 | 0 | Root umbrella module re-exporting all 184 verified submodules |
-| **Total** | **116,325** | **1,166** | **768 public / 398 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`Consensus.lean`](Erdos195/Consensus.lean) | 108 | 4 | Near-unanimous votes preserve finite predecessors and fuse complementary listings |
+| [`ShellVote.lean`](Erdos195/ShellVote.lean) | 124 | 4 | Distant brackets force dissent among complementary shell voters |
+| [`TripleBudget.lean`](Erdos195/TripleBudget.lean) | 171 | 5 | Arbitrary deadlines force triples in disjoint intervals |
+| [`ChildReflection.lean`](Erdos195/ChildReflection.lean) | 156 | 5 | Reflection bounds child symmetry and forces triples of step 2 modulo 4 |
+| [`ReflectionVote.lean`](Erdos195/ReflectionVote.lean) | 56 | 2 | Transfer reflection and synchronize triple centers across voters |
+| `Erdos195.lean` | 228 | 0 | Root umbrella module re-exporting all 189 verified submodules |
+| **Total** | **116,945** | **1,186** | **783 public / 403 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### Alternative approaches
 
@@ -266,6 +271,12 @@ deadline results. For any finite menu of odd parts at each valuation,
 one listing avoids all selected steps simultaneously. A countable family
 can even have pairwise disjoint sets of bad lengths. The shell family
 fails the common budget test for combining these listings.
+
+A second way to combine listings uses five voters. If four agree on each
+pair and no two share a bad length, their vote gives an avoiding listing.
+The shell family cannot supply these voters. In a general vote with three
+reflecting voters, at least three voters must share a triple with a center
+arbitrarily late in every listing. The fourth comparison remains open.
 
 [Three changes of setting](kg/nodes/lean/lean-195-alternative-routes.md)
 compares the finite-field construction, a summable-mass reformulation

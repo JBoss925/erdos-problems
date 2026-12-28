@@ -8,6 +8,11 @@ confidence: high
 author: Codex
 created: 2026-12-27
 sources:
+  - "195/Erdos195/Consensus.lean"
+  - "195/Erdos195/ShellVote.lean"
+  - "195/Erdos195/TripleBudget.lean"
+  - "195/Erdos195/ChildReflection.lean"
+  - "195/Erdos195/ReflectionVote.lean"
   - "195/Erdos195/DyadicShell.lean"
   - "195/Erdos195/ShellOrder.lean"
   - "195/Erdos195/StepSpectrum.lean"
@@ -118,6 +123,39 @@ zero upper Banach density of even arrival times for an avoiding reflected
 listing, and superpolynomial rank growth on every nonzero doubling orbit
 if doubling also preserves order. These asymptotic conclusions have not
 been formalized.
+
+## Finite voting and synchronized triples
+
+**Proved.** With at least 3k+2 listings and at most k dissenters on
+each comparison, the vote defines a listing. Every predecessor belongs
+to a finite union of finite predecessor sets. Every three comparisons
+have two common supporters, ruling out cycles of length three and, if
+bad lengths are pairwise disjoint, monotone four-term progressions.
+For five voters this gives an equivalence because an avoiding listing
+could simply be repeated. No such family has been constructed.
+
+**Shell obstruction.** Every target listing has arbitrarily distant
+positive points ordered y, x, y+2 with x of opposite parity to y.
+Shell voters supporting both comparisons share a bad length determined
+by y. With disjoint bad lengths at most one can do this, so at least
+floor(n/2) voters dissent on one of the comparisons.
+
+**Reflection and voting.** More than 2k voters reflecting odd predecessors
+at even centers transmit this property to the vote. At a reflected cut
+the two odd classes modulo four have equal size. At most half of one
+class can reflect a nonempty earlier set from the other class. For each
+choice of outer odd residue, at least n−2k voters must therefore share
+a triple of step 2 modulo 4 whose center exceeds any prescribed rank in
+every listing. The supporting voters may change with the cutoff. With
+disjoint bad lengths all but at most one supporter must put the fourth
+term before the third. These reversals have yet to yield a contradiction.
+
+**Deadline obstruction.** Every deadline function determines disjoint
+intervals forcing monotone triples in any sufficiently large budgeted
+window, after translation. Consequently no fixed number of marks can
+meet every triple span, even when marks may lie between terms. This
+rules out the fusion threshold for families admitting that bound when
+short bad lengths are absent. Compactness gives no explicit interval sizes.
 
 ## Open branches
 
