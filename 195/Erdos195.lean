@@ -109,6 +109,8 @@ public import Erdos195.ShellVote
 public import Erdos195.ChildReflection
 public import Erdos195.TripleBudget
 public import Erdos195.ReflectionVote
+public import Erdos195.ExactVote
+public import Erdos195.ReverseChild
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
