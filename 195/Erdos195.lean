@@ -112,6 +112,9 @@ public import Erdos195.ReflectionVote
 public import Erdos195.ExactVote
 public import Erdos195.ReverseChild
 public import Erdos195.BeyondShell
+public import Erdos195.BlockCross
+public import Erdos195.RadialPair
+public import Erdos195.BlockOverlap
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount

@@ -52,7 +52,7 @@ private theorem allocated (i : ℕ) (Q : ℕ → ℕ) :
   rw [abs_mul,abs_of_pos (by positivity : (0 : ℤ) < 2^n)] at l
   linarith
 
-private theorem split_step {d : ℤ} (hd : d ≠ 0) :
+theorem split_step {d : ℤ} (hd : d ≠ 0) :
     ∃ (n : ℕ) (q : ℤ), q%2 = 1 ∧ d = 2^n*q := by
   obtain ⟨n,m,⟨t,eq⟩,e⟩ := Nat.exists_eq_two_pow_mul_odd (Int.natAbs_ne_zero.mpr hd)
   have h : |d| = (2 : ℤ)^n*m := by rw [← Int.natCast_natAbs,e]; push_cast; rfl
