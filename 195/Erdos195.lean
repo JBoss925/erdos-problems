@@ -123,6 +123,8 @@ public import Erdos195.BandExtend
 public import Erdos195.BandJoint
 public import Erdos195.ThreeBandGrid
 public import Erdos195.RadialObstruction
+public import Erdos195.TwoBandGrid
+public import Erdos195.TwoCutObstruction
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
