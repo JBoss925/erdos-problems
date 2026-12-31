@@ -119,6 +119,10 @@ public import Erdos195.BandForce
 public import Erdos195.BandTriple
 public import Erdos195.BandInteraction
 public import Erdos195.NoRadialMerge
+public import Erdos195.BandExtend
+public import Erdos195.BandJoint
+public import Erdos195.ThreeBandGrid
+public import Erdos195.RadialObstruction
 public import Erdos195.RecordEscape
 public import Erdos195.RecordStretch
 public import Erdos195.OverlapCount
