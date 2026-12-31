@@ -8,6 +8,12 @@ confidence: high
 author: Codex
 created: 2026-12-27
 sources:
+  - "195/Erdos195/BandExtend.lean"
+  - "195/Erdos195/BandJoint.lean"
+  - "195/Erdos195/ThreeBandGrid.lean"
+  - "195/Erdos195/RadialObstruction.lean"
+  - "195/Erdos195/TwoBandGrid.lean"
+  - "195/Erdos195/TwoCutObstruction.lean"
   - "195/Erdos195/BandForce.lean"
   - "195/Erdos195/BandTriple.lean"
   - "195/Erdos195/BandInteraction.lean"
@@ -249,13 +255,46 @@ A separate twelve-point argument forces at least floor(B/35) distinct
 disagreement gaps at a single positive cut B congruent to 1 modulo 4
 for the zero priorities. Also, complete cuts at B/5 and B force a
 monotone triple among 6h through 13h in steps of h whenever
-5|h| < B ≤ 6|h|. These triple and disagreement requirements have
-not been shown incompatible.
+5|h| < B ≤ 6|h|.
+
+## Common cuts ruled out
+
+**Proved.** No internal orders can make a listing avoiding while keeping
+the power-five cuts, even if finitely many initial cuts are discarded.
+The proof bypasses the question of whether the triple and disagreement
+conditions in isolation are consistent.
+
+1. For a fixed band, all information about earlier bands needed to test
+   progression avoidance is contained in the immediately preceding band.
+   If both initial terms have magnitude below B, the last has magnitude
+   below 5B. Thus the path formulation uses adjacent orders. There is no
+   infinite compatible path.
+2. A finite grid certificate first rules out three cuts at normalized
+   radii 3, 14, 70. Dilation by 9r forces a progression with cuts at
+   25r, 125r, 625r even when points strictly inside each radius-r
+   boundary layer are unconstrained.
+3. An independent certificate uses two families of local comparisons between
+   regions. On any grid a+ih, h nonzero, an avoiding rank function p
+   must put some y before x with |x| ≤ 6 and 7 ≤ |y| ≤ 30, or with
+   7 ≤ |x| ≤ 30 and 31 ≤ |y| ≤ 66. More precisely, at least one of
+   these two families of required comparisons must fail.
+4. For complete cuts at B and C around any common center, choose
+   h = max(ceil(B/7),ceil(C/31)). When C > 900, 30(B+6) < 7C and
+   6(C+30) < 31B, we have 6h < B ≤ 7h and 30h < C ≤ 31h.
+   The grid inversion then contradicts the cuts. This includes C = 5B
+   for every integer B > 180.
+
+The certificates replay transitivity, strict rank comparisons and the
+three ways that two ordered edges force the remaining edge of a 4-AP
+to reverse. Each trial closes a cycle under a temporary assumption.
+The numerous private lemmas are certificate steps. No solver output is
+trusted as an axiom.
 
 ## Open branches
 
-Can a listing keep the common radial cuts while reversing infinitely
-many unanimous comparisons and allowing the required internal triples?
+Can the inversion alternatives be synchronized across overlapping affine
+grids without assuming complete cuts? A single complete cut at an
+arbitrarily large radius is also unresolved by these arguments.
 
 1. Can the shell order be replaced by one that allows many short changes
    of parity preference while still confining every bad length to assigned

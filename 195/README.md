@@ -7,7 +7,7 @@
 This directory houses a complete, cross-domain mathematical research campaign on Erdős Problem #195 combining:
 1. A zero-dependency **Living Knowledge Graph** (`195/kg/`) with **105 nodes**, **505 resolved edges**, **76.24% cross-domain bridge ratio**, SQLite FTS5 BM25 search, and Obsidian graph integration;
 2. A **6-Corridor Langlands Experimental Lab** (`195/lab/`) spanning SAT/DRAT/MaxSAT, $D^{(\infty)}$ CEGAR, $p$-adic/automatic orderings, higher-order Fourier/Gowers $U^3$ diagnostics, flag-algebra LP/SDP exact rational certificates, and continuous measure-preserving analogues;
-3. A **199-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **118,089 LOC**, **1,223 theorems/lemmas** — 816 public, 407 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+3. A **205-module Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization library** (`195/Erdos195/`, **122,313 LOC**, **1,740 theorems/lemmas** — 835 public, 905 private — **0 `sorry`**, **0 warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -65,9 +65,9 @@ Six parallel experimental & theoretical tracks attacked Erdős #195 from complem
 
 ---
 
-## 3. Verified Lean 4 Library (`195/Erdos195/`, 199 Modules)
+## 3. Verified Lean 4 Library (`195/Erdos195/`, 205 Modules)
 
-Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
+Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `3,123 jobs`, **0 errors**, **0 warnings**, **0 `sorry`**, **0 `admit`**, **0 custom `axiom`**, **0 `native_decide`**, **0 `set_option`**, all declarations audited strictly on `[propext, Classical.choice, Quot.sound]`):
 
 | Module | LOC | Thm/Lem | Key Machine-Verified Theorems |
 |---|---:|---:|---|
@@ -270,8 +270,14 @@ Built on **Lean 4 `v4.35.0` + Mathlib `v4.35.0`** (`lake build`: `2,976 jobs`, *
 | [`BandTriple.lean`](Erdos195/BandTriple.lean) | 75 | 2 | Eight-point grids force monotone triples inside a band |
 | [`BandInteraction.lean`](Erdos195/BandInteraction.lean) | 65 | 2 | Two inward progressions and one outward progression force dissent for either digit priority |
 | [`NoRadialMerge.lean`](Erdos195/NoRadialMerge.lean) | 71 | 1 | Arbitrarily distant unanimous comparisons must be reversed |
-| `Erdos195.lean` | 238 | 0 | Root umbrella module re-exporting all 199 verified submodules |
-| **Total** | **118,089** | **1,223** | **816 public / 407 private; zero `sorry`, zero warnings, strictly standard axioms** |
+| [`BandExtend.lean`](Erdos195/BandExtend.lean) | 156 | 5 | Adjacent-band compatibility and splicing criterion |
+| [`BandJoint.lean`](Erdos195/BandJoint.lean) | 94 | 3 | Transfer of three grid thresholds to radial cuts with slack |
+| [`ThreeBandGrid.lean`](Erdos195/ThreeBandGrid.lean) | 1564 | 271 | Explicit rank comparisons ruling out the 3, 14, 70 thresholds |
+| [`RadialObstruction.lean`](Erdos195/RadialObstruction.lean) | 55 | 5 | Three cuts with slack and impossibility of an infinite compatible path |
+| [`TwoBandGrid.lean`](Erdos195/TwoBandGrid.lean) | 2277 | 229 | Two-cut certificate using only local comparisons at 7 and 31 |
+| [`TwoCutObstruction.lean`](Erdos195/TwoCutObstruction.lean) | 72 | 4 | Affine inversions and a forbidden interval of radial cut ratios |
+| `Erdos195.lean` | 244 | 0 | Root umbrella module re-exporting all 205 verified submodules |
+| **Total** | **122,313** | **1,740** | **835 public / 905 private; zero `sorry`, zero warnings, strictly standard axioms** |
 
 ### Alternative approaches
 
@@ -307,10 +313,23 @@ second every such step moves outward. Each listing contains a 4-AP.
 [The merge obstruction](Erdos195/NoRadialMerge.lean) shows that every
 avoiding listing must reverse unanimous comparisons arbitrarily far
 out on the positive ray. Its proof combines two inward progressions
-with an outward one. Even a merge that keeps only the common cuts
-must allow internal monotone triples on prescribed eight-point grids.
+with an outward one.
+
+**The common cuts alone force a 4-AP.** At a complete cut of radius B
+around a, every point with |x−a| < B precedes every point with |x−a| ≥ B.
+[Two such cuts](Erdos195/TwoCutObstruction.lean) at B and 5B suffice for
+any integer B > 180, regardless of the orders inside the bands.
+Thus no infinite sequence of [compatible adjacent orders](Erdos195/BandExtend.lean)
+exists for the power-five bands. The proof uses explicit rank comparisons
+checked by Lean. The argument does not require the extra voting hypotheses.
 
 ### What unrestricted avoidance would force
+
+**Inversions on every affine grid.** For any integers a and nonzero h,
+write p(i) for the rank of a+ih. The [two-cut certificate](Erdos195/TwoBandGrid.lean)
+forces some p(y) < p(x) with either |x| ≤ 6 and 7 ≤ |y| ≤ 30, or
+7 ≤ |x| ≤ 30 and 31 ≤ |y| ≤ 66. The offending comparison may vary with
+the center and stride.
 
 **Synchronizing missing blocks.** [Finite chains](Erdos195/BlockOverlap.lean)
 near the ratio 3/2 delay entire intervals through one common crossing.
